@@ -1,18 +1,18 @@
 {
   "aarch64-darwin": {
-    "buildno": "251.25410.129",
-    "hash": "sha256-UgeHiyjfKhPkJIwZNu5P/3yJSV49T/2qO42j8hVIEX4=",
+    "buildno": "251.26094.121",
+    "hash": "sha256-HBr8Msjtzx0gV6UF9/Cw3R8aIKaFkXLB3WqRoxGjFns=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
     "variant": "-aarch64",
-    "version": "2025.1.1.1"
+    "version": "2025.1.2"
   },
   "x86_64-darwin": {
-    "buildno": "251.25410.129",
-    "hash": "sha256-7M0Lo/mx8vaAuUajZYgwVi/UNp3RHMYYuGZxyOI3w3U=",
+    "buildno": "251.26094.121",
+    "hash": "sha256-us+jvPSNV9joyo01KJUCX/xCzjlbmwB0s7Vm3CFzJMk=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
     "variant": "",
-    "version": "2025.1.1.1"
+    "version": "2025.1.2"
   }
 }
