@@ -1,18 +1,18 @@
 {
   "aarch64-darwin": {
-    "buildno": "262.8665.341",
-    "hash": "sha256-WtvL7DLrchsKlMPrsYeluxoPo/sXBaUw0WO1mlxtHkc=",
+    "buildno": "262.9437.145",
+    "hash": "sha256-oOemW1YhMS/BOQr+MO9F69gmf/B+YFBGIwCS9gRpKgE=",
     "live": "https://download.jetbrains.com/product?code=WS&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=WS&latest=true&type=release",
     "variant": "-aarch64",
-    "version": "2026.2.0.1"
+    "version": "2026.2.1"
   },
   "x86_64-darwin": {
-    "buildno": "262.8665.341",
-    "hash": "sha256-xNaH7vhEp2f6yzXz1EwFpW9NThE0Gxb4WyhALyRCXDo=",
+    "buildno": "262.9437.145",
+    "hash": "sha256-5GhGwxCFgvfPxOnldNfWs2czS0vizF2HOQj+Q1cl9H0=",
     "live": "https://download.jetbrains.com/product?code=WS&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=WS&latest=true&type=release",
     "variant": "",
-    "version": "2026.2.0.1"
+    "version": "2026.2.1"
   }
 }
