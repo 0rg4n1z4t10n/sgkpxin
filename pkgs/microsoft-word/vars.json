@@ -1,9 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-LwmxLLyNguyK4EqP4jkfw6TF6mf5gKrfgMIBBVgfH1U=",
+    "hash": "sha256-vDVSJvgNIxTwpPSnNfp2tX7nRScNc/EAk6Rc/iL9baw=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525134",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSWD2019.xml",
-    "version": "16.95.25032931"
+    "version": "16.95.25040241"
   }
 }
