@@ -1,17 +1,8 @@
 {
   "universal-darwin": {
-    "guid": "03adf619-38c6-4249-95ff-4a01c0ffc962",
     "hash": "sha256-P/hxW/TQt+o5YDaVc9pZkOrgsEAj2Q7JKx243k9C/dM=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2093504",
-    "meta": "https://officecdnmac.microsoft.com/pr/03adf619-38c6-4249-95ff-4a01c0ffc962/MacAutoupdate/0409EDGE01.xml",
-    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/d3586723-8888-478a-885c-4655671a1ae1/MicrosoftEdge-159.0.4402.72.pkg",
-    "version": "159.0.4402.72"
-  },
-  "x86_64-darwin": {
-    "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-P/hxW/TQt+o5YDaVc9pZkOrgsEAj2Q7JKx243k9C/dM=",
-    "live": "https://go.microsoft.com/fwlink/?linkid=2069148",
-    "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409EDGE01.xml",
+    "meta": "https://edgeupdates.microsoft.com/api/products",
     "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/d3586723-8888-478a-885c-4655671a1ae1/MicrosoftEdge-159.0.4402.72.pkg",
     "version": "159.0.4402.72"
   }
