@@ -1,9 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-8YUaHPtFmBcUEFFnJDvvDy4BiEhQQ7WZ7MvZsDqOkPY=",
+    "hash": "sha256-T8X+NE4Fy3Aaio37obyY4tzswHV/KVIIxQG6isoBZiA=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525135",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409XCEL2019.xml",
-    "version": "16.107.26040410"
+    "version": "16.108.26041219"
   }
 }
