@@ -1,6 +1,6 @@
 {
   "aarch64-darwin": {
-    "4": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
+    "4": "HEAD",
     "4.32": "80aefe0a6070d033ac6e0b3f6574675f0af98124",
     "4.32.127": "80aefe0a6070d033ac6e0b3f6574675f0af98124",
     "4.33": "c80e25f5d5730e89d803f18b5730f6456e783ddc",
@@ -79,11 +79,12 @@
     "4.48.94": "6081c4f98df084de2dea2ba5de3be1b24a988152",
     "4.48.95": "64ac372362487725d1b7c385d566ddf6d410b29c",
     "4.48.99": "c0dac346f8e68b433b6176496ae7c5041ae6e371",
-    "4.49": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
-    "4.49.81": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d"
+    "4.49": "HEAD",
+    "4.49.81": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
+    "4.49.89": "HEAD"
   },
   "x86_64-darwin": {
-    "4": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
+    "4": "HEAD",
     "4.32": "80aefe0a6070d033ac6e0b3f6574675f0af98124",
     "4.32.127": "80aefe0a6070d033ac6e0b3f6574675f0af98124",
     "4.33": "c80e25f5d5730e89d803f18b5730f6456e783ddc",
@@ -162,7 +163,8 @@
     "4.48.94": "6081c4f98df084de2dea2ba5de3be1b24a988152",
     "4.48.95": "64ac372362487725d1b7c385d566ddf6d410b29c",
     "4.48.99": "c0dac346f8e68b433b6176496ae7c5041ae6e371",
-    "4.49": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
-    "4.49.81": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d"
+    "4.49": "HEAD",
+    "4.49.81": "e00a5a202ca40e363f07dcfa3bfeafbbc0b01c4d",
+    "4.49.89": "HEAD"
   }
 }
