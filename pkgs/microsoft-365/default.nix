@@ -8,11 +8,9 @@
 }:
 
 let
-  vars = {
-    guid = "C1297A47-86C4-4C1F-97FA-950631F94777";
-    hash = "4298d9dacce0c30f9979f389140e84639831322da57415d2afba3fc7a36909c2";
-    live = "https://go.microsoft.com/fwlink/?linkid=2158744";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 
   molhLabel = "com.microsoft.office.licensingV2.helper";
   molhAppleScript = ''
@@ -67,10 +65,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "microsoft-365";
-  version = "16.70.23021201";
+  version = vars.version;
   src = fetchurl {
     url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_365_and_Office_${version}_BusinessPro_Installer.pkg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
