@@ -1,9 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-Gu2fZhlj6GR93Y20IK/4tukt8eGgovcvY+D0brFWCjA=",
+    "hash": "sha256-AQVjJWg66lw+MJVAW7WowqweyWi7Mst+nr+EZHvHRPQ=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525134",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSWD2019.xml",
-    "version": "16.109.26053122"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.114.26102720_Updater.pkg",
+    "version": "16.114.26102720"
   }
 }
