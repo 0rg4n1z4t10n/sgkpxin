@@ -2,11 +2,13 @@
   "aarch64-darwin": {
     "4143": "1f0820a9cc2dae385a5a4355c27e9d7b4c21c2e2",
     "4151": "7ec9960703408420d11450d59a04434d2a34dded",
-    "4152": "5f980afea41dd4a9de6da66a3fd98254cf16fa2e"
+    "4152": "5f980afea41dd4a9de6da66a3fd98254cf16fa2e",
+    "4166": "HEAD"
   },
   "x86_64-darwin": {
     "4143": "1f0820a9cc2dae385a5a4355c27e9d7b4c21c2e2",
     "4151": "7ec9960703408420d11450d59a04434d2a34dded",
-    "4152": "5f980afea41dd4a9de6da66a3fd98254cf16fa2e"
+    "4152": "5f980afea41dd4a9de6da66a3fd98254cf16fa2e",
+    "4166": "HEAD"
   }
 }
