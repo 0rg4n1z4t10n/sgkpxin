@@ -1,9 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-RPM3Y8/JVf/OM+6Sszvc3hLeWNWgFSZ8GYF3BTWsNDE=",
+    "hash": "sha256-Cx2QPVrcRPPcQlUzFm8KejQZo/igjZ1v7XyP3JKaxB0=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525136",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409PPT32019.xml",
-    "version": "16.108.26042616"
+    "version": "16.108.26050324"
   }
 }
