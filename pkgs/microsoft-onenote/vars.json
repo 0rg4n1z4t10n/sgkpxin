@@ -1,10 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-SRXRdrXgovz8EWO1CfCfBZFquJnOMQXEung7s/pcgIc=",
+    "hash": "sha256-LletJAz7ftsCaTvEdkBARVpY5O27YM9asRNRHQk/E0A=",
     "live": "https://go.microsoft.com/fwlink/?linkid=820886",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409ONMC2019.xml",
-    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.118.26121439_Updater.pkg",
-    "version": "16.118.26121439"
+    "version": "16.94.25020927"
   }
 }
