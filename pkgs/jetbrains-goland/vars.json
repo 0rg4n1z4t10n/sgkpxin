@@ -1,18 +1,18 @@
 {
   "aarch64-darwin": {
-    "buildno": "252.28539.108",
-    "hash": "sha256-dTX9B0kjdrwRzdI3hllYTfTvbGZNrWfpI60QJe/96Xo=",
+    "buildno": "252.28539.146",
+    "hash": "sha256-528/f5azO5dMPeQoIh9ST2jt9nWbGgFikWhNlaN1eys=",
     "live": "https://download.jetbrains.com/product?code=GO&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=GO&latest=true&type=release",
     "variant": "-aarch64",
-    "version": "2025.2.6.2"
+    "version": "2025.2.6.3"
   },
   "x86_64-darwin": {
-    "buildno": "252.28539.108",
-    "hash": "sha256-KkqVFsgvpk//bQbMEilht1GckgBpNQO9FLyO4vRj4WA=",
+    "buildno": "252.28539.146",
+    "hash": "sha256-LIEKWojFwHCN7IBFaY2WaXjQj5ivQJcfAjllg5ieLL8=",
     "live": "https://download.jetbrains.com/product?code=GO&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=GO&latest=true&type=release",
     "variant": "",
-    "version": "2025.2.6.2"
+    "version": "2025.2.6.3"
   }
 }
