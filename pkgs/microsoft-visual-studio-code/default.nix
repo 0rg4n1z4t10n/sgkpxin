@@ -63,10 +63,16 @@ stdenv.mkDerivation rec {
     mkdir -vp "''${out}/"{'Applications','bin'}
 
     mv -vf './Visual Studio Code.app' "''${out}/Applications"
-    makeWrapper "''${out}/Applications/Visual Studio Code.app/Contents/MacOS/Electron" "''${out}/bin/${pname}"
+    # the main binary was renamed from Electron to Code
+    MACOS="''${out}/Applications/Visual Studio Code.app/Contents/MacOS"
+    MAIN="''${MACOS}/Code"
+    [ -e "''${MAIN}" ] || MAIN="''${MACOS}/Electron"
+    makeWrapper "''${MAIN}" "''${out}/bin/${pname}"
 
     for BIN in "''${out}/Applications/Visual Studio Code.app/Contents/Resources/app/bin/"*
     do
+      # app/bin also holds files that aren't programs (copilot-shim); wrap only executables
+      [ -f "''${BIN}" ] && [ -x "''${BIN}" ] || continue
       BASENAME="$(basename "''${BIN}")"
       makeWrapper "''${BIN}" "''${out}/bin/''${BASENAME}"
     done
