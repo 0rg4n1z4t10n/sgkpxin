@@ -1,9 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-ioa0FdttAkI/lMHRTseY538EIOcwTU6wOstiTFbId+8=",
+    "hash": "sha256-mR03OTebWFquCVQlI+vB87HydOVkXRTdxs+NUOlk3G0=",
     "live": "https://go.microsoft.com/fwlink/?linkid=868963",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSRD10.xml",
-    "version": "10.9.10"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Windows_App_11.4.6_updater.pkg",
+    "version": "11.4.6"
   }
 }
