@@ -18,9 +18,9 @@
     "2024.3.2": "660bdf9d7c40d24e99e092b3f741e5f8e60c36f2",
     "2024.3.3": "65a42970beba101e8aa58d6a71cfe7cea5425b25",
     "2024.3.4": "81395379a5673aa92810192d5a212b3bd2c16b52",
-    "2026": "HEAD",
-    "2026.3": "HEAD",
-    "2026.3.2": "HEAD"
+    "2026": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0",
+    "2026.3": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0",
+    "2026.3.2": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0"
   },
   "x86_64-darwin": {
     "2023": "6d65523dbc4c2298248707d76a247c64dcf675c4",
@@ -41,8 +41,8 @@
     "2024.3.2": "660bdf9d7c40d24e99e092b3f741e5f8e60c36f2",
     "2024.3.3": "65a42970beba101e8aa58d6a71cfe7cea5425b25",
     "2024.3.4": "81395379a5673aa92810192d5a212b3bd2c16b52",
-    "2026": "HEAD",
-    "2026.3": "HEAD",
-    "2026.3.2": "HEAD"
+    "2026": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0",
+    "2026.3": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0",
+    "2026.3.2": "ea6dacfed5b04ecc4fa4d1ccfc6cac375425f8a0"
   }
 }
