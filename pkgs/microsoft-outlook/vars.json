@@ -1,9 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-dDal60jCLbt0dBHx+m+kCA71/BU3Kr4Ktjjwpbe8rjw=",
+    "hash": "sha256-aCwVU0LTt5uOkE2uwfP1p8RR8zpCTnAHm+i6V67ukyQ=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525137",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409OPIM2019.xml",
-    "version": "16.108.26050324"
+    "version": "16.109.26051019"
   }
 }
