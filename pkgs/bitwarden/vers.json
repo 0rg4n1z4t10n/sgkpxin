@@ -1,9 +1,11 @@
 {
   "aarch64-darwin": {
-    "2023": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
+    "2023": "HEAD",
     "2023.10": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
     "2023.10.0": "2594b6e965bd75dd7ca46da69492339ec8a653c5",
     "2023.10.1": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
+    "2023.12": "HEAD",
+    "2023.12.0": "HEAD",
     "2023.5": "0aee2cd34a74608849f82af4f690fee1517cfdc9",
     "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
     "2023.5.1": "0aee2cd34a74608849f82af4f690fee1517cfdc9",
@@ -21,10 +23,12 @@
     "2023.9.3": "728dd27dc9d139c467ff9124095bee3c8e3ea36b"
   },
   "x86_64-darwin": {
-    "2023": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
+    "2023": "HEAD",
     "2023.10": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
     "2023.10.0": "2594b6e965bd75dd7ca46da69492339ec8a653c5",
     "2023.10.1": "d822e6cd9be02377eb897fab2761aaea8863dfcf",
+    "2023.12": "HEAD",
+    "2023.12.0": "HEAD",
     "2023.5": "0aee2cd34a74608849f82af4f690fee1517cfdc9",
     "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
     "2023.5.1": "0aee2cd34a74608849f82af4f690fee1517cfdc9",
