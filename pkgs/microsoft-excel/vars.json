@@ -1,9 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-O9Re3d+h4E2jHwW/m51nsATbjCp3wnEdYKfyyfxvSHc=",
+    "hash": "sha256-jAujjxqAMaxfhahZdMzSuA4mRM8CNxaR5PioCjSNWUQ=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525135",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409XCEL2019.xml",
-    "version": "16.109.26053122"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Excel_16.114.26102720_Updater.pkg",
+    "version": "16.114.26102720"
   }
 }
