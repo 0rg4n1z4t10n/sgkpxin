@@ -1,7 +1,7 @@
 {
   "universal-darwin": {
-    "hash": "sha256-MBF1rZS8hXWts/TO0k6XB6MowOQiAzDMTpK9Habaa+o=",
+    "hash": "sha256-3sh18YutPqbpLgLNXIe5pr9gMGx2z6RnWe7/3RJq7Vc=",
     "live": "https://update.parallels.com/desktop/v18/parallels/parallels_sbscr_updates.xml",
-    "version": "27.0.3-58680"
+    "version": "27.1.0-58756"
   }
 }
