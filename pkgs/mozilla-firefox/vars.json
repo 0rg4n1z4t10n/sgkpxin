@@ -1,7 +1,7 @@
 {
   "universal-darwin": {
-    "hash": "sha256-Wlbr2PD4zslKhuBMZ5Ph0VArQCBvXUyG//W3onDoT2s=",
+    "hash": "sha256-bjcU75IwXhFk/LcYjkfMHwdveDbGMaQoRwsVShiPs+k=",
     "live": "https://download.mozilla.org/?product=firefox-latest-ssl&os=osx",
-    "version": "151.0"
+    "version": "151.0.1"
   }
 }
