@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
     "arch": "darwin-arm64",
-    "hash": "sha256-bhbMscqsOU2ux4i2XShdMKgJPN8tuWVSxTzJ0CUvJNM=",
+    "hash": "sha256-eWw64c0o1Fs/uEUMD4Zhzy9DYy46Dzj1Al8MSWdbz5k=",
     "live": "https://update.code.visualstudio.com/api/update/darwin-arm64/stable/VERSION",
-    "version": "1.130.0"
+    "version": "1.131.0"
   },
   "universal-darwin": {
     "arch": "darwin-universal",
-    "hash": "sha256-RZ8T6myp1PskaATSU6WOxpUo1i44L1knkO/FWfuqpd8=",
+    "hash": "sha256-Q3cuURQfC4N9Wx6PG/rBV3bowfQUSE3mjqLyAWLo0LQ=",
     "live": "https://update.code.visualstudio.com/api/update/darwin-universal/stable/VERSION",
-    "version": "1.130.0"
+    "version": "1.131.0"
   },
   "x86_64-darwin": {
     "arch": "darwin",
-    "hash": "sha256-kyRKD6Hus7yuYwMv5AWunRvE2CE1sM4lXT+ZutkOg5o=",
+    "hash": "sha256-mrHHor/81rhwe9XVl2ueDpm6Hsfjxl8Kjhlkxq7hZ4I=",
     "live": "https://update.code.visualstudio.com/api/update/darwin/stable/VERSION",
-    "version": "1.130.0"
+    "version": "1.131.0"
   }
 }
