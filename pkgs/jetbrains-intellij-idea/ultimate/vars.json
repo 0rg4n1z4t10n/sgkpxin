@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
-    "buildno": "261.23567.138",
-    "hash": "sha256-0nOcHiGOHS9QoncuJwtD6cl4v34mp9cOx2oOB0tFIOM=",
+    "buildno": "261.24374.151",
+    "hash": "sha256-WAeU6PvBpXxojsAuqYryestiRIGIRl65SZXQuccrEKw=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
-    "url": "https://download.jetbrains.com/idea/idea-2026.1.1-aarch64.dmg",
+    "url": "https://download.jetbrains.com/idea/idea-2026.1.2-aarch64.dmg",
     "variant": "-aarch64",
-    "version": "2026.1.1"
+    "version": "2026.1.2"
   },
   "x86_64-darwin": {
-    "buildno": "261.23567.138",
-    "hash": "sha256-lPNwVLPSrmlQVFY9AD3+xzYeMG7JZnUTMl43rXjvtWM=",
+    "buildno": "261.24374.151",
+    "hash": "sha256-fqenIWj4bNs6XxvOcL9TqQNV5FNnxGLCy/YCNMH2kHc=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
-    "url": "https://download.jetbrains.com/idea/idea-2026.1.1.dmg",
+    "url": "https://download.jetbrains.com/idea/idea-2026.1.2.dmg",
     "variant": "",
-    "version": "2026.1.1"
+    "version": "2026.1.2"
   }
 }
