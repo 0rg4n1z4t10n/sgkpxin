@@ -1,8 +1,8 @@
 {
   "universal-darwin": {
-    "hash": "sha256-5jWwfhzD8FqWTic8ALxqOSoh5z/5fNLTs6lnnn1ROvc=",
+    "hash": "sha256-K7ndhmKlul2QCleCZFI4p6vc85VjHmqD3pt8TvzChyM=",
     "live": "https://vault.bitwarden.com/download/?app=desktop&platform=macos&variant=dmg",
-    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-2026.11.0-universal-mac.zip",
-    "version": "2026.11.0"
+    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal-mac.zip",
+    "version": "2026.11.1"
   }
 }
