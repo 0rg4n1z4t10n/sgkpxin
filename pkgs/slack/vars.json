@@ -8,10 +8,10 @@
   },
   "universal-darwin": {
     "arch": "universal",
-    "hash": "sha256-5Hmj4giOZcybcDnHAWd91F63QmWWq+UrIwZsmdZAux0=",
+    "hash": "sha256-tcosM3J8PXmQNOvBWh1yfs+ZdPouB5HgS81m5a6gz0E=",
     "live": "https://slack.com/ssb/download-osx",
-    "url": "https://downloads.slack-edge.com/desktop-releases/mac/universal/4.40.126/Slack-4.40.126-macOS.dmg",
-    "version": "4.40.126"
+    "url": "https://downloads.slack-edge.com/desktop-releases/mac/universal/4.40.128/Slack-4.40.128-macOS.dmg",
+    "version": "4.40.128"
   },
   "x86_64-darwin": {
     "arch": "x64",
