@@ -1,12 +1,12 @@
 {
   "aarch64-darwin": {
-    "112": "HEAD",
-    "112.0": "HEAD",
-    "112.0.2": "HEAD"
+    "112": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa",
+    "112.0": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa",
+    "112.0.2": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa"
   },
   "x86_64-darwin": {
-    "112": "HEAD",
-    "112.0": "HEAD",
-    "112.0.2": "HEAD"
+    "112": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa",
+    "112.0": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa",
+    "112.0.2": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa"
   }
 }
