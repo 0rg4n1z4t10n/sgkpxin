@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-365";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_365_and_Office_${version}_BusinessPro_Installer.pkg";
+    url = vars.url or "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_365_and_Office_${version}_BusinessPro_Installer.pkg";
     hash = vars.hash;
   };
 
@@ -91,7 +91,8 @@ stdenv.mkDerivation rec {
 
     zcat -vf './Office16_all_licensing.pkg/Payload' | cpio -vi
 
-    zcat -vf "./Teams_osx_app.pkg/Payload" | cpio -vi
+    # newer installers no longer bundle Teams
+    [ ! -e "./Teams_osx_app.pkg/Payload" ] || zcat -vf "./Teams_osx_app.pkg/Payload" | cpio -vi
 
     runHook postUnpack
   '';
@@ -158,8 +159,11 @@ stdenv.mkDerivation rec {
     cp -vf './Library/PrivilegedHelperTools/'* "''${out}/Library/PrivilegedHelperTools"
     cp -vf './microsoft-office-licensing-helper' "''${out}/bin"
 
-    mv -vf './Microsoft Teams.app' "''${out}/Applications"
-    makeWrapper "''${out}/Applications/Microsoft Teams.app/Contents/MacOS/Teams" "''${out}/bin/microsoft-teams"
+    if [ -e './Microsoft Teams.app' ]
+    then
+      mv -vf './Microsoft Teams.app' "''${out}/Applications"
+      makeWrapper "''${out}/Applications/Microsoft Teams.app/Contents/MacOS/Teams" "''${out}/bin/microsoft-teams"
+    fi
 
     runHook postInstall
   '';
