@@ -1,8 +1,8 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-qb6Fb9bXW13VilbGuc0qvXCmuQIxiYn0fVM5fB4TQDs=",
+    "hash": "sha256-JozMYUo2ZnbWmZzqCdZml3YlYIZafykhq1SRI65DcWc=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2158744",
-    "version": "16.81.24011420"
+    "version": "16.82.24021116"
   }
 }
