@@ -1,18 +1,18 @@
 {
   "aarch64-darwin": {
-    "buildno": "251.25410.123",
-    "hash": "sha256-bRKlkFPbPfozB5rHmx6iY+Wz7G/eAdHYA/bSev6gM94=",
+    "buildno": "251.26094.87",
+    "hash": "sha256-g9oH3dRv6VrtNtmMu2HH+BCX3Dir5VFZM2U3RoWbOWw=",
     "live": "https://download.jetbrains.com/product?code=DG&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=DG&latest=true&type=release",
     "variant": "-aarch64",
-    "version": "2025.1.2"
+    "version": "2025.1.3"
   },
   "x86_64-darwin": {
-    "buildno": "251.25410.123",
-    "hash": "sha256-prfa2yYoE9hnKB1wBFbHvKgrYb6pnlL9VO3sBc0HGA4=",
+    "buildno": "251.26094.87",
+    "hash": "sha256-AG+3oIdcj9IFzR1CBN7jvofR/jWTdbdeIO5uDSHKfQA=",
     "live": "https://download.jetbrains.com/product?code=DG&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=DG&latest=true&type=release",
     "variant": "",
-    "version": "2025.1.2"
+    "version": "2025.1.3"
   }
 }
