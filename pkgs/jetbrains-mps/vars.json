@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
-    "buildno": "243.26053.638",
-    "hash": "sha256-fw1w2ZbxPJ/9p/EZgtwLMjpaLHYG2JOy9ywJIwBhJqM=",
+    "buildno": "243.28141.657",
+    "hash": "sha256-gdhgG81SthPKGTyg5NXpPnfzxoLA4EaZQBPl4zlcKmk=",
     "live": "https://download.jetbrains.com/product?code=MPS&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=MPS&latest=true&type=release",
-    "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos-aarch64.dmg",
+    "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos-aarch64.dmg",
     "variant": "-aarch64",
-    "version": "2024.3.3"
+    "version": "2024.3.4"
   },
   "x86_64-darwin": {
-    "buildno": "243.26053.638",
-    "hash": "sha256-Z6byjWko2mzXC+rvViZ7hCPNwWUWRbf92rt/BMrfFQo=",
+    "buildno": "243.28141.657",
+    "hash": "sha256-FiNyQcl1OjGGYOXabvjgts2OxX3edjx3/Pa1sB34Q7U=",
     "live": "https://download.jetbrains.com/product?code=MPS&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=MPS&latest=true&type=release",
-    "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos.dmg",
+    "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos.dmg",
     "variant": "",
-    "version": "2024.3.3"
+    "version": "2024.3.4"
   }
 }
