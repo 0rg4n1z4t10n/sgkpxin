@@ -1,10 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-LvW1AGU0wNINRsc1P0Kg3B+v99U7qJoxUcz1ECwFmQU=",
+    "hash": "sha256-MLbLWUqvG8QFOmKUvN187b2VwfRXXhTARNJ/mgk/KzY=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2181269",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409OLIC02.xml",
-    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OfficeLicensingHelper_16.77.23091003_Updater.pkg",
-    "version": "16.114.26102720"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OfficeLicensingHelper_16.115.26120713_Updater.pkg",
+    "version": "16.115.26120713"
   }
 }
