@@ -31,6 +31,7 @@
     "2025.3.3": "bffcc7fdcb0e26b4f3e319a7825957388bf18077",
     "2025.3.4": "792ac72cd962bde817464f49e3d0534fdab2c981",
     "2026": "0a9d30f2e86ea0aa9bcfdcd5dba0bb1cfc04fa89",
+    "2026.1": "HEAD",
     "2026.2": "0a9d30f2e86ea0aa9bcfdcd5dba0bb1cfc04fa89",
     "2026.2.1": "0a9d30f2e86ea0aa9bcfdcd5dba0bb1cfc04fa89"
   },
@@ -64,6 +65,8 @@
     "2025.3.1": "e81795e8a53e299a837528c6533932dff8183939",
     "2025.3.2": "5f45d4b1af8ce8f291be052eda3a198da3f0f567",
     "2025.3.3": "bffcc7fdcb0e26b4f3e319a7825957388bf18077",
-    "2025.3.4": "792ac72cd962bde817464f49e3d0534fdab2c981"
+    "2025.3.4": "792ac72cd962bde817464f49e3d0534fdab2c981",
+    "2026": "HEAD",
+    "2026.1": "HEAD"
   }
 }
