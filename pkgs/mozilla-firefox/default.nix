@@ -6,10 +6,9 @@
 }:
 
 let
-  vars = {
-    hash = "sha256-kw0mhba1Laa5B8TYvlcEQItzMrZN4ZdFier/FtVtRH0=";
-    live = "https://download.mozilla.org/?product=firefox-latest-ssl&os=osx";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -38,10 +37,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "firefox";
-  version = "112.0.2";
+  version = vars.version;
   src = fetchurl {
     url = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/${version}/mac/en-US/Firefox%20${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
