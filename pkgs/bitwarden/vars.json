@@ -1,7 +1,7 @@
 {
   "universal-darwin": {
-    "hash": "sha256-p+BP+w1F6AvTfp9KwnuRMZjcM/mvHCC6ZWDXAPUaPjM=",
+    "hash": "sha256-rTB7zk69psfRx9ghXDpizDMvvyWRpWPHFDMiwwdBo5s=",
     "live": "https://vault.bitwarden.com/download/?app=desktop&platform=macos&variant=dmg",
-    "version": "2026.1.0"
+    "version": "2026.1.1"
   }
 }
