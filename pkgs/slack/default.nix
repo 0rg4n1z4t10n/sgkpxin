@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
   pname = "slack";
   version = vars.version;
   src = fetchurl {
-    url = "https://downloads.slack-edge.com/releases/macos/${vars.version}/prod/${vars.arch}/Slack-${vars.version}-macOS.dmg";
+    url = vars.url or "https://downloads.slack-edge.com/releases/macos/${vars.version}/prod/${vars.arch}/Slack-${vars.version}-macOS.dmg";
     hash = vars.hash;
   };
 
