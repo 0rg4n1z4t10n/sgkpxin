@@ -1,0 +1,7 @@
+{
+  "universal-darwin": {
+    "hash": "sha256-tf66AbLft0BpMQbO9ZGpBu7xRS2AwbK7g3KvtQI3GPk=",
+    "live": "https://static.adtidy.org/mac/adguard-release-appcast.xml",
+    "version": "2.9.2.1234"
+  }
+}
