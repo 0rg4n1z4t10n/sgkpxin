@@ -1,7 +1,7 @@
 { stdenv
 , lib
 , fetchurl
-, undmg
+, _7zz
 , xar
 , cpio
 , makeWrapper
@@ -15,7 +15,7 @@ in
 
 stdenv.mkDerivation rec {
   nativeBuildInputs = [
-    undmg
+    _7zz
     xar
     cpio
     makeWrapper
@@ -51,9 +51,10 @@ stdenv.mkDerivation rec {
   unpackPhase = ''
     runHook preUnpack
 
-    undmg '${src}'
+    # macFUSE 5 ships an APFS disk image, which undmg can't read; 7-Zip reads both APFS and HFS+
+    7zz x -snld '${src}'
 
-    xar -vxf './Install macFUSE.pkg'
+    xar -vxf "$(find . -maxdepth 3 -name 'Install macFUSE.pkg' -print -quit)"
 
     zcat -vf './Core.pkg/Payload' | cpio -vi
     zcat -vf './PreferencePane.pkg/Payload' | cpio -vi
@@ -72,7 +73,8 @@ stdenv.mkDerivation rec {
     # Core.pkg
     mv -vf './Library/Filesystems/macfuse.fs' "''${out}/Library/Filesystems"
     mv -vf './Library/Frameworks/macFUSE.framework' "''${out}/Library/Frameworks"
-    mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks"
+    # macFUSE 5 no longer ships the OSXFUSE compatibility framework
+    [ ! -e './Library/Frameworks/OSXFUSE.framework' ] || mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks"
     mv -vf './usr/local/'* "''${out}/usr/local"
 
     # PreferencePane.pkg
