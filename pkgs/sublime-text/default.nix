@@ -6,10 +6,9 @@
 }:
 
 let
-  vars = {
-    hash = "sha256-K9VLq8ayc2ToDEwQfOG0ACZmI3H1bDXiWyn967KUKxk=";
-    live = "https://sublimetext.com/updates/4/stable_update_check";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -37,10 +36,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "sublime-text";
-  version = "4143";
+  version = vars.version;
   src = fetchurl {
     url = "https://download.sublimetext.com/sublime_text_build_${version}_mac.zip";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
