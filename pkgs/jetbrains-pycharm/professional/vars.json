@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
-    "buildno": "251.29188.22",
-    "hash": "sha256-1EFQPeIffHqHwh0E2y9UQuoka17aZ/rLWD6hisvEHnU=",
+    "buildno": "251.29188.40",
+    "hash": "sha256-5tk2gsRLQ9WirqNk6Gz9UKgTvT0jZBbReajbNQIIVrM=",
     "live": "https://download.jetbrains.com/product?code=PCP&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true&type=release",
-    "url": "https://download.jetbrains.com/python/pycharm-2025.1.6-aarch64.dmg",
+    "url": "https://download.jetbrains.com/python/pycharm-2025.1.6.1-aarch64.dmg",
     "variant": "-aarch64",
-    "version": "2025.1.6"
+    "version": "2025.1.6.1"
   },
   "x86_64-darwin": {
-    "buildno": "251.29188.22",
-    "hash": "sha256-jkglxa+wDZSkEkhm6ykZ/mc06z/PSifW858w///lKGQ=",
+    "buildno": "251.29188.40",
+    "hash": "sha256-sdqtW68iS+iroQ9lTw/0XO2egJe4BUYfxELvz6qsDRQ=",
     "live": "https://download.jetbrains.com/product?code=PCP&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true&type=release",
-    "url": "https://download.jetbrains.com/python/pycharm-2025.1.6.dmg",
+    "url": "https://download.jetbrains.com/python/pycharm-2025.1.6.1.dmg",
     "variant": "",
-    "version": "2025.1.6"
+    "version": "2025.1.6.1"
   }
 }
