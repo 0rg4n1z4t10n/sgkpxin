@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
-    "buildno": "253.32098.101",
-    "hash": "sha256-QtLxajtBEYR+57XdwoxxXh6cqxEDOX6A7ez6o6z+wog=",
+    "buildno": "253.33514.17",
+    "hash": "sha256-v4Nx1m2DVwl7fsc0WjEMOHFHh1dj7X1BpUb6bpSPrWI=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
-    "url": "https://download.jetbrains.com/idea/idea-2025.3.4.1-aarch64.dmg",
+    "url": "https://download.jetbrains.com/idea/idea-2025.3.5-aarch64.dmg",
     "variant": "-aarch64",
-    "version": "2025.3.4.1"
+    "version": "2025.3.5"
   },
   "x86_64-darwin": {
-    "buildno": "253.32098.101",
-    "hash": "sha256-ZuLWoV9G2OadJRCENt5PyAvf0SeeNBGidtUSp722v58=",
+    "buildno": "253.33514.17",
+    "hash": "sha256-XF8fsa2sIIK2jn9nfzFV9HjuevV+bSQ/2Ia+W+M84CM=",
     "live": "https://download.jetbrains.com/product?code=IIU&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
-    "url": "https://download.jetbrains.com/idea/idea-2025.3.4.1.dmg",
+    "url": "https://download.jetbrains.com/idea/idea-2025.3.5.dmg",
     "variant": "",
-    "version": "2025.3.4.1"
+    "version": "2025.3.5"
   }
 }
