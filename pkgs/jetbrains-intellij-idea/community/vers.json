@@ -5,7 +5,7 @@
     "2023.3.4": "3a8da072db68074a393d4b06dbbf034606ef140a",
     "2023.3.5": "3c198c0d10a804df5fa88bfab9a36ab5a13837f0",
     "2023.3.6": "a47fdcf5b7cb7e303b9eb01296def51a3b6dce1a",
-    "2024": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c",
+    "2024": "HEAD",
     "2024.1": "2383601f23816dfec5a53dafbb07ce3ddeca00d6",
     "2024.1.1": "df99cb4d905b504ef8376fcdb10950a6544a4ddc",
     "2024.1.2": "89d24643440bd2cc59f4d7440f871d2236fb493f",
@@ -20,14 +20,15 @@
     "2024.2.2": "c96ffd727a1acf93e8ba7cff3e5bb246879fae18",
     "2024.2.3": "760ec17a3122deeae8acb9574be6c4a62b1b50c5",
     "2024.2.4": "d4a4ff7b056fb98f11c060f8bbf53fe6a547b209",
-    "2024.3": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c",
+    "2024.3": "HEAD",
     "2024.3.1": "e8a17c159fc4a4c05809b0871439cbdafe4d94e9",
     "2024.3.1.1": "e8a17c159fc4a4c05809b0871439cbdafe4d94e9",
     "2024.3.2": "ca88e99d46b570a0e9c8fa7f85780d5f155effc1",
     "2024.3.2.1": "6e923dd73b60ffe3ad58451c5f63cba9a65e998a",
     "2024.3.2.2": "ca88e99d46b570a0e9c8fa7f85780d5f155effc1",
     "2024.3.3": "01f0cb8afa350f9f8db113060137f326215809a2",
-    "2024.3.4": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c"
+    "2024.3.4": "HEAD",
+    "2024.3.4.1": "HEAD"
   },
   "x86_64-darwin": {
     "2023": "a47fdcf5b7cb7e303b9eb01296def51a3b6dce1a",
@@ -35,7 +36,7 @@
     "2023.3.4": "3a8da072db68074a393d4b06dbbf034606ef140a",
     "2023.3.5": "3c198c0d10a804df5fa88bfab9a36ab5a13837f0",
     "2023.3.6": "a47fdcf5b7cb7e303b9eb01296def51a3b6dce1a",
-    "2024": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c",
+    "2024": "HEAD",
     "2024.1": "2383601f23816dfec5a53dafbb07ce3ddeca00d6",
     "2024.1.1": "df99cb4d905b504ef8376fcdb10950a6544a4ddc",
     "2024.1.2": "89d24643440bd2cc59f4d7440f871d2236fb493f",
@@ -50,13 +51,14 @@
     "2024.2.2": "c96ffd727a1acf93e8ba7cff3e5bb246879fae18",
     "2024.2.3": "760ec17a3122deeae8acb9574be6c4a62b1b50c5",
     "2024.2.4": "d4a4ff7b056fb98f11c060f8bbf53fe6a547b209",
-    "2024.3": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c",
+    "2024.3": "HEAD",
     "2024.3.1": "e8a17c159fc4a4c05809b0871439cbdafe4d94e9",
     "2024.3.1.1": "e8a17c159fc4a4c05809b0871439cbdafe4d94e9",
     "2024.3.2": "ca88e99d46b570a0e9c8fa7f85780d5f155effc1",
     "2024.3.2.1": "6e923dd73b60ffe3ad58451c5f63cba9a65e998a",
     "2024.3.2.2": "ca88e99d46b570a0e9c8fa7f85780d5f155effc1",
     "2024.3.3": "01f0cb8afa350f9f8db113060137f326215809a2",
-    "2024.3.4": "4e8e1b71750af49fda529ed1769ee6ff0fd7f47c"
+    "2024.3.4": "HEAD",
+    "2024.3.4.1": "HEAD"
   }
 }
