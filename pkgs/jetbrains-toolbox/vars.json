@@ -1,18 +1,18 @@
 {
   "aarch64-darwin": {
-    "buildno": "3.6.1.85592",
-    "hash": "sha256-islydrfr1j2OlC3wyzGss+NlzjcyrMydYSv6fjFf4D0=",
+    "buildno": "3.6.2.85969",
+    "hash": "sha256-esf/AfRDGoWV05KWb7CfJBRQvkcs3bG5/IldcTuNZOA=",
     "live": "https://download.jetbrains.com/product?code=TBA&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release",
     "variant": "-arm64",
-    "version": "3.6.1"
+    "version": "3.6.2"
   },
   "x86_64-darwin": {
-    "buildno": "3.6.1.85592",
-    "hash": "sha256-E58+mSFTptDE0Vb2xpfFgDOQrAB9LHi1pR+Hd7TlSYQ=",
+    "buildno": "3.6.2.85969",
+    "hash": "sha256-Nu2JgexW7KcBCAKmIwjbS/mXd1nGuewWIgK3t2GGHmg=",
     "live": "https://download.jetbrains.com/product?code=TBA&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release",
     "variant": "",
-    "version": "3.6.1"
+    "version": "3.6.2"
   }
 }
