@@ -6,26 +6,9 @@
 }:
 
 let
-  vars = {
-    aarch64-darwin = rec {
-      arch = "arm64";
-      hash = "sha256-UTslhXnFtXjEqUEDQ7/bazZMM1CiKTq9b6ehHwhcoRs=";
-      live = "https://slack.com/ssb/download-osx";
-      version = "4.32.127";
-    };
-    universal-darwin = rec {
-      arch = "universal";
-      hash = "sha256-X2X/pD+zPVs2btihXDuMEaby9vxWuZchUztonJl7grk=";
-      live = "https://slack.com/ssb/download-osx";
-      version = "4.32.127";
-    };
-    x86_64-darwin = rec {
-      arch = "x64";
-      hash = "sha256-Wq4bbIFNI8XQuHgZQXmGZED7IgkTQdx2+M6uw943qkw=";
-      live = "https://slack.com/ssb/download-osx";
-      version = "4.32.127";
-    };
-  }.${stdenv.hostPlatform.system};
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -57,7 +40,7 @@ stdenv.mkDerivation rec {
   version = vars.version;
   src = fetchurl {
     url = "https://downloads.slack-edge.com/releases/macos/${vars.version}/prod/${vars.arch}/Slack-${vars.version}-macOS.dmg";
-    sha256 = vars.hash;
+    hash = vars.hash;
   };
 
   unpackPhase = ''
