@@ -134,11 +134,12 @@
     "146": "a95e080b445da6e96b970cbcac4f53351bf060c5",
     "146.0": "a95e080b445da6e96b970cbcac4f53351bf060c5",
     "146.0.1": "a95e080b445da6e96b970cbcac4f53351bf060c5",
-    "147": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
-    "147.0": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
+    "147": "HEAD",
+    "147.0": "HEAD",
     "147.0.1": "e87fe2c3cf78f88ecd637f58e02b9d1862a62936",
     "147.0.2": "3c89f5298f8af9503e3b2a32eab09d448afeb378",
-    "147.0.3": "0f8933275b2aaae0d295fe10c014c3dfe089cfba"
+    "147.0.3": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
+    "147.0.4": "HEAD"
   },
   "x86_64-darwin": {
     "112": "03b1a9ec7125f84a5af1979ecb492843ed9fe1aa",
@@ -275,10 +276,11 @@
     "146": "a95e080b445da6e96b970cbcac4f53351bf060c5",
     "146.0": "a95e080b445da6e96b970cbcac4f53351bf060c5",
     "146.0.1": "a95e080b445da6e96b970cbcac4f53351bf060c5",
-    "147": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
-    "147.0": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
+    "147": "HEAD",
+    "147.0": "HEAD",
     "147.0.1": "e87fe2c3cf78f88ecd637f58e02b9d1862a62936",
     "147.0.2": "3c89f5298f8af9503e3b2a32eab09d448afeb378",
-    "147.0.3": "0f8933275b2aaae0d295fe10c014c3dfe089cfba"
+    "147.0.3": "0f8933275b2aaae0d295fe10c014c3dfe089cfba",
+    "147.0.4": "HEAD"
   }
 }
