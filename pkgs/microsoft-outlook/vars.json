@@ -1,10 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-3bRqtH8+0dTXqG5syfZftIlCtdZfMPuodcGQDusrca0=",
+    "hash": "sha256-SUVeSf7oaPOgJGO0FTcsx4TaqgVg9c7pk033qN98xOk=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525137",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409OPIM2019.xml",
-    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.114.26102720_Updater.pkg",
-    "version": "16.114.26102720"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.114.26110224_Updater.pkg",
+    "version": "16.114.26110224"
   }
 }
