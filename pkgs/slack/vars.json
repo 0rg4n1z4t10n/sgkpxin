@@ -8,9 +8,9 @@
   },
   "universal-darwin": {
     "arch": "universal",
-    "hash": "sha256-Fe5TVM1PqsKrL2hb70WWcGLt/nsvG1dBqje0/yWAyfc=",
+    "hash": "sha256-TGnO39q8r3SyC9dweeVHdLJ6EQt9v035q4kq/NCdjYg=",
     "live": "https://slack.com/ssb/download-osx",
-    "version": "4.36.136"
+    "version": "4.36.138"
   },
   "x86_64-darwin": {
     "arch": "x64",
