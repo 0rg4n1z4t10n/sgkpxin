@@ -8,10 +8,9 @@
 }:
 
 let
-  vars = {
-    hash = "sha256-nfclcxWpual6m6OnYBHKvte8N4RRW2n6CY+Nge/scm0=";
-    # live = "https://github.com/osxfuse/osxfuse/releases/";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -43,10 +42,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "macfuse";
-  version = "4.5.0";
+  version = vars.version;
   src = fetchurl {
     url = "https://github.com/osxfuse/osxfuse/releases/download/macfuse-${version}/macfuse-${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
