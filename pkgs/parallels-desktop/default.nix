@@ -6,10 +6,9 @@
 }:
 
 let
-  vars = {
-    hash = "16901b4106a921c67b1ac1a31f865e27cd4a7be35417b1af815d701032caa145";
-    live = "https://update.parallels.com/desktop/v18/parallels/parallels_sbscr_updates.xml";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -39,10 +38,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "parallels-desktop";
-  version = "18.2.0-53488";
+  version = vars.version;
   src = fetchurl {
     url = "https://download.parallels.com/desktop/v${lib.versions.major version}/${version}/ParallelsDesktop-${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
