@@ -1,9 +1,9 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-irJE5PSp6gsrIhyFpIsOz+y+Utt/aa4Dp4kSGG+Q9so=",
+    "hash": "sha256-F6CdwpnBJaMZnL6W7/1KZvNgwkyVKUb+Yj8JIO9Dv0A=",
     "live": "https://go.microsoft.com/fwlink/?linkid=820886",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409ONMC2019.xml",
-    "version": "16.108.26041219"
+    "version": "16.108.26041915"
   }
 }
