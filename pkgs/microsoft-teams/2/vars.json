@@ -1,9 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-9/cK8MIRDBcrrmTZ+j8B3fYCbEDIMfklzKL9xbB9Lbc=",
+    "hash": "sha256-AIj/ABgKYOqdb1XgDrOAMa/wQH3ZqvMytT4x/h+Ikyg=",
     "live": "https://statics.teams.cdn.office.net/production-osx/enterprise/webview2/lkg/MicrosoftTeams.pkg",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409TEAMS21.xml",
-    "version": "24231.507.3099.9636"
+    "url": "https://teamsinstaller.public.onecdn.static.microsoft/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg",
+    "version": "26334.2006.5488.1498"
   }
 }
