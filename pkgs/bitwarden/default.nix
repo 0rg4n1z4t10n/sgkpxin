@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
   pname = "bitwarden";
   version = vars.version;
   src = fetchurl {
-    url = "https://github.com/bitwarden/clients/releases/download/desktop-v${version}/Bitwarden-${version}-universal-mac.zip";
+    url = vars.url or "https://github.com/bitwarden/clients/releases/download/desktop-v${version}/Bitwarden-${version}-universal-mac.zip";
     hash = vars.hash;
   };
 
