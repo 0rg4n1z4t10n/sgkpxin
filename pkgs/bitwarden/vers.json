@@ -1,12 +1,14 @@
 {
   "aarch64-darwin": {
-    "2023": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
-    "2023.5": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
-    "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e"
+    "2023": "HEAD",
+    "2023.5": "HEAD",
+    "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
+    "2023.5.1": "HEAD"
   },
   "x86_64-darwin": {
-    "2023": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
-    "2023.5": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
-    "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e"
+    "2023": "HEAD",
+    "2023.5": "HEAD",
+    "2023.5.0": "3a652d6eee3eea4f4d3c4e387b982f3561fbc77e",
+    "2023.5.1": "HEAD"
   }
 }
