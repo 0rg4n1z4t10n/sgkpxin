@@ -1,20 +1,20 @@
 {
   "aarch64-darwin": {
     "arch": "arm64",
-    "hash": "sha256-M4TtcvBfh0YyJGkbd2t2hxENi2iz7oWbRtzJ7k/5DCc=",
+    "hash": "sha256-co8B5EZKMmT2USppzXqdjNuPfu/57hCQwb9K6wlNQ3U=",
     "live": "https://slack.com/ssb/download-osx",
-    "version": "4.34.115"
+    "version": "4.34.119"
   },
   "universal-darwin": {
     "arch": "universal",
-    "hash": "sha256-9b1L0oTn2+SQp82OT7iII+I70Y4SiITNb9rKm7LeDjQ=",
+    "hash": "sha256-uOrrD340BVOcnID8LI+0FiUH1lcx3MhDO/LINmZy+ak=",
     "live": "https://slack.com/ssb/download-osx",
-    "version": "4.34.115"
+    "version": "4.34.119"
   },
   "x86_64-darwin": {
     "arch": "x64",
-    "hash": "sha256-hZ7mz+zh5yUJED3onvpkDY9cKTv+86nR8v2Q2mXmWtA=",
+    "hash": "sha256-wW+lO8ZrGMbepI3AzGl9xwfvGxNv1TOHVdtHpIyCWp8=",
     "live": "https://slack.com/ssb/download-osx",
-    "version": "4.34.115"
+    "version": "4.34.119"
   }
 }
