@@ -1,23 +1,23 @@
 {
   "aarch64-darwin": {
     "arch": "arm64",
-    "hash": "sha256-2Adk83FLwsb85zPD5cUpVKSqyTgyHH0mKDBHlMSOddc=",
+    "hash": "sha256-CKFTYwgZOjpWApR+wfKunUn4LORZXRyGjc2A1sTfu70=",
     "live": "https://slack.com/ssb/download-osx",
-    "url": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.44.63/Slack-4.44.63-macOS.dmg",
-    "version": "4.44.63"
+    "url": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.44.65/Slack-4.44.65-macOS.dmg",
+    "version": "4.44.65"
   },
   "universal-darwin": {
     "arch": "universal",
-    "hash": "sha256-xNOo7LmFip5H1hPy+RMNtBJn2Ehm+e5F6oBvKWWubgM=",
+    "hash": "sha256-flFkecIFSLtLH+ZR9W90957a3UVxP7AY5f0xO3Qbw5M=",
     "live": "https://slack.com/ssb/download-osx",
-    "url": "https://downloads.slack-edge.com/desktop-releases/mac/universal/4.44.63/Slack-4.44.63-macOS.dmg",
-    "version": "4.44.63"
+    "url": "https://downloads.slack-edge.com/desktop-releases/mac/universal/4.44.65/Slack-4.44.65-macOS.dmg",
+    "version": "4.44.65"
   },
   "x86_64-darwin": {
     "arch": "x64",
-    "hash": "sha256-6iWVock7hgBuGZ/SSTje+wa4uw0QpXTrs1Nup99m2/g=",
+    "hash": "sha256-wZB5nrAG22UTRp/ckRvKQa+IBJRi1TOLjTs8t1r7EPo=",
     "live": "https://slack.com/ssb/download-osx",
-    "url": "https://downloads.slack-edge.com/desktop-releases/mac/x64/4.44.63/Slack-4.44.63-macOS.dmg",
-    "version": "4.44.63"
+    "url": "https://downloads.slack-edge.com/desktop-releases/mac/x64/4.44.65/Slack-4.44.65-macOS.dmg",
+    "version": "4.44.65"
   }
 }
