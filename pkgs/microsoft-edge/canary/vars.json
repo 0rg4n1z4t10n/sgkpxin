@@ -1,16 +1,18 @@
 {
   "universal-darwin": {
     "guid": "03adf619-38c6-4249-95ff-4a01c0ffc962",
-    "hash": "sha256-fMMdZanK35V+2lGEcdHg/y29WAhCmmizIObEditB9tw=",
+    "hash": "sha256-nOHBAbvSmYNBiSqGW+6dC3tlv2oulUKbCe8RimmTjCU=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2093293",
     "meta": "https://officecdnmac.microsoft.com/pr/03adf619-38c6-4249-95ff-4a01c0ffc962/MacAutoupdate/0409EDCN01.xml",
-    "version": "115.0.1876.0"
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a21b66e5-7f4d-40a0-ad70-33300fd17b10/MicrosoftEdgeCanary-162.0.4473.0.pkg",
+    "version": "162.0.4473.0"
   },
   "x86_64-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-ASElvP+NRy5owv0n+Njo256ZU6Y2AfacwsqkfbnZ4sc=",
+    "hash": "sha256-nOHBAbvSmYNBiSqGW+6dC3tlv2oulUKbCe8RimmTjCU=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2069147",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409EDCN01.xml",
-    "version": "115.0.1876.0"
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a21b66e5-7f4d-40a0-ad70-33300fd17b10/MicrosoftEdgeCanary-162.0.4473.0.pkg",
+    "version": "162.0.4473.0"
   }
 }
