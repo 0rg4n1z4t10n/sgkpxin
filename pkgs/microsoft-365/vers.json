@@ -1,12 +1,12 @@
 {
   "aarch64-darwin": {
-    "16": "HEAD",
-    "16.70": "HEAD",
-    "16.70.23021201": "HEAD"
+    "16": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe",
+    "16.70": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe",
+    "16.70.23021201": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe"
   },
   "x86_64-darwin": {
-    "16": "HEAD",
-    "16.70": "HEAD",
-    "16.70.23021201": "HEAD"
+    "16": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe",
+    "16.70": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe",
+    "16.70.23021201": "dfca96bd4f1c9bf7b8427c54f4df4a276dbafcbe"
   }
 }
