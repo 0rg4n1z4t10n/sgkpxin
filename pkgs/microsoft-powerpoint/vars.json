@@ -1,10 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-IJY7FtIP0MYMF13luWPYpmiTXpZION3hWj2lTix9RhE=",
+    "hash": "sha256-pUvtMPcFUKOScpSC31DZbzzqSpqiNzFBMcWHm/48cMg=",
     "live": "https://go.microsoft.com/fwlink/?linkid=525136",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409PPT32019.xml",
-    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.114.26102720_Updater.pkg",
-    "version": "16.114.26102720"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.114.26110224_Updater.pkg",
+    "version": "16.114.26110224"
   }
 }
