@@ -33,14 +33,14 @@
     "2024.3.6": "97018b85b10704f442f37bd9ed5e58b78cab81dc",
     "2024.3.7": "d8e5a32e8ae22c6e330a368a79f2bd6bd9bbb64c",
     "2024.3.7.1": "d8e5a32e8ae22c6e330a368a79f2bd6bd9bbb64c",
-    "2025": "HEAD",
-    "2025.1": "HEAD",
+    "2025": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
+    "2025.1": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
     "2025.1.1": "aa856dfa09a9301d06972b8d91bd18a760531d15",
     "2025.1.1.1": "aa856dfa09a9301d06972b8d91bd18a760531d15",
     "2025.1.2": "8838515da575da325664477fdcbd964753025007",
     "2025.1.3": "2165c6df61af03e058b3c43423e59017a6bdd243",
-    "2025.1.4": "HEAD",
-    "2025.1.4.1": "HEAD"
+    "2025.1.4": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
+    "2025.1.4.1": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff"
   },
   "x86_64-darwin": {
     "2023": "a47fdcf5b7cb7e303b9eb01296def51a3b6dce1a",
@@ -76,13 +76,13 @@
     "2024.3.6": "97018b85b10704f442f37bd9ed5e58b78cab81dc",
     "2024.3.7": "d8e5a32e8ae22c6e330a368a79f2bd6bd9bbb64c",
     "2024.3.7.1": "d8e5a32e8ae22c6e330a368a79f2bd6bd9bbb64c",
-    "2025": "HEAD",
-    "2025.1": "HEAD",
+    "2025": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
+    "2025.1": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
     "2025.1.1": "aa856dfa09a9301d06972b8d91bd18a760531d15",
     "2025.1.1.1": "aa856dfa09a9301d06972b8d91bd18a760531d15",
     "2025.1.2": "8838515da575da325664477fdcbd964753025007",
     "2025.1.3": "2165c6df61af03e058b3c43423e59017a6bdd243",
-    "2025.1.4": "HEAD",
-    "2025.1.4.1": "HEAD"
+    "2025.1.4": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff",
+    "2025.1.4.1": "10bc209bcc2ac9ca8fef6d52d526fb516c4bceff"
   }
 }
