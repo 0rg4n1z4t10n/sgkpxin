@@ -1,12 +1,16 @@
 {
   "aarch64-darwin": {
-    "4": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
+    "4": "HEAD",
     "4.5": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
-    "4.5.0": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0"
+    "4.5.0": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
+    "4.6": "HEAD",
+    "4.6.0": "HEAD"
   },
   "x86_64-darwin": {
-    "4": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
+    "4": "HEAD",
     "4.5": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
-    "4.5.0": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0"
+    "4.5.0": "c258daa08df1fcf5308798d3c1f1b37be05ff9b0",
+    "4.6": "HEAD",
+    "4.6.0": "HEAD"
   }
 }
