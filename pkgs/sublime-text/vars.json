@@ -1,7 +1,7 @@
 {
   "universal-darwin": {
-    "hash": "sha256-G5JBWov0O9wKDX+pkk+AxHOJjLovN+4roqKH5XHlMOE=",
+    "hash": "sha256-oCY/NmYPE5gbslsF6WhoFCnOX2cTSHbNkDL/qC4ZBNU=",
     "live": "https://sublimetext.com/updates/4/stable_update_check",
-    "version": "4213"
+    "version": "4215"
   }
 }
