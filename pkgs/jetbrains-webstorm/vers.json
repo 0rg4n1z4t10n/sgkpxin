@@ -66,7 +66,7 @@
     "2025.3.6.1": "38f68e54e4cc6bd22b5af2c989f52ece74936ebc",
     "2025.3.6.2": "bc007c926bb39666d30acf659b90ca9f0c0ee77d",
     "2025.3.6.3": "ea5d9cdb4c879b25a99474525a7b4ce66041da8b",
-    "2026": "HEAD",
+    "2026": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf",
     "2026.1": "4d2e701d6351a8acc69fe41c1efa94fe8b7fbbe5",
     "2026.1.1": "2e8924c0c2d7667075ce05564d9e5dd9b0f25886",
     "2026.1.2": "4c73783e9b671dce8806ba2c5364dc0d6ad76f7e",
@@ -87,11 +87,11 @@
     "2026.2.5.1": "005bec742a2b9be88c9cb819fb65c3eb3f36c2dd",
     "2026.2.6": "86d5da6f3b5eea46cbe2b8f41d56254250e3f7da",
     "2026.2.7": "f6e5ed4fc7cba54dd38fb33254d9fbd02b9ec991",
-    "2026.3": "HEAD",
+    "2026.3": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf",
     "2026.3.0": "2bf0a297164d7ae27c946e32645c3c17da973c3f",
     "2026.3.0.1": "2bf0a297164d7ae27c946e32645c3c17da973c3f",
     "2026.3.1": "8cc51f7d448f45007c2f17178086100afe7cfbf7",
-    "2026.3.2": "HEAD"
+    "2026.3.2": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf"
   },
   "x86_64-darwin": {
     "2023": "27053ccb1c8bd865216e5f4541821e614bc0b843",
@@ -160,7 +160,7 @@
     "2025.3.6.1": "38f68e54e4cc6bd22b5af2c989f52ece74936ebc",
     "2025.3.6.2": "bc007c926bb39666d30acf659b90ca9f0c0ee77d",
     "2025.3.6.3": "ea5d9cdb4c879b25a99474525a7b4ce66041da8b",
-    "2026": "HEAD",
+    "2026": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf",
     "2026.1": "4d2e701d6351a8acc69fe41c1efa94fe8b7fbbe5",
     "2026.1.1": "2e8924c0c2d7667075ce05564d9e5dd9b0f25886",
     "2026.1.2": "4c73783e9b671dce8806ba2c5364dc0d6ad76f7e",
@@ -181,10 +181,10 @@
     "2026.2.5.1": "005bec742a2b9be88c9cb819fb65c3eb3f36c2dd",
     "2026.2.6": "86d5da6f3b5eea46cbe2b8f41d56254250e3f7da",
     "2026.2.7": "f6e5ed4fc7cba54dd38fb33254d9fbd02b9ec991",
-    "2026.3": "HEAD",
+    "2026.3": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf",
     "2026.3.0": "2bf0a297164d7ae27c946e32645c3c17da973c3f",
     "2026.3.0.1": "2bf0a297164d7ae27c946e32645c3c17da973c3f",
     "2026.3.1": "8cc51f7d448f45007c2f17178086100afe7cfbf7",
-    "2026.3.2": "HEAD"
+    "2026.3.2": "d7ecb26792fef50bfe95caff30ad3758bea5e2cf"
   }
 }
