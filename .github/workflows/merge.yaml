@@ -5,9 +5,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
-concurrency:
-  group: merge
-  cancel-in-progress: false
+# No concurrency group: GitHub cancels all but the newest pending run of a
+# group, which dropped merges. merge.sh retries when another merge wins.
 jobs:
   main:
     runs-on: ubuntu-latest

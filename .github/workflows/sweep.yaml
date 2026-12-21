@@ -1,0 +1,40 @@
+name: sweep
+on:
+  # Merges tested bump/* branches whose merge didn't happen.
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+concurrency:
+  group: sweep
+  cancel-in-progress: true
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: config git
+        run: |
+          git config --global 'user.name' 'github-actions[bot]'
+          git config --global 'user.email' '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: make sweep
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          ./hack/workflows/sweep.sh
+      - name: report
+        if: always()
+        env:
+          SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          touch "${SUMMARY}"
+          cat "${SUMMARY}" >> "${GITHUB_STEP_SUMMARY}"
+          MSG="$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "${SUMMARY}" | awk '{ printf "%s%%0A", $0 }')"
+          echo "::notice title=sweep summary::${MSG}"
