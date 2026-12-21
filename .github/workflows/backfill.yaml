@@ -40,6 +40,9 @@ jobs:
         run: |
           python3 "${TOOL}/convert.py" . > /dev/null
           ALL="$(python3 "${TOOL}/collect.py" --list .)"
+          # hack/backfill/only.txt, when not empty, limits a run to the packages it lists
+          ONLY="$(grep -v '^#' "${TOOL}/only.txt" 2>/dev/null | xargs || true)"
+          if [ -n "${ONLY}" ]; then ALL="$(jq -c --arg only "${ONLY}" '[.[] | select(. as $p | ($only | split(" ") | any(. == $p)))]' <<< "${ALL}")"; SLOW=''; fi
           if [ '${{ github.event_name }}' = 'workflow_dispatch' ] && [ '${{ inputs.slow }}' = 'true' ]; then SLOW=''; fi
           echo "pkgs=$(jq -c --arg slow "${SLOW}" '[.[] | select(. as $p | ($slow | split(" ") | any(. == $p)) | not)]' <<< "${ALL}")" >> "${GITHUB_OUTPUT}"
   collect:
@@ -114,10 +117,12 @@ jobs:
       - id: apply
         run: |
           echo "base=$(git -C base rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
+          export ONLY="$(grep -v '^#' "${TOOL}/only.txt" 2>/dev/null | xargs || true)"
           python3 "${TOOL}/apply.py" base data summary.md branches.json
           cat summary.md >> "${GITHUB_STEP_SUMMARY}"
           # one bump/backfill/<pkg> branch per package; branches of an earlier run that have nothing now go away
           OLD="$(git -C base ls-remote --heads origin 'bump/backfill/*' | awk '{ print $2 }')"
+          [ -n "${ONLY}" ] && OLD="$(for P in ${ONLY}; do echo "refs/heads/bump/backfill/$(tr '#' '/' <<< "${P}")"; done)"
           for B in ${OLD}; do
             jq -e --arg b "${B#refs/heads/}" 'any(.branch == $b)' branches.json > /dev/null || git -C base push origin --delete "${B}" || true
           done

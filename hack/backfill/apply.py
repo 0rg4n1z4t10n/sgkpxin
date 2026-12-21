@@ -243,6 +243,9 @@ def main():
     import collect
     base = head(repo)
     packages = collect.all_packages(repo)
+    only = os.environ.get('ONLY', '').split()
+    if only:
+        packages = [p for p in packages if p in only]
     commits = bump_commits(repo)
     data = {}
     for f in sorted(glob.glob(os.path.join(data_dir, '*.json'))):

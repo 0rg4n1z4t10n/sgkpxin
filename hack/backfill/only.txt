@@ -1,0 +1,6 @@
+# packages to backfill in the next run (empty: all of them)
+microsoft-word
+microsoft-excel
+microsoft-onenote
+microsoft-onedrive
+microsoft-teams#2

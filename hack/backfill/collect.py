@@ -22,7 +22,7 @@ GUIDS = {
     'Internal': '03adf619-38c6-4249-95ff-4a01c0ffc962',
 }
 LOG = []
-BASE_REV = '9fb97cb9'  # last upstream commit (2025-02-09)
+BASE_REV = '9fb97cb37f53ef285631e214e7fd9ca181ec8f11'  # last upstream commit (2025-02-09)
 CACHE = {}  # (version, system) -> partial vars, from the previous run's data (backfill-data branch)
 
 
