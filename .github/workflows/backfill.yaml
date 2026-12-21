@@ -7,15 +7,20 @@ on:
   push:
     branches:
       - backfill
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      slow:
+        description: Also collect the slow packages (Microsoft 365)
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
-concurrency:
-  group: backfill
-  cancel-in-progress: false
 env:
   TOOL: ${{ github.workspace }}/tool/hack/backfill
+  # packages whose collection takes hours (Microsoft 365 installers are ~3 GB per version): not collected
+  # in this run, their newest earlier result is applied instead
+  SLOW: microsoft-365
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -34,7 +39,9 @@ jobs:
         working-directory: base
         run: |
           python3 "${TOOL}/convert.py" . > /dev/null
-          echo "pkgs=$(python3 "${TOOL}/collect.py" --list .)" >> "${GITHUB_OUTPUT}"
+          ALL="$(python3 "${TOOL}/collect.py" --list .)"
+          if [ '${{ github.event_name }}' = 'workflow_dispatch' ] && [ '${{ inputs.slow }}' = 'true' ]; then SLOW=''; fi
+          echo "pkgs=$(jq -c --arg slow "${SLOW}" '[.[] | select(. as $p | ($slow | split(" ") | any(. == $p)) | not)]' <<< "${ALL}")" >> "${GITHUB_OUTPUT}"
   collect:
     needs: plan
     runs-on: ubuntu-latest
@@ -61,7 +68,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BACKFILL_CACHE: ${{ github.workspace }}/cache/data/${{ steps.name.outputs.safe }}.json
         run: |
-          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" ../cache || true
+          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" ../cache || mkdir -p ../cache/data
+          # a newer artifact of a run that hasn't published yet beats the branch
+          bash "${TOOL}/fetch-cache.sh" '${{ steps.name.outputs.safe }}' ../cache/data || true
           python3 "${TOOL}/convert.py" . > /dev/null
           mkdir -p ../data
           python3 "${TOOL}/collect.py" . '${{ matrix.pkg }}' '../data/${{ steps.name.outputs.safe }}.json'
@@ -91,6 +100,17 @@ jobs:
           pattern: data-*
           path: data
           merge-multiple: true
+      - name: earlier results of slow packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" cache || mkdir -p cache/data
+          for P in ${SLOW}; do
+            S="$(tr '#/' '--' <<< "${P}")"
+            [ -f "data/${S}.json" ] && continue
+            bash "${TOOL}/fetch-cache.sh" "${S}" cache/data || true
+            [ -f "cache/data/${S}.json" ] && cp "cache/data/${S}.json" data/ && echo "using earlier data for ${P}"
+          done
       - id: apply
         run: |
           echo "base=$(git -C base rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
