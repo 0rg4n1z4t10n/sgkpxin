@@ -4,7 +4,6 @@
     "hash": "sha256-jAJM1AjDe20pIVRxZeksc0yWHcSThZk4N5HjuNZJcxk=",
     "live": "https://download.jetbrains.com/product?code=PCP&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true&type=release",
-    "url": "https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.dmg",
     "variant": "-aarch64",
     "version": "2026.3.2"
   },
@@ -13,7 +12,6 @@
     "hash": "sha256-kM82k8oUGZN5i3Kb1dyjGXRGVN/NoplRomFaw1yShUk=",
     "live": "https://download.jetbrains.com/product?code=PCP&platform=mac&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=PCP&latest=true&type=release",
-    "url": "https://download.jetbrains.com/python/pycharm-2026.3.2.dmg",
     "variant": "",
     "version": "2026.3.2"
   }
