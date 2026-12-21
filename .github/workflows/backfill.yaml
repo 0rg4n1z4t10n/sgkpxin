@@ -1,0 +1,130 @@
+name: backfill
+# Finds every package version released since the last recorded one, and commits them the way
+# hack/workflows/bump.sh does (one bump + one vers commit per version) on branch backfill/result,
+# built on master. backfill/result must be merged with a merge commit (vers.json points at its commits).
+# Collected data, the summary and the validation report go to branch backfill/data.
+on:
+  push:
+    branches:
+      - backfill
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: backfill
+  cancel-in-progress: true
+env:
+  TOOL: ${{ github.workspace }}/tool/hack/backfill
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      pkgs: ${{ steps.list.outputs.pkgs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          path: base
+      - id: list
+        working-directory: base
+        run: |
+          python3 "${TOOL}/convert.py" . > /dev/null
+          echo "pkgs=$(python3 "${TOOL}/collect.py" --list .)" >> "${GITHUB_OUTPUT}"
+  collect:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        pkg: ${{ fromJSON(needs.plan.outputs.pkgs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          path: base
+      - id: name
+        run: echo "safe=$(tr '#/' '--' <<< '${{ matrix.pkg }}')" >> "${GITHUB_OUTPUT}"
+      - name: collect ${{ matrix.pkg }}
+        working-directory: base
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 "${TOOL}/convert.py" . > /dev/null
+          mkdir -p ../data
+          python3 "${TOOL}/collect.py" . '${{ matrix.pkg }}' '../data/${{ steps.name.outputs.safe }}.json'
+          jq -r '"\(.pkg): \(.status), \(.entries | length) new versions, \(.issues | length) notes"' '../data/${{ steps.name.outputs.safe }}.json' >> "${GITHUB_STEP_SUMMARY}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ steps.name.outputs.safe }}
+          path: data/
+  apply:
+    needs: collect
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      pkgs: ${{ steps.apply.outputs.pkgs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          path: base
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: data-*
+          path: data
+          merge-multiple: true
+      - id: apply
+        run: |
+          python3 "${TOOL}/apply.py" base data summary.md
+          cat summary.md >> "${GITHUB_STEP_SUMMARY}"
+          git -C base push -f origin HEAD:refs/heads/backfill/result
+          echo "pkgs=$(jq -sc '[.[] | select(.status == "ok") | .pkg]' data/*.json)" >> "${GITHUB_OUTPUT}"
+      - name: publish data
+        run: |
+          mkdir pub && cd pub && git init -q -b backfill/data
+          cp -r ../data ../summary.md .
+          git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "backfill data for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/backfill/data
+  validate:
+    needs: apply
+    if: ${{ !cancelled() && needs.apply.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: backfill/result
+          path: base
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixpkgs-25.11-darwin
+      - name: evaluate every recorded version
+        working-directory: base
+        env:
+          NIXPKGS_ALLOW_UNFREE: '1'
+        run: |
+          PKGS="$(jq -r '.[]' <<< '${{ needs.apply.outputs.pkgs }}') adguard bitwarden gpg-suite macfuse microsoft-365 microsoft-visual-studio-code mozilla-firefox parallels-desktop slack sublime-text jetbrains-clion#classic jetbrains-intellij-idea#ultimate jetbrains-intellij-idea#community jetbrains-pycharm#professional jetbrains-pycharm#community microsoft-edge#stable microsoft-edge#beta microsoft-edge#dev microsoft-teams#2"
+          python3 "${TOOL}/validate.py" . $(tr ' ' '\n' <<< "${PKGS}" | sort -u) | tee ../validate.md
+          cat ../validate.md >> "${GITHUB_STEP_SUMMARY}"
+      - name: publish report
+        run: |
+          git clone -q --depth 1 -b backfill/data "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" pub
+          cp validate.md pub/ && cd pub && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'validation report'
+          git push origin HEAD:refs/heads/backfill/data
