@@ -1,4 +1,4 @@
-VENDORS := jetbrains microsoft onedrive visual-studio
+VENDORS := edge jetbrains microsoft onedrive
 
 all: $(VENDORS)
 .PHONY: all

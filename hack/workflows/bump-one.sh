@@ -30,6 +30,24 @@ VERS="../../pkgs/${PTH}/vers.json"
 PKG="${PKG}" nix eval --impure --show-trace --write-to "${TEMP}" -f './vers.nix'
 jq -S '.' "${TEMP}" > "${VERS}"
 
+# Keep an existing branch that already carries this exact update, even when the
+# default branch moved on: re-pushing it would only restart its tests.
+OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
+if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
+    && git diff --quiet "${OLD}" -- ":/pkgs/${PTH}/vars.json" \
+    && [[ "$(git show "${OLD}:pkgs/${PTH}/vers.json" | jq -cS 'map_values(keys)')" == "$(jq -cS 'map_values(keys)' "${VERS}")" ]]
+then
+    git checkout -- ":/pkgs/${PTH}"
+    if [[ "${RETEST}" == '1' ]]
+    then
+        gh workflow run 'test.yaml' --ref "${BRANCH}"
+        echo "- \`${PKG}\`: \`${BRANCH}\` already up to date, test started again" >> "${SUMMARY}"
+    else
+        echo "- \`${PKG}\`: \`${BRANCH}\` already up to date" >> "${SUMMARY}"
+    fi
+    exit 0
+fi
+
 VER="$(jq -r 'to_entries | map({ key, value: .value | last(to_entries[] | select(.value == "HEAD").key) }) | group_by(.value) | map("\(.[0].value)@\(map(.key | sub("-darwin"; "")) | join(","))") | join(" ")' "${VERS}")"
 
 git add -v ":/pkgs/${PTH}"
@@ -45,17 +63,7 @@ git commit -m "vers ${PKG} at ${HASH} as ${VER}"
 
 rm -fv "${TEMP}"
 
-OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
-NEW="$(git rev-parse 'HEAD')"
-
-if [[ "${OLD}" != "${NEW}" ]]
-then
-    git push -f "${REMOTE}" "HEAD:refs/heads/${BRANCH}"
-elif [[ "${RETEST}" != '1' ]]
-then
-    echo "- \`${PKG}\` ${VER}: \`${BRANCH}\` unchanged, not tested again" >> "${SUMMARY}"
-    exit 0
-fi
+git push -f "${REMOTE}" "HEAD:refs/heads/${BRANCH}"
 
 PR_S="$(gh pr view "${BRANCH}" --json 'state' --jq '.state' || true)"
 if [[ "${PR_S}" != 'OPEN' ]]
