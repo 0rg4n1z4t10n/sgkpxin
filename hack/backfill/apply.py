@@ -226,8 +226,12 @@ def apply_package(repo, pkg, data, summary):
             for s, partial in e['vars'].items():
                 if s not in vars_:
                     continue
-                rec = have.get(s, {}).get(partial['version'])
-                if rec and owner(repo, pkg, rec, s) == partial['version']:
+                # vers.json is keyed by build platform; a universal-darwin vars entry serves all of them
+                targets = [s] if s in have or s != 'universal-darwin' else list(have) or [s]
+                if s == 'universal-darwin':
+                    targets = [t for t in have if t not in vars_] or [s]
+                if all(have.get(t, {}).get(partial['version'])
+                       and owner(repo, pkg, have[t][partial['version']], t) == partial['version'] for t in targets):
                     continue
                 nv = dict(vars_[s])
                 nv.pop('url', None)
