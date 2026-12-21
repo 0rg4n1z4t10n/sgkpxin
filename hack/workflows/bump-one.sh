@@ -33,11 +33,13 @@ jq -S '.' "${TEMP}" > "${VERS}"
 # Keep an existing branch that already carries this exact update, even when the
 # default branch moved on: re-pushing it would only restart its tests. Rebuild
 # it when the build or test machinery or the package's own Nix code changed
-# since, so it's tested with that.
+# since, so it's tested with that, and when something else (a backfill) changed
+# the package on the default branch, so the branch merges cleanly.
 OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
 if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
     && git diff --quiet "${OLD}" "refs/remotes/${REMOTE}/HEAD" -- ':/.github' ':/hack' ':/util' ':/default.nix' \
         ":/pkgs/${PKG%%#*}" ':(exclude,glob)**/vars.json' ':(exclude,glob)**/vers.json' \
+    && git diff --quiet "$(git merge-base "${OLD}" "refs/remotes/${REMOTE}/HEAD")" "refs/remotes/${REMOTE}/HEAD" -- ":/pkgs/${PKG%%#*}" \
     && git diff --quiet "${OLD}" -- ":/pkgs/${PTH}/vars.json" \
     && [[ "$(git show "${OLD}:pkgs/${PTH}/vers.json" | jq -cS 'map_values(keys)')" == "$(jq -cS 'map_values(keys)' "${VERS}")" ]]
 then
