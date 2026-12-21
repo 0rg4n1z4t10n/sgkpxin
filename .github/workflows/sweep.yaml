@@ -6,7 +6,7 @@ on:
   workflow_call: {}
   schedule:
     # Off the hour: GitHub delays and drops scheduled runs at :00 under load.
-    - cron: '7,37 * * * *'
+    - cron: '9,39 * * * *'
   workflow_dispatch: {}
 permissions:
   actions: write
