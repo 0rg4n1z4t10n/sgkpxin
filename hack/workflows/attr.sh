@@ -20,7 +20,7 @@ DIFF="$(git diff --cached --name-status "${BASE}")"
 
 # Files outside pkgs/ that change how every package builds; any other change
 # outside pkgs/ (vendor feeds, bump, merge, the workflows) builds nothing.
-SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|arch\.nix))$'
+SHARED='^[^[:space:]]+[[:space:]]+(default\.nix|util/.+|hack/workflows/(Makefile|arch\.nix))$'
 NPKG="$(grep -E "${SHARED}" <<< "${DIFF:-M\tdefault.nix}" || true)"
 if [ ! -z "${NPKG}" ]
 then

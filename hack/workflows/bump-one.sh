@@ -36,6 +36,17 @@ jq -S '.' "${TEMP}" > "${VERS}"
 # since, so it's tested with that, and when something else (a backfill) changed
 # the package on the default branch, so the branch merges cleanly.
 OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
+
+# Someone added commits on top of the bump (a fix to the package, say): a
+# rebuild would drop them, so the branch is left alone until it merges.
+if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
+    && [[ "$(git log -1 --format='%s' "${OLD}")" != "vers ${PKG} at "* ]]
+then
+    git checkout -- ":/pkgs/${PTH}"
+    echo "- \`${PKG}\`: \`${BRANCH}\` has commits on top of the bump, left as is" >> "${SUMMARY}"
+    exit 0
+fi
+
 if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
     && git diff --quiet "${OLD}" "refs/remotes/${REMOTE}/HEAD" -- ':/util' ':/default.nix' \
         ":/pkgs/${PKG%%#*}" ':(exclude,glob)**/vars.json' ':(exclude,glob)**/vers.json' \

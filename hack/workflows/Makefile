@@ -1,5 +1,5 @@
-# Used by the workflows in .github/workflows/. A change here, in default.nix or
-# in util/ makes the next push to master test every package on both archs.
+# Used by the workflows in .github/workflows/. A push to master that changes
+# this file, default.nix or util/ tests every package on both archs.
 
 all:
 .PHONY: all
