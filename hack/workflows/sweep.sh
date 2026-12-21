@@ -83,24 +83,32 @@ done
 
 # master: a full test run (after a push that changes shared files) whose builds
 # were cancelled gets those builds tested again, per arch, until each one has
-# run. Merge commits have no check runs, so nothing is done for them.
-SHA="${MASTER_SHA:-$(git ls-remote "${REMOTE}" 'refs/heads/master' | cut -f '1')}"
-LATEST="$(mktemp)"
-PAGE=1
-while :
+# run. Merges after that push only add packages that were tested on their own
+# branch, so the newest result of each build since that push counts.
+FULL="$(git log --first-parent -1 --format='%H' "refs/remotes/${REMOTE}/master" -- \
+    ':/default.nix' ':/util' ':/hack/workflows/Makefile' ':/hack/workflows/arch.nix')"
+ALL="$(mktemp)"
+for SHA in $(git rev-list --first-parent "${FULL}^..refs/remotes/${REMOTE}/master")
 do
-    gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100&page=${PAGE}" --jq '.check_runs[]' > "${LATEST}.page"
-    cat "${LATEST}.page" >> "${LATEST}"
-    if [[ "$(jq -s 'length' "${LATEST}.page")" -lt 100 ]]
-    then
-        break
-    fi
-    PAGE=$(( PAGE + 1 ))
+    PAGE=1
+    while :
+    do
+        gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100&filter=all&page=${PAGE}" --jq '.check_runs[]' > "${ALL}.page"
+        cat "${ALL}.page" >> "${ALL}"
+        if [[ "$(jq -s 'length' "${ALL}.page")" -lt 100 ]]
+        then
+            break
+        fi
+        PAGE=$(( PAGE + 1 ))
+    done
 done
-rm -f "${LATEST}.page"
+rm -f "${ALL}.page"
+LATEST="$(mktemp)"
+jq -s 'group_by(.name) | map(sort_by(.started_at // "") | last) | .[]' "${ALL}" > "${LATEST}"
+RUNS="$(jq -s '[.[] | select(.name == "matrix")] | length' "${ALL}")"
+rm -f "${ALL}"
 
 BUSY="$(jq -s '[.[] | select(.status != "completed" and (.name | startswith("sweep") | not))] | length' "${LATEST}")"
-RUNS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=matrix&filter=all&per_page=100" --jq '.total_count')"
 if [[ "${BUSY}" == '0' ]] && [[ "${RUNS}" != '0' ]]
 then
     FAILED="$(jq -sr '[.[] | select((.name | test(" \\(")) and .conclusion == "failure") | .name] | join(", ")' "${LATEST}")"
@@ -117,7 +125,7 @@ then
             echo "- \`master\`: $(jq 'length' <<< "${ATTR}") ${ARCH} builds were cancelled, testing them again" >> "${SUMMARY}"
         fi
     done
-    if [[ -z "${FAILED}" ]] && [[ "$(jq -s '[.[] | select((.name | test(" \\(")) and .conclusion != "success")] | length' "${LATEST}")" == '0' ]]
+    if [[ -z "${FAILED}" ]] && [[ "$(jq -s '[.[] | select((.name | test(" \\(")) and .conclusion != "success" and .conclusion != "skipped")] | length' "${LATEST}")" == '0' ]]
     then
         echo "- \`master\`: every build passed" >> "${SUMMARY}"
     fi
