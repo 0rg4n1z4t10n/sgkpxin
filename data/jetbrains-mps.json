@@ -1,0 +1,611 @@
+{
+  "current": {
+    "aarch64-darwin": "2024.3",
+    "x86_64-darwin": "2024.3"
+  },
+  "entries": [
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "243.24978.546",
+          "hash": "sha256-1QAPcwnTbOZZKbzchbNvVDytsqXMLwZ1s17baUib3o4=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos-aarch64.dmg",
+          "version": "2024.3.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "243.24978.546",
+          "hash": "sha256-o21G1qKfX4aZGx0egnK7wnvwCixeVi/n+z+VB1utyFw=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos.dmg",
+          "version": "2024.3.1"
+        }
+      },
+      "version": "2024.3.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "243.24978.603",
+          "hash": "sha256-nmuPtTQYzvVb28aQzByBfzmxK4HMOYVSLCTuf2+lw2Q=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos-aarch64.dmg",
+          "version": "2024.3.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "243.24978.603",
+          "hash": "sha256-CbaRh9n+teF4ZfzeyIzoqVxJM6gXbjeiJMJRtg1a7QE=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos.dmg",
+          "version": "2024.3.2"
+        }
+      },
+      "version": "2024.3.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "243.26053.638",
+          "hash": "sha256-fw1w2ZbxPJ/9p/EZgtwLMjpaLHYG2JOy9ywJIwBhJqM=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos-aarch64.dmg",
+          "version": "2024.3.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "243.26053.638",
+          "hash": "sha256-Z6byjWko2mzXC+rvViZ7hCPNwWUWRbf92rt/BMrfFQo=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos.dmg",
+          "version": "2024.3.3"
+        }
+      },
+      "version": "2024.3.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "243.28141.657",
+          "hash": "sha256-gdhgG81SthPKGTyg5NXpPnfzxoLA4EaZQBPl4zlcKmk=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos-aarch64.dmg",
+          "version": "2024.3.4"
+        },
+        "x86_64-darwin": {
+          "buildno": "243.28141.657",
+          "hash": "sha256-FiNyQcl1OjGGYOXabvjgts2OxX3edjx3/Pa1sB34Q7U=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos.dmg",
+          "version": "2024.3.4"
+        }
+      },
+      "version": "2024.3.4"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "243.28141.665",
+          "hash": "sha256-yMS2aImgGBcRbc755G3JNPa9Q8mpvayKZn/JrW2Ampg=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos-aarch64.dmg",
+          "version": "2024.3.5"
+        },
+        "x86_64-darwin": {
+          "buildno": "243.28141.665",
+          "hash": "sha256-9Pq53YE/0PgKrHE/vChywDwpBeHkhuEOZP4dXGvERLI=",
+          "url": "https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos.dmg",
+          "version": "2024.3.5"
+        }
+      },
+      "version": "2024.3.5"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.23774.423",
+          "hash": "sha256-yyqqYxElKmVe9V+BPT3/eIkMKhDPCu/4hQGMMWOQSGs=",
+          "version": "2025.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.23774.423",
+          "hash": "sha256-HdroVpyKlr7rXoXSDx7tkRWs5TKhFUtWJPUmy0nd6qg=",
+          "version": "2025.1"
+        }
+      },
+      "version": "2025.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.28774.610",
+          "hash": "sha256-6yEjOY6x2Jwy6Vz4hPlg1qT474ZmkDTR8wolQPCvLrA=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos-aarch64.dmg",
+          "version": "2025.1.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.28774.610",
+          "hash": "sha256-h5oezvKg8iA+yHOa8vLdd7ej1Mxr8PDjBwkSze1/V9o=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos.dmg",
+          "version": "2025.1.1"
+        }
+      },
+      "version": "2025.1.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.28774.648",
+          "hash": "sha256-urp0q95b1SCThXHgA3CwdBKr/N3H41jc8uoIHQOQv+k=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos-aarch64.dmg",
+          "version": "2025.1.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.28774.648",
+          "hash": "sha256-ogVJR8pmMWFycG36dR50kl8F7Oln+NJJbQyCqWzDEx8=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos.dmg",
+          "version": "2025.1.2"
+        }
+      },
+      "version": "2025.1.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.28774.742",
+          "hash": "sha256-nZFBCRlNZaUJ3Vtds0vBR6bM6VR94t4+R+qVCLHH37Y=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos-aarch64.dmg",
+          "version": "2025.1.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.28774.742",
+          "hash": "sha256-ylSbvSlyv40cnPwp55tSeattcatoEUq5xwVkbH6qRRE=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos.dmg",
+          "version": "2025.1.3"
+        }
+      },
+      "version": "2025.1.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.28774.766",
+          "hash": "sha256-R6+nt/xseoK15k8tFyXeKallrKNA2aFJzRJIx7S5kpg=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos-aarch64.dmg",
+          "version": "2025.1.4"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.28774.766",
+          "hash": "sha256-Wa0ZCz/ueEz+26f3YLSKPbjpUC947m3dZPxhRBO0nrc=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos.dmg",
+          "version": "2025.1.4"
+        }
+      },
+      "version": "2025.1.4"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.29188.797",
+          "hash": "sha256-MrhfZQPDv7S4igb0R+6QErjL6nRPAlLnfQj/W9dQU6I=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos-aarch64.dmg",
+          "version": "2025.1.5"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.29188.797",
+          "hash": "sha256-GBlNx/vUBf5VV+cVcJTyvu+Jf+jER7m5yu7yuJOaO4M=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos.dmg",
+          "version": "2025.1.5"
+        }
+      },
+      "version": "2025.1.5"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "251.29188.823",
+          "hash": "sha256-ICuXuWc9nOO2nmLPCEZj9z34RLbutLMw6McRt1aIlvU=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos-aarch64.dmg",
+          "version": "2025.1.6"
+        },
+        "x86_64-darwin": {
+          "buildno": "251.29188.823",
+          "hash": "sha256-3xHRbtHv2xenMfBGNzBB7wkjPqMyg4wErFhBYK6TvRo=",
+          "url": "https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos.dmg",
+          "version": "2025.1.6"
+        }
+      },
+      "version": "2025.1.6"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.23892.529",
+          "hash": "sha256-Xxgipjmxmew8LKfyNSJ3v8Fyfk5Gl2vatx+r9/5iooA=",
+          "version": "2025.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.23892.529",
+          "hash": "sha256-f9Sb+sfpFQ4oJ9fGufGtJEBZY7UO+pSEkuPsMgKwrIQ=",
+          "version": "2025.2"
+        }
+      },
+      "version": "2025.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.26199.587",
+          "hash": "sha256-1AnIKwbKtiLcRp1pKeKR5AuBsh4eS3hIM9B+t2l/X2E=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos-aarch64.dmg",
+          "version": "2025.2.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.26199.587",
+          "hash": "sha256-4LJkSRj/52sQAB/HkEpYsuyIzaLTF7EFCNO6x4SkkLI=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos.dmg",
+          "version": "2025.2.1"
+        }
+      },
+      "version": "2025.2.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.26199.634",
+          "hash": "sha256-6Y0SNLLkvHAs7WMiYb8D/PPy1fwc4oQKYyBJl1hbtFo=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos-aarch64.dmg",
+          "version": "2025.2.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.26199.634",
+          "hash": "sha256-MKo/vledobxG484re353yU+ZNc6gv7+oj5n/KhfyLvk=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos.dmg",
+          "version": "2025.2.2"
+        }
+      },
+      "version": "2025.2.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.28539.662",
+          "hash": "sha256-Ls53KySN/k2BD1ZVuJTihR0+GnDQnz2Iu4XNXEZdi+g=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos-aarch64.dmg",
+          "version": "2025.2.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.28539.662",
+          "hash": "sha256-Kz/3DQm/BnQF2Us5yhxiuW8uc0ouFHdbHLCG/jHNx00=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos.dmg",
+          "version": "2025.2.3"
+        }
+      },
+      "version": "2025.2.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.28539.667",
+          "hash": "sha256-xUutPZTQZGRRd5ydr9QX9J8jzAfZERNuPL3Rhpfzuzk=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos-aarch64.dmg",
+          "version": "2025.2.4"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.28539.667",
+          "hash": "sha256-ZYsIGobLC/3YSi5MxG+qRDG/ClTnYWDH8nHoSU5f9W4=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos.dmg",
+          "version": "2025.2.4"
+        }
+      },
+      "version": "2025.2.4"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.28539.674",
+          "hash": "sha256-n53QWSwwZkk4jFNmTiRDyGshVjOEK1bLAGQS8b5o2Vw=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos-aarch64.dmg",
+          "version": "2025.2.5"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.28539.674",
+          "hash": "sha256-mgQdoN1HTdLHrVwL7eMe+zV7hOVBkZwMKQsxYHRQuSs=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos.dmg",
+          "version": "2025.2.5"
+        }
+      },
+      "version": "2025.2.5"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "252.28539.687",
+          "hash": "sha256-CjvVy9Pkd/w0UEvhulG0eZadFaEJFtqdjJSC6HbipWc=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos-aarch64.dmg",
+          "version": "2025.2.6"
+        },
+        "x86_64-darwin": {
+          "buildno": "252.28539.687",
+          "hash": "sha256-sVrURaf7jqdWzQjnvkcnzqel0VRCMdj0bnbdhId+YeU=",
+          "url": "https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos.dmg",
+          "version": "2025.2.6"
+        }
+      },
+      "version": "2025.2.6"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "253.28294.432",
+          "hash": "sha256-3HnEHOhRRI9IYjBhc5FO7h5j4jBBDtZTVkmO/S1fBEQ=",
+          "version": "2025.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "253.28294.432",
+          "hash": "sha256-whYAjKkF79mrknHflZnvOOy2bLosYUguelZDSuPt3uY=",
+          "version": "2025.3"
+        }
+      },
+      "version": "2025.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "253.29346.537",
+          "hash": "sha256-FbYlD7BKuQQ4iH1G5deTz2VJ0lmAwmku6aAI4ce0N/w=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos-aarch64.dmg",
+          "version": "2025.3.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "253.29346.537",
+          "hash": "sha256-aSZLMwat31Yl7b1LIk5dBBqncHHr+Cip1WPZhojQLbE=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos.dmg",
+          "version": "2025.3.1"
+        }
+      },
+      "version": "2025.3.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "253.29346.541",
+          "hash": "sha256-fN5QzvAdUvLIg/aveefLevB5hB7tToZyR5EzI0kagGc=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos-aarch64.dmg",
+          "version": "2025.3.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "253.29346.541",
+          "hash": "sha256-6/VyXPsOxpWnLoRf/+5DDLuMlZuxVrVG6CVmSWy7u98=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos.dmg",
+          "version": "2025.3.2"
+        }
+      },
+      "version": "2025.3.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "253.33813.547",
+          "hash": "sha256-+uRVmszguqskOQ+JzA4rhUa4VOk8Q5apF9O5MvCNPj0=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos-aarch64.dmg",
+          "version": "2025.3.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "253.33813.547",
+          "hash": "sha256-UoVQAyLsTpvb665fspjwcgiNdCHqtAiya5YTxcpox40=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos.dmg",
+          "version": "2025.3.3"
+        }
+      },
+      "version": "2025.3.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "253.33813.557",
+          "hash": "sha256-G1TTpl5h6k3sRYPlIRYsUSm3jvd6HtAeWCtCDlRG1Cw=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos-aarch64.dmg",
+          "version": "2025.3.4"
+        },
+        "x86_64-darwin": {
+          "buildno": "253.33813.557",
+          "hash": "sha256-D0uxAXSuSJSwUk8AljTA5Q26NcsKfSoWJw/3ME+xbCE=",
+          "url": "https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos.dmg",
+          "version": "2025.3.4"
+        }
+      },
+      "version": "2025.3.4"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "261.25134.779",
+          "hash": "sha256-5VtPS26/vCKa+mfDAQKgd9x5A+Cqv39Kz+2EKkgul+I=",
+          "version": "2026.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "261.25134.779",
+          "hash": "sha256-BFZNHoGj7+4DDsEqL5x7JfWgV9133w/W+e1owpzsJxA=",
+          "version": "2026.1"
+        }
+      },
+      "version": "2026.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "261.25134.877",
+          "hash": "sha256-uRcNzgtH9VUTztn4FhQGQEPq0KXu9SqvlIfPBPvXjJs=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos-aarch64.dmg",
+          "version": "2026.1.1"
+        },
+        "x86_64-darwin": {
+          "buildno": "261.25134.877",
+          "hash": "sha256-gX6ToqljeALv2zok+o3+4GNFwT9ARmx0pRo3a8/jquI=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos.dmg",
+          "version": "2026.1.1"
+        }
+      },
+      "version": "2026.1.1"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "261.27258.1085",
+          "hash": "sha256-0wl/g5fafmQJ4B6qV2DU+ABECq+QrFkf3fXYqw3Leac=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos-aarch64.dmg",
+          "version": "2026.1.2"
+        },
+        "x86_64-darwin": {
+          "buildno": "261.27258.1085",
+          "hash": "sha256-Xq7L4EYHQJoqRnNGxcGLgUEZxrsoI21uvc7108woPc0=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos.dmg",
+          "version": "2026.1.2"
+        }
+      },
+      "version": "2026.1.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "261.27258.1247",
+          "hash": "sha256-zR8+rrC/HryxkcJOE1yAqv8vO4qSeHMjvYGuU+WlC9s=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos-aarch64.dmg",
+          "version": "2026.1.3"
+        },
+        "x86_64-darwin": {
+          "buildno": "261.27258.1247",
+          "hash": "sha256-B52itdzkYRbjxeiCXViO2TNc8k9mL05Et/Ue1NvaqZQ=",
+          "url": "https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos.dmg",
+          "version": "2026.1.3"
+        }
+      },
+      "version": "2026.1.3"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "262.11879.701",
+          "hash": "sha256-O9Aa33zwTFHms0eKfxNwr331EQEu17h5AnVa0OKAbMU=",
+          "version": "2026.2"
+        }
+      },
+      "version": "2026.2"
+    },
+    {
+      "vars": {
+        "aarch64-darwin": {
+          "buildno": "262.12573.776",
+          "hash": "sha256-9CUsTSeMnI6O6gwPV/vkK41t5VmsKqowHAx9atU/oWA=",
+          "url": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
+          "version": "2026.2.1"
+        }
+      },
+      "version": "2026.2.1"
+    }
+  ],
+  "issues": [
+    "2026.2.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.2.1/MPS-2026.2.1-macos-aarch64.dmg)",
+    "2026.1.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.3/MPS-2026.1.3-macos-aarch64.dmg)",
+    "2026.1.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.2/MPS-2026.1.2-macos-aarch64.dmg)",
+    "2026.1.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.1/MPS-2026.1.1-macos-aarch64.dmg)",
+    "2025.3.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.4/MPS-2025.3.4-macos-aarch64.dmg)",
+    "2025.3.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.3/MPS-2025.3.3-macos-aarch64.dmg)",
+    "2025.3.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.2/MPS-2025.3.2-macos-aarch64.dmg)",
+    "2025.3.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.1/MPS-2025.3.1-macos-aarch64.dmg)",
+    "2025.2.6 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.6/MPS-2025.2.6-macos-aarch64.dmg)",
+    "2025.2.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.5/MPS-2025.2.5-macos-aarch64.dmg)",
+    "2025.2.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.4/MPS-2025.2.4-macos-aarch64.dmg)",
+    "2025.2.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.3/MPS-2025.2.3-macos-aarch64.dmg)",
+    "2025.2.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.2/MPS-2025.2.2-macos-aarch64.dmg)",
+    "2025.2.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.1/MPS-2025.2.1-macos-aarch64.dmg)",
+    "2025.1.6 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.6/MPS-2025.1.6-macos-aarch64.dmg)",
+    "2025.1.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.5/MPS-2025.1.5-macos-aarch64.dmg)",
+    "2025.1.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.4/MPS-2025.1.4-macos-aarch64.dmg)",
+    "2025.1.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.3/MPS-2025.1.3-macos-aarch64.dmg)",
+    "2025.1.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.2/MPS-2025.1.2-macos-aarch64.dmg)",
+    "2025.1.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.1/MPS-2025.1.1-macos-aarch64.dmg)",
+    "2024.3.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.5/MPS-2024.3.5-macos-aarch64.dmg)",
+    "2024.3.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.4/MPS-2024.3.4-macos-aarch64.dmg)",
+    "2024.3.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.3/MPS-2024.3.3-macos-aarch64.dmg)",
+    "2024.3.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.2/MPS-2024.3.2-macos-aarch64.dmg)",
+    "2024.3.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.1/MPS-2024.3.1-macos-aarch64.dmg)",
+    "2026.2.1 x86_64-darwin: no mac download",
+    "2026.2 x86_64-darwin: no mac download",
+    "2026.1.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.3/MPS-2026.1.3-macos.dmg)",
+    "2026.1.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.2/MPS-2026.1.2-macos.dmg)",
+    "2026.1.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.1/MPS-2026.1.1-macos.dmg)",
+    "2025.3.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.4/MPS-2025.3.4-macos.dmg)",
+    "2025.3.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.3/MPS-2025.3.3-macos.dmg)",
+    "2025.3.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.2/MPS-2025.3.2-macos.dmg)",
+    "2025.3.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.1/MPS-2025.3.1-macos.dmg)",
+    "2025.2.6 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.6/MPS-2025.2.6-macos.dmg)",
+    "2025.2.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.5/MPS-2025.2.5-macos.dmg)",
+    "2025.2.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.4/MPS-2025.2.4-macos.dmg)",
+    "2025.2.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.3/MPS-2025.2.3-macos.dmg)",
+    "2025.2.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.2/MPS-2025.2.2-macos.dmg)",
+    "2025.2.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.1/MPS-2025.2.1-macos.dmg)",
+    "2025.1.6 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.6/MPS-2025.1.6-macos.dmg)",
+    "2025.1.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.5/MPS-2025.1.5-macos.dmg)",
+    "2025.1.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.4/MPS-2025.1.4-macos.dmg)",
+    "2025.1.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.3/MPS-2025.1.3-macos.dmg)",
+    "2025.1.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.2/MPS-2025.1.2-macos.dmg)",
+    "2025.1.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.1/MPS-2025.1.1-macos.dmg)",
+    "2024.3.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.5/MPS-2024.3.5-macos.dmg)",
+    "2024.3.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.4/MPS-2024.3.4-macos.dmg)",
+    "2024.3.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.3/MPS-2024.3.3-macos.dmg)",
+    "2024.3.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.2/MPS-2024.3.2-macos.dmg)",
+    "2024.3.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.1/MPS-2024.3.1-macos.dmg)"
+  ],
+  "log": [
+    "58 hashes from the previous run",
+    "aarch64-darwin: 187 release releases of MPS",
+    "aarch64-darwin: recorded 2024.3 at index 30; candidates ['2026.2.1', '2026.2', '2026.1.3', '2026.1.2', '2026.1.1', '2026.1', '2025.3.4', '2025.3.3', '2025.3.2', '2025.3.1', '2025.3', '2025.2.6', '2025.2.5', '2025.2.4', '2025.2.3', '2025.2.2', '2025.2.1', '2025.2', '2025.1.6', '2025.1.5', '2025.1.4', '2025.1.3', '2025.1.2', '2025.1.1', '2025.1', '2024.3.5', '2024.3.4', '2024.3.3', '2024.3.2', '2024.3.1']",
+    "ISSUE 2026.2.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.2.1/MPS-2026.2.1-macos-aarch64.dmg)",
+    "ISSUE 2026.1.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.3/MPS-2026.1.3-macos-aarch64.dmg)",
+    "ISSUE 2026.1.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.2/MPS-2026.1.2-macos-aarch64.dmg)",
+    "ISSUE 2026.1.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2026.1.1/MPS-2026.1.1-macos-aarch64.dmg)",
+    "ISSUE 2025.3.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.4/MPS-2025.3.4-macos-aarch64.dmg)",
+    "ISSUE 2025.3.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.3/MPS-2025.3.3-macos-aarch64.dmg)",
+    "ISSUE 2025.3.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.2/MPS-2025.3.2-macos-aarch64.dmg)",
+    "ISSUE 2025.3.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.3.1/MPS-2025.3.1-macos-aarch64.dmg)",
+    "ISSUE 2025.2.6 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.6/MPS-2025.2.6-macos-aarch64.dmg)",
+    "ISSUE 2025.2.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.5/MPS-2025.2.5-macos-aarch64.dmg)",
+    "ISSUE 2025.2.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.4/MPS-2025.2.4-macos-aarch64.dmg)",
+    "ISSUE 2025.2.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.3/MPS-2025.2.3-macos-aarch64.dmg)",
+    "ISSUE 2025.2.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.2/MPS-2025.2.2-macos-aarch64.dmg)",
+    "ISSUE 2025.2.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.2.1/MPS-2025.2.1-macos-aarch64.dmg)",
+    "ISSUE 2025.1.6 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.6/MPS-2025.1.6-macos-aarch64.dmg)",
+    "ISSUE 2025.1.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.5/MPS-2025.1.5-macos-aarch64.dmg)",
+    "ISSUE 2025.1.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.4/MPS-2025.1.4-macos-aarch64.dmg)",
+    "ISSUE 2025.1.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.3/MPS-2025.1.3-macos-aarch64.dmg)",
+    "ISSUE 2025.1.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.2/MPS-2025.1.2-macos-aarch64.dmg)",
+    "ISSUE 2025.1.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2025.1.1/MPS-2025.1.1-macos-aarch64.dmg)",
+    "ISSUE 2024.3.5 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.5/MPS-2024.3.5-macos-aarch64.dmg)",
+    "ISSUE 2024.3.4 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.4/MPS-2024.3.4-macos-aarch64.dmg)",
+    "ISSUE 2024.3.3 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.3/MPS-2024.3.3-macos-aarch64.dmg)",
+    "ISSUE 2024.3.2 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.2/MPS-2024.3.2-macos-aarch64.dmg)",
+    "ISSUE 2024.3.1 aarch64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos-aarch64.dmg (template gives https://download.jetbrains.com/mps/2024.3.1/MPS-2024.3.1-macos-aarch64.dmg)",
+    "x86_64-darwin: 187 release releases of MPS",
+    "x86_64-darwin: recorded 2024.3 at index 30; candidates ['2026.2.1', '2026.2', '2026.1.3', '2026.1.2', '2026.1.1', '2026.1', '2025.3.4', '2025.3.3', '2025.3.2', '2025.3.1', '2025.3', '2025.2.6', '2025.2.5', '2025.2.4', '2025.2.3', '2025.2.2', '2025.2.1', '2025.2', '2025.1.6', '2025.1.5', '2025.1.4', '2025.1.3', '2025.1.2', '2025.1.1', '2025.1', '2024.3.5', '2024.3.4', '2024.3.3', '2024.3.2', '2024.3.1']",
+    "ISSUE 2026.2.1 x86_64-darwin: no mac download",
+    "ISSUE 2026.2 x86_64-darwin: no mac download",
+    "ISSUE 2026.1.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.3-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.3/MPS-2026.1.3-macos.dmg)",
+    "ISSUE 2026.1.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.2-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.2/MPS-2026.1.2-macos.dmg)",
+    "ISSUE 2026.1.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2026.1/MPS-2026.1.1-macos.dmg (template gives https://download.jetbrains.com/mps/2026.1.1/MPS-2026.1.1-macos.dmg)",
+    "ISSUE 2025.3.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.4/MPS-2025.3.4-macos.dmg)",
+    "ISSUE 2025.3.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.3/MPS-2025.3.3-macos.dmg)",
+    "ISSUE 2025.3.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.2/MPS-2025.3.2-macos.dmg)",
+    "ISSUE 2025.3.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.3/MPS-2025.3.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.3.1/MPS-2025.3.1-macos.dmg)",
+    "ISSUE 2025.2.6 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.6-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.6/MPS-2025.2.6-macos.dmg)",
+    "ISSUE 2025.2.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.5-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.5/MPS-2025.2.5-macos.dmg)",
+    "ISSUE 2025.2.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.4/MPS-2025.2.4-macos.dmg)",
+    "ISSUE 2025.2.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.3/MPS-2025.2.3-macos.dmg)",
+    "ISSUE 2025.2.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.2/MPS-2025.2.2-macos.dmg)",
+    "ISSUE 2025.2.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.2/MPS-2025.2.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.2.1/MPS-2025.2.1-macos.dmg)",
+    "ISSUE 2025.1.6 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.6-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.6/MPS-2025.1.6-macos.dmg)",
+    "ISSUE 2025.1.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.5-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.5/MPS-2025.1.5-macos.dmg)",
+    "ISSUE 2025.1.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.4-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.4/MPS-2025.1.4-macos.dmg)",
+    "ISSUE 2025.1.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.3-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.3/MPS-2025.1.3-macos.dmg)",
+    "ISSUE 2025.1.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.2-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.2/MPS-2025.1.2-macos.dmg)",
+    "ISSUE 2025.1.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2025.1/MPS-2025.1.1-macos.dmg (template gives https://download.jetbrains.com/mps/2025.1.1/MPS-2025.1.1-macos.dmg)",
+    "ISSUE 2024.3.5 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.5-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.5/MPS-2024.3.5-macos.dmg)",
+    "ISSUE 2024.3.4 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.4-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.4/MPS-2024.3.4-macos.dmg)",
+    "ISSUE 2024.3.3 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.3-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.3/MPS-2024.3.3-macos.dmg)",
+    "ISSUE 2024.3.2 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.2-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.2/MPS-2024.3.2-macos.dmg)",
+    "ISSUE 2024.3.1 x86_64-darwin: file name changed: https://download.jetbrains.com/mps/2024.3/MPS-2024.3.1-macos.dmg (template gives https://download.jetbrains.com/mps/2024.3.1/MPS-2024.3.1-macos.dmg)",
+    "jetbrains-mps: 30 new versions"
+  ],
+  "pkg": "jetbrains-mps",
+  "status": "ok"
+}

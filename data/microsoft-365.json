@@ -1,0 +1,605 @@
+{
+  "current": {
+    "universal-darwin": "16.70.23021201"
+  },
+  "entries": [
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-O8hE4lXGxPtngl5xGvt9sj8cE2H7c4KsGoVUoOWXuMg=",
+          "version": "16.71.23031200"
+        }
+      },
+      "version": "16.71.23031200"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-QypG+d1tnemapUQSXTtgcnh+4sJoqNnQCA6ftVMZSeE=",
+          "version": "16.72.23040900"
+        }
+      },
+      "version": "16.72.23040900"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-+19VR4U3KN4r17jXXJyqgsnf2ysFxeFEC9c596xshRU=",
+          "version": "16.73.23051401"
+        }
+      },
+      "version": "16.73.23051401"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-bQDrVDQg7Ma4htQ1xC6DDq4N9fGqo9extf2xaiNhqd8=",
+          "version": "16.74.23061100"
+        }
+      },
+      "version": "16.74.23061100"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-Bk3DWEqqWvA12+0mcbKSOCBrx6tSPdv/iHc81OWyDPk=",
+          "version": "16.75.23070901"
+        }
+      },
+      "version": "16.75.23070901"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-9v5BS7LD6QiOShrQm9EOO7Dd+CjiyYaGYaPNDkVdBfg=",
+          "version": "16.76.23081101"
+        }
+      },
+      "version": "16.76.23081101"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-yUpBQw32+GcNFMP63vtAYSivo4WTDZ6eNTxrllnI2Ro=",
+          "version": "16.77.23091003"
+        }
+      },
+      "version": "16.77.23091003"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-3/3nV3odGYA4aRWv1y5aFz3wH0hWSQqQlH/ueBcST7U=",
+          "version": "16.78.23100802"
+        }
+      },
+      "version": "16.78.23100802"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-HAtn8MxIFF/HC1OiVD8eNAAbZRZ2sWLpQpjkNGOLzYY=",
+          "version": "16.78.23102801"
+        }
+      },
+      "version": "16.78.23102801"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-FisnaG0OI9aDlVgaoR7Obxegp4iTZ8+3jRbDigzJgO8=",
+          "version": "16.79.23111019"
+        }
+      },
+      "version": "16.79.23111019"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-BidNueJVbp4RxZWmyW2mM5kxI2PZATXw2ncmrcYJGIc=",
+          "version": "16.80.23121017"
+        }
+      },
+      "version": "16.80.23121017"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-qb6Fb9bXW13VilbGuc0qvXCmuQIxiYn0fVM5fB4TQDs=",
+          "version": "16.81.24011420"
+        }
+      },
+      "version": "16.81.24011420"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-JozMYUo2ZnbWmZzqCdZml3YlYIZafykhq1SRI65DcWc=",
+          "version": "16.82.24021116"
+        }
+      },
+      "version": "16.82.24021116"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-Axhqr3ug30lkIMC7WdADkGmU9noXgYOULDY19am01hs=",
+          "version": "16.83.24031120"
+        }
+      },
+      "version": "16.83.24031120"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-OZyZei5Nl6udLTt/lvyFMJw6BAl6hlVsgHB+DBbN5aY=",
+          "version": "16.84.24041420"
+        }
+      },
+      "version": "16.84.24041420"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-Rni2plfRs6XhsAkDojKrqPoS7nZvFTnMO1Lt9x30ml8=",
+          "version": "16.85.24051214"
+        }
+      },
+      "version": "16.85.24051214"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-SpdTgOkbvbLJ6LlRG7EpN4BdN4SA0Rn0xY5VH1kFSa0=",
+          "version": "16.86.24060916"
+        }
+      },
+      "version": "16.86.24060916"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-65agQJ5TvD4weRNxu/EZ+Cl2Ao0MwOzYeEiOyyP5l78=",
+          "version": "16.87.24071426"
+        }
+      },
+      "version": "16.87.24071426"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-yInTGJ4bVU3Rd/AqESHwifuUYLW3ifF/q520TPHTjLU=",
+          "version": "16.88.24081116"
+        }
+      },
+      "version": "16.88.24081116"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-aGaxG2MfVS3Gwvy63lwTLtaeXggSjc0llXTg7psnWcg=",
+          "version": "16.89.24090815"
+        }
+      },
+      "version": "16.89.24090815"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-AC4yR2I1qZE4wVPmlKu5tIulKm+SEK4Ym+Ps1Rs1dN4=",
+          "version": "16.89.24091630"
+        }
+      },
+      "version": "16.89.24091630"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-1qLyHKT1LH+2Y3b1Kb5sSfltqGkIN39YHXlAJiYTnhI=",
+          "version": "16.90.24101387"
+        }
+      },
+      "version": "16.90.24101387"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-j2B2muyPdQFcIFGn8PsieyMSpvF4ymm0Zxe6N8rhEew=",
+          "version": "16.91.24111020"
+        }
+      },
+      "version": "16.91.24111020"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-ejevQRTdKQPmSzmbO9t6JwwYcr7omSo1XWV0uF8Bftg=",
+          "version": "16.92.24120731"
+        }
+      },
+      "version": "16.92.24120731"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-apCTl9NweMeinWDALLZ91RSJaUSf1ZQ/ObwT104runI=",
+          "version": "16.93.25011212"
+        }
+      },
+      "version": "16.93.25011212"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-CQNqCAVv4QSAgZ70Um/anD6OF4j2v/cOMDTlgOlNOeU=",
+          "version": "16.94.25020927"
+        }
+      },
+      "version": "16.94.25020927"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-GdpcsPJ0gGHIGRl+OsgEkQcFKDyE7oEyLjKKQ2RFa7U=",
+          "version": "16.95.25030928"
+        }
+      },
+      "version": "16.95.25030928"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-tkFjvP+CoNsqsTmjvlOTF5rcBNqFro3yoihiF7utOHc=",
+          "version": "16.96.25041326"
+        }
+      },
+      "version": "16.96.25041326"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-5AgSnGkvHmW0ecBvzMmS6DqdCP4GUm3scv2D1H2t0gE=",
+          "version": "16.97.25051114"
+        }
+      },
+      "version": "16.97.25051114"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-UAg9jDGpXa57rhEAl3dgYzyTh4iHLdMY7LTx40QqbRU=",
+          "version": "16.98.25060824"
+        }
+      },
+      "version": "16.98.25060824"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-E9ghESmsf4I9ZWAFvcAE9tE/CVzHh6Zp7qHJSyHVtPo=",
+          "version": "16.99.25071321"
+        }
+      },
+      "version": "16.99.25071321"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-l1wpj/X3MN97mRySxywWkrTrD3corGayxi5Z6wORAPo=",
+          "version": "16.100.25081015"
+        }
+      },
+      "version": "16.100.25081015"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-MGt4k7BVnID8D6/nG+lH4v1vX/eIXybQwCbhNVUOdRA=",
+          "version": "16.101.25091314"
+        }
+      },
+      "version": "16.101.25091314"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-2f8iwnLbXFTgf2leKkjsQ2XpesixRM9J5eIghFkijwg=",
+          "version": "16.102.25101223"
+        }
+      },
+      "version": "16.102.25101223"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-7AS6b62eMw1cwHMuTWMtLdQqDXW+Io0w5YJLGeLvsQE=",
+          "version": "16.103.25110922"
+        }
+      },
+      "version": "16.103.25110922"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-m7RbdyINs0HFZW9q1te7qEEriTxaHA8ee8GkPpoM53o=",
+          "version": "16.104.25121423"
+        }
+      },
+      "version": "16.104.25121423"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-NzZDzfjDj80CJPvbMPhtVaTQrkJMS7RbJ2i53oPgQPY=",
+          "version": "16.105.26011018"
+        }
+      },
+      "version": "16.105.26011018"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-SWmlS/ZzZHsnltMjADEmo8SvS3/fFsAXNpBBb0UZExk=",
+          "version": "16.106.26020821"
+        }
+      },
+      "version": "16.106.26020821"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-Kskkvi5yalq5Kb2ueoNLDzgEv2XCciUFsnvVV5U/fYE=",
+          "version": "16.107.26031524"
+        }
+      },
+      "version": "16.107.26031524"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-B/BSRr+ghr17mxav0Yaz5bhCdEt5WqML2rJO2pBhsgg=",
+          "version": "16.107.26032211"
+        }
+      },
+      "version": "16.107.26032211"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-+VSoji9xBRv8JeQUDtHf1BzMoneQxfmfDJzcP5+ZKks=",
+          "version": "16.107.26032814"
+        }
+      },
+      "version": "16.107.26032814"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-y8MUC0/BMvYrgmuuXKp80+GxGKbbt3ZYW1YyNfQYcmA=",
+          "version": "16.107.26040410"
+        }
+      },
+      "version": "16.107.26040410"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-bkvNQg8s5FUPRsAQyfpeN91k4/UVz7cT3Icwyy5WrWc=",
+          "version": "16.108.26041219"
+        }
+      },
+      "version": "16.108.26041219"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-76NZ/N+ECl09dQ6+c0NnlhytosCdo2l/lujqVGvblRU=",
+          "version": "16.108.26041915"
+        }
+      },
+      "version": "16.108.26041915"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-7HX8/N9yl5rgngkF1+KmisV5B0jRbN+CV9kJQ4EsIaI=",
+          "version": "16.108.26042616"
+        }
+      },
+      "version": "16.108.26042616"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-VnCIE5MRqC3xiC6daAYJuTja3sz0wo1RUT+J6m1oLEE=",
+          "version": "16.108.26050324"
+        }
+      },
+      "version": "16.108.26050324"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-R0DD/ZxdjSKD6y0c4tMnq3u/nVkxK8CLtc7SsnGtBfg=",
+          "version": "16.109.26051019"
+        }
+      },
+      "version": "16.109.26051019"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-Toxyifb4c4tx6Xjoc39KFLjMYhva2iJv5xzW0uPpR1w=",
+          "version": "16.109.26051717"
+        }
+      },
+      "version": "16.109.26051717"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-SErb4/Q7GyDCJgAW8dIAMRGqdrSAjmcKh4utF6hgOJ8=",
+          "version": "16.109.26052523"
+        }
+      },
+      "version": "16.109.26052523"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-NCmm8rVnQ2on/RA6Fz8Tfm5kZ5IJ4cfyMj3haW78G+s=",
+          "version": "16.109.26053122"
+        }
+      },
+      "version": "16.109.26053122"
+    }
+  ],
+  "issues": [
+    "16.110.26061317 universal-darwin: no downloadable file",
+    "16.110.26062112 universal-darwin: no downloadable file",
+    "16.110.26062818 universal-darwin: no downloadable file",
+    "16.111.26071325 universal-darwin: no downloadable file",
+    "16.111.26071913 universal-darwin: no downloadable file",
+    "16.111.26072617 universal-darwin: no downloadable file",
+    "16.111.26080215 universal-darwin: no downloadable file",
+    "16.112.26081010 universal-darwin: no downloadable file",
+    "16.112.26081720 universal-darwin: no downloadable file",
+    "16.112.26082125 universal-darwin: no downloadable file",
+    "16.112.26083020 universal-darwin: no downloadable file",
+    "16.112.26090911 universal-darwin: no downloadable file",
+    "16.113.26091433 universal-darwin: no downloadable file",
+    "16.113.26091740 universal-darwin: no downloadable file",
+    "16.113.26092012 universal-darwin: no downloadable file",
+    "16.113.26092714 universal-darwin: no downloadable file",
+    "16.113.26100421 universal-darwin: no downloadable file",
+    "16.114.26101123 universal-darwin: no downloadable file",
+    "16.114.26102031 universal-darwin: no downloadable file",
+    "16.114.26102345 universal-darwin: no downloadable file",
+    "16.114.26102720 universal-darwin: no downloadable file",
+    "16.114.26110224 universal-darwin: no downloadable file",
+    "16.115.26110837 universal-darwin: no downloadable file",
+    "16.115.26112215 universal-darwin: no downloadable file",
+    "16.115.26112915 universal-darwin: no downloadable file",
+    "16.118.26121439 universal-darwin: no downloadable file"
+  ],
+  "log": [
+    "50 hashes from the previous run",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409SUIT15-history.xml",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409SUIT15.xml",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409SUIT15-chk.xml",
+    "  versions: []",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSOf14-history.xml",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSOf14.xml",
+    "  404 https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409MSOf14-chk.xml",
+    "  versions: []",
+    "  https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2025: 404 https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2025",
+    "  https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2024: 404 https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2024",
+    "  office history: 1 release builds, 1039 file links",
+    "78 versions: ['16.114.26110224', '16.115.26110837', '16.115.26112215', '16.115.26112915', '16.118.26121439']",
+    "  16.71.23031200 universal-darwin from previous run",
+    "  16.72.23040900 universal-darwin from previous run",
+    "  16.73.23051401 universal-darwin from previous run",
+    "  16.74.23061100 universal-darwin from previous run",
+    "  16.76.23081101 universal-darwin from previous run",
+    "  16.78.23100802 universal-darwin from previous run",
+    "  16.75.23070901 universal-darwin from previous run",
+    "  16.78.23102801 universal-darwin from previous run",
+    "  16.79.23111019 universal-darwin from previous run",
+    "  16.81.24011420 universal-darwin from previous run",
+    "  16.82.24021116 universal-darwin from previous run",
+    "  16.83.24031120 universal-darwin from previous run",
+    "  16.80.23121017 universal-darwin from previous run",
+    "  16.84.24041420 universal-darwin from previous run",
+    "  16.85.24051214 universal-darwin from previous run",
+    "  16.86.24060916 universal-darwin from previous run",
+    "  16.87.24071426 universal-darwin from previous run",
+    "  16.77.23091003 universal-darwin from previous run",
+    "  16.89.24091630 universal-darwin from previous run",
+    "  16.88.24081116 universal-darwin from previous run",
+    "  16.90.24101387 universal-darwin from previous run",
+    "  16.89.24090815 universal-darwin from previous run",
+    "  16.92.24120731 universal-darwin from previous run",
+    "  16.91.24111020 universal-darwin from previous run",
+    "  16.95.25030928 universal-darwin from previous run",
+    "  16.93.25011212 universal-darwin from previous run",
+    "  16.94.25020927 universal-darwin from previous run",
+    "  16.96.25041326 universal-darwin from previous run",
+    "  16.97.25051114 universal-darwin from previous run",
+    "  16.99.25071321 universal-darwin from previous run",
+    "  16.98.25060824 universal-darwin from previous run",
+    "  16.100.25081015 universal-darwin from previous run",
+    "  16.102.25101223 universal-darwin from previous run",
+    "  16.101.25091314 universal-darwin from previous run",
+    "  16.103.25110922 universal-darwin from previous run",
+    "  16.105.26011018 universal-darwin from previous run",
+    "  16.104.25121423 universal-darwin from previous run",
+    "  16.106.26020821 universal-darwin from previous run",
+    "  16.107.26032211 universal-darwin from previous run",
+    "  16.107.26031524 universal-darwin from previous run",
+    "  16.108.26041219 universal-darwin from previous run",
+    "  16.108.26041915 universal-darwin from previous run",
+    "  16.108.26042616 universal-darwin from previous run",
+    "  16.108.26050324 universal-darwin from previous run",
+    "  16.109.26051019 universal-darwin from previous run",
+    "  16.109.26051717 universal-darwin from previous run",
+    "  16.109.26052523 universal-darwin from previous run",
+    "  16.109.26053122 universal-darwin from previous run",
+    "  16.107.26040410 universal-darwin from previous run",
+    "  16.107.26032814 universal-darwin from previous run",
+    "  16.110.26062112 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.110.26062112_BusinessPro_Installer.pkg",
+    "  16.110.26061317 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.110.26061317_BusinessPro_Installer.pkg",
+    "ISSUE 16.110.26061317 universal-darwin: no downloadable file",
+    "ISSUE 16.110.26062112 universal-darwin: no downloadable file",
+    "  16.110.26062818 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.110.26062818_BusinessPro_Installer.pkg",
+    "ISSUE 16.110.26062818 universal-darwin: no downloadable file",
+    "  16.111.26071325 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.111.26071325_BusinessPro_Installer.pkg",
+    "ISSUE 16.111.26071325 universal-darwin: no downloadable file",
+    "  16.111.26071913 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.111.26071913_BusinessPro_Installer.pkg",
+    "ISSUE 16.111.26071913 universal-darwin: no downloadable file",
+    "  16.111.26072617 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.111.26072617_BusinessPro_Installer.pkg",
+    "ISSUE 16.111.26072617 universal-darwin: no downloadable file",
+    "  16.112.26081010 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.112.26081010_BusinessPro_Installer.pkg",
+    "  16.111.26080215 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.111.26080215_BusinessPro_Installer.pkg",
+    "ISSUE 16.111.26080215 universal-darwin: no downloadable file",
+    "ISSUE 16.112.26081010 universal-darwin: no downloadable file",
+    "  16.112.26081720 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.112.26081720_BusinessPro_Installer.pkg",
+    "ISSUE 16.112.26081720 universal-darwin: no downloadable file",
+    "  16.112.26082125 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.112.26082125_BusinessPro_Installer.pkg",
+    "ISSUE 16.112.26082125 universal-darwin: no downloadable file",
+    "  16.112.26083020 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.112.26083020_BusinessPro_Installer.pkg",
+    "ISSUE 16.112.26083020 universal-darwin: no downloadable file",
+    "  16.112.26090911 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.112.26090911_BusinessPro_Installer.pkg",
+    "ISSUE 16.112.26090911 universal-darwin: no downloadable file",
+    "  16.113.26091433 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.113.26091433_BusinessPro_Installer.pkg",
+    "ISSUE 16.113.26091433 universal-darwin: no downloadable file",
+    "  16.113.26091740 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.113.26091740_BusinessPro_Installer.pkg",
+    "ISSUE 16.113.26091740 universal-darwin: no downloadable file",
+    "  16.113.26092012 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.113.26092012_BusinessPro_Installer.pkg",
+    "ISSUE 16.113.26092012 universal-darwin: no downloadable file",
+    "  16.113.26092714 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.113.26092714_BusinessPro_Installer.pkg",
+    "ISSUE 16.113.26092714 universal-darwin: no downloadable file",
+    "  16.113.26100421 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.113.26100421_BusinessPro_Installer.pkg",
+    "ISSUE 16.113.26100421 universal-darwin: no downloadable file",
+    "  16.114.26101123 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.114.26101123_BusinessPro_Installer.pkg",
+    "ISSUE 16.114.26101123 universal-darwin: no downloadable file",
+    "  16.114.26102031 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.114.26102031_BusinessPro_Installer.pkg",
+    "ISSUE 16.114.26102031 universal-darwin: no downloadable file",
+    "  16.114.26102345 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.114.26102345_BusinessPro_Installer.pkg",
+    "ISSUE 16.114.26102345 universal-darwin: no downloadable file",
+    "  16.114.26102720 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.114.26102720_BusinessPro_Installer.pkg",
+    "ISSUE 16.114.26102720 universal-darwin: no downloadable file",
+    "  16.115.26110837 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.115.26110837_BusinessPro_Installer.pkg",
+    "  16.114.26110224 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.114.26110224_BusinessPro_Installer.pkg",
+    "ISSUE 16.114.26110224 universal-darwin: no downloadable file",
+    "ISSUE 16.115.26110837 universal-darwin: no downloadable file",
+    "  16.115.26112215 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.115.26112215_BusinessPro_Installer.pkg",
+    "ISSUE 16.115.26112215 universal-darwin: no downloadable file",
+    "  16.115.26112915 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.115.26112915_BusinessPro_Installer.pkg",
+    "ISSUE 16.115.26112915 universal-darwin: no downloadable file",
+    "  16.118.26121439 universal-darwin HTTP 400 https://officecdn.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_365_and_Office_16.118.26121439_BusinessPro_Installer.pkg",
+    "ISSUE 16.118.26121439 universal-darwin: no downloadable file",
+    "microsoft-365: 50 new versions"
+  ],
+  "pkg": "microsoft-365",
+  "status": "ok"
+}

@@ -1,0 +1,214 @@
+{
+  "current": {
+    "universal-darwin": "4.5.0"
+  },
+  "entries": [
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-OnSHObvlGEwXN7mTlZccn+8wbtE0julyzE8qEzyHwsU=",
+          "version": "4.6.0"
+        }
+      },
+      "version": "4.6.0"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-0Lzko7Sg7l08Y+9fVuKs3houyzRh215i43S4EbsNRn8=",
+          "version": "4.6.1"
+        }
+      },
+      "version": "4.6.1"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-7mQFMHXuTXoQJlBeuyKljdNjio9+dNGGra7CZc8FjB8=",
+          "version": "4.6.2"
+        }
+      },
+      "version": "4.6.2"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-EqSgEcfGrzrFXXX/8W3o75fE6Nm4VLYBcJzlMW+ofBc=",
+          "version": "4.7.1"
+        }
+      },
+      "version": "4.7.1"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-zYUTHxMpw/XYvCMkvVHLJdvzgSX+sphpP5J48ocvLdI=",
+          "version": "4.7.2"
+        }
+      },
+      "version": "4.7.2"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-ucTzO2qdN4QkowMVvC3+4pjEVjbwMsB0xFk+bvQxwtQ=",
+          "version": "4.8.0"
+        }
+      },
+      "version": "4.8.0"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-PAX7t5YIIJn6fyjtz72t1xVXh4LhmcHGfkakshtyiG8=",
+          "version": "4.8.2"
+        }
+      },
+      "version": "4.8.2"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-zylRzhDQBXEXNBlsQ8VZItNK1F9uCyexXjRe6rHJKTU=",
+          "version": "4.8.3"
+        }
+      },
+      "version": "4.8.3"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-1ziQsAvsjPEa3YO6UmH8vzNTr0Jbj3TcKMX9R4IFWpU=",
+          "version": "4.9.1"
+        }
+      },
+      "version": "4.9.1"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-pSP8yRBTTOfYxhbF7vLlAm7jZEBRDfS92Ud8RHRK5r8=",
+          "version": "4.10.1"
+        }
+      },
+      "version": "4.10.1"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-/MqOxIdCKI3M3TbbZbuSxP5LwjwsfFt2qgrGjgauvog=",
+          "version": "4.10.2"
+        }
+      },
+      "version": "4.10.2"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-OIuS3zj6MruYue2+XNq7AjYcT3hD++QGflibkbcUqj8=",
+          "version": "5.0.6"
+        }
+      },
+      "version": "5.0.6"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-zo3fe9APt7Mz/7ZZikVVB4gN1WD6RtohpWojEmI78pU=",
+          "version": "5.0.7"
+        }
+      },
+      "version": "5.0.7"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-zdYBNbpJRn5vF8v5fYQ9fZ4KsO2gIoYdOd6qPO5T41k=",
+          "version": "5.1.1"
+        }
+      },
+      "version": "5.1.1"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-2utug/74HDOmjYgFpkxt7PvTm7zEpxRaTpWAprJNmz0=",
+          "version": "5.1.2"
+        }
+      },
+      "version": "5.1.2"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-5fgP+MPfgm6Zf7eGs1EloMamcvS7oncLDe9rpjyk74E=",
+          "version": "5.1.3"
+        }
+      },
+      "version": "5.1.3"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-CaS0wjwZMK9FM1/BGWlnl9pBVi3sFjBgLS22N/SATyc=",
+          "version": "5.2.0"
+        }
+      },
+      "version": "5.2.0"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-egt7ZsDn+JMnB9EhXcnPSG4XjQl64KLc3xfYUwVmqhU=",
+          "version": "5.3.3"
+        }
+      },
+      "version": "5.3.3"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-hhgU8Kx/qPZUfqQM3UmjashLzH0084ofp06M9osEAcU=",
+          "version": "5.4.0"
+        }
+      },
+      "version": "5.4.0"
+    },
+    {
+      "vars": {
+        "universal-darwin": {
+          "hash": "sha256-ksIe8ttBmbz1vdyObvtXsj7LlxX3SrOMuix3qyJtODA=",
+          "version": "5.5.0"
+        }
+      },
+      "version": "5.5.0"
+    }
+  ],
+  "issues": [],
+  "log": [
+    "20 hashes from the previous run",
+    "  4.6.0 universal-darwin from previous run",
+    "  4.6.1 universal-darwin from previous run",
+    "  4.6.2 universal-darwin from previous run",
+    "  4.7.2 universal-darwin from previous run",
+    "  4.8.0 universal-darwin from previous run",
+    "  4.7.1 universal-darwin from previous run",
+    "  4.9.1 universal-darwin from previous run",
+    "  4.10.1 universal-darwin from previous run",
+    "  4.10.2 universal-darwin from previous run",
+    "  5.0.6 universal-darwin from previous run",
+    "  4.8.2 universal-darwin from previous run",
+    "  4.8.3 universal-darwin from previous run",
+    "  5.0.7 universal-darwin from previous run",
+    "  5.1.2 universal-darwin from previous run",
+    "  5.1.1 universal-darwin from previous run",
+    "  5.3.3 universal-darwin from previous run",
+    "  5.4.0 universal-darwin from previous run",
+    "  5.5.0 universal-darwin from previous run",
+    "  5.2.0 universal-darwin from previous run",
+    "  5.1.3 universal-darwin from previous run",
+    "macfuse: 20 new versions"
+  ],
+  "pkg": "macfuse",
+  "status": "ok"
+}
