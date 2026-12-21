@@ -92,7 +92,9 @@ jobs:
           git -C base push -f origin HEAD:refs/heads/backfill/result
           echo "pkgs=$(jq -sc '[.[] | select(.status == "ok") | .pkg]' data/*.json)" >> "${GITHUB_OUTPUT}"
       - name: publish data
+        if: ${{ always() }}
         run: |
+          touch summary.md
           mkdir pub && cd pub && git init -q -b backfill/data
           cp -r ../data ../summary.md .
           git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "backfill data for ${GITHUB_SHA}"

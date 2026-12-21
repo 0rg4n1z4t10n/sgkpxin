@@ -81,7 +81,7 @@ def sha256_of(url, tries=3):
                 raise RuntimeError('empty body')
             return h.hexdigest(), n
         except urllib.error.HTTPError as e:
-            if e.code in (403, 404, 410):
+            if e.code in (400, 403, 404, 410):
                 return None, e.code
             err = e
         except Exception as e:  # noqa: BLE001
@@ -165,9 +165,22 @@ def hash_candidates(ctx, todo, workers=3):
     out = {}
 
     def one(item):
+        try:
+            return one_(item)
+        except Exception as e:  # noqa: BLE001
+            log(f'  {item[0]} {item[1]}: {e}')
+            return (item[0], item[1]), None
+
+    def one_(item):
         ver, sysname, partial, extra = item
         tmpl_url = ctx.url_for(sysname, partial)
         for u in [tmpl_url] + [x for x in extra if x and x != tmpl_url]:
+            if isinstance(u, tuple):  # (url, known sha256 hex): no download needed
+                p = dict(partial, hash=sri(u[1]))
+                if norm_url(u[0]) != norm_url(tmpl_url):
+                    p['url'] = u[0]
+                log(f'  {ver} {sysname} vendor checksum {u[0]}')
+                return (ver, sysname), p
             hx, n = sha256_of(u)
             if hx:
                 p = dict(partial, hash=sri(hx))
@@ -209,6 +222,7 @@ def c_jetbrains(ctx):
             ctx.issue(f'{sysname}: recorded {cur} not in API list, using version order')
         else:
             cand = rels[:idx]
+        log(f'{sysname}: recorded {cur} at index {idx}; candidates {[r.get("version") for r in cand]}')
         for r in cand:
             dl = (r.get('downloads') or {}).get(plat)
             if not dl:
@@ -244,9 +258,14 @@ def plist_dicts(obj):
             yield from plist_dicts(v)
 
 
+TITLE_VERSIONED = ('EDGE01', 'EDBT01', 'EDDV01', 'EDCN01', 'IMCP01', 'MSRD10', 'TEAMS10', 'TEAMS21')
+
+
 def mau_versions(conf_sys):
-    """{version: location or None} from the product's history, its current feed and -chk feed."""
+    """{version: full-updater location or None} from the product's feeds. Like hack/pkgs/microsoft/vars.sh,
+    some products carry their version in the last word of Title, the others in "Update Version"."""
     base = mau_base(conf_sys)
+    by_title = conf_sys['prod'] in TITLE_VERSIONED
     found = {}
     for suffix in ('-history.xml', '.xml', '-chk.xml'):
         try:
@@ -257,22 +276,52 @@ def mau_versions(conf_sys):
         except Exception as e:  # noqa: BLE001
             log(f'  {base}{suffix}: {e}')
             continue
-        dicts = list(plist_dicts(pl))
-        if dicts:
-            log(f'  {suffix}: {len(dicts)} dicts, keys of first: {sorted(dicts[0].keys())[:20]}')
+        dicts = [d for d in plist_dicts(pl) if 'Title' in d or 'Update Version' in d]
+        log(f'  {suffix}: {len(dicts)} entries')
         for d in dicts:
-            v = d.get('Update Version')
-            if not v and isinstance(d.get('Title'), str):
-                m = re.search(r'(\d+(?:\.\d+){1,3})\s*$', d['Title'])
-                v = m.group(1) if m else None
-            if not v:
+            if by_title:
+                t = d.get('Title')
+                v = t.split()[-1] if isinstance(t, str) and t.split() else None
+            else:
+                v = d.get('Update Version')
+            if not v or not re.match(r'^\d+(\.\d+)+$', str(v)):
                 continue
-            loc = d.get('Location') if isinstance(d.get('Location'), str) else None
-            if loc and 'Delta' in loc:
+            v = str(v)
+            loc = d.get('FullUpdaterLocation')
+            if not isinstance(loc, str):
+                loc = d.get('Location') if isinstance(d.get('Location'), str) else None
+            if loc and 'delta' in loc.lower():
                 loc = None
             if loc or v not in found:
-                found[str(v)] = loc or found.get(str(v))
+                found[v] = loc or found.get(v)
+    log(f'  versions: {sorted(found, key=vkey)}')
     return found
+
+
+OFFICE_FILE = {'MSWD2019': 'Word', 'XCEL2019': 'Excel', 'PPT32019': 'PowerPoint', 'OPIM2019': 'Outlook',
+               'ONMC2019': 'OneNote', 'OLIC02': 'OfficeLicensingHelper'}
+_HISTORY = None
+
+
+def office_history():
+    """Microsoft's "Update history for Office for Mac" pages: every release since 2019 with its build,
+    and the updater file names (whose build can differ per app)."""
+    global _HISTORY
+    if _HISTORY is None:
+        text = ''
+        for u in ('https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac',
+                  'https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2025',
+                  'https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac-2024'):
+            try:
+                text += get(u).decode('utf-8', 'replace')
+            except Exception as e:  # noqa: BLE001
+                log(f'  {u}: {e}')
+        builds = set(f'{a}.{b}' for a, b in re.findall(r'(16\.\d+)\s*(?:\(|&#40;)\s*Build\s+(\d{8})', text))
+        files = re.findall(r'Microsoft_([A-Za-z0-9]+?)_(16\.\d+\.\d{8})_(?:Updater|Installer)\.pkg', text)
+        files += re.findall(r'Microsoft_(365_and_Office)_(16\.\d+\.\d{8})_(?:BusinessPro_)?Installer\.pkg', text)
+        _HISTORY = (builds, files)
+        log(f'  office history: {len(builds)} release builds, {len(files)} file links')
+    return _HISTORY
 
 
 def c_mau(ctx, extra_urls=None):
@@ -280,6 +329,18 @@ def c_mau(ctx, extra_urls=None):
     for sysname in ctx.systems():
         conf_sys = ctx.conf[sysname]
         vers = mau_versions(conf_sys)
+        app = OFFICE_FILE.get(conf_sys['prod'])
+        if app:
+            builds, files = office_history()
+            per_app = {v for a, v in files if a == app}
+            for v in (per_app or builds):
+                vers.setdefault(v, None)
+            # releases whose app-specific build isn't linked: try the release build
+            if per_app:
+                minors = {v.rsplit('.', 1)[0] for v in per_app}
+                for v in builds:
+                    if v.rsplit('.', 1)[0] not in minors:
+                        vers.setdefault(v, None)
         cur = ctx.current(sysname)
         log(f'{sysname}: {len(vers)} versions in feeds; recorded {cur}')
         for v, loc in sorted(vers.items(), key=lambda kv: vkey(kv[0])):
@@ -294,29 +355,31 @@ def c_mau(ctx, extra_urls=None):
 
 
 def c_edge(ctx):
+    """edgeupdates API: every MacOS release it still lists, with its pkg location and SHA256.
+    The x86_64-darwin entry uses the same universal pkg (Microsoft only ships universal pkgs now)."""
     chan = {'EDGE01': 'Stable', 'EDBT01': 'Beta', 'EDDV01': 'Dev', 'EDCN01': 'Canary'}
     api = {}
-    try:
-        for prod in get_json('https://edgeupdates.microsoft.com/api/products'):
-            for r in prod.get('Releases', []):
-                if r.get('Platform') == 'MacOS':
-                    api.setdefault(prod['Product'], {})[r['ProductVersion']] = r
-    except Exception as e:  # noqa: BLE001
-        ctx.issue(f'edgeupdates api: {e}')
+    for prod in get_json('https://edgeupdates.microsoft.com/api/products'):
+        for r in prod.get('Releases', []):
+            if r.get('Platform') == 'MacOS':
+                api.setdefault(prod['Product'], {})[r['ProductVersion']] = r
     todo = []
     for sysname in ctx.systems():
         conf_sys = ctx.conf[sysname]
-        vers = mau_versions(conf_sys)
-        for v in api.get(chan[conf_sys['prod']], {}):
-            vers.setdefault(v, None)
+        rels = api.get(chan[conf_sys['prod']], {})
         cur = ctx.current(sysname)
-        log(f'{sysname}: {len(vers)} versions; recorded {cur}')
-        for v, loc in sorted(vers.items(), key=lambda kv: vkey(kv[0])):
-            if newer(v, cur):
-                extra = []
-                if loc:
-                    extra.append(loc.replace('Update-', '-'))
-                todo.append((v, sysname, {'version': v}, extra))
+        log(f'{sysname}: API lists {sorted(rels, key=vkey)}; recorded {cur}')
+        for v in sorted(rels, key=vkey):
+            if not (re.match(r'^\d+\.\d+\.\d+\.\d+$', v) and newer(v, cur)):
+                continue
+            extra = []
+            for a in rels[v].get('Artifacts', []):
+                if a.get('ArtifactName') == 'pkg' and a.get('Location'):
+                    if (a.get('HashAlgorithm') or '').upper() == 'SHA256' and re.match(r'^[0-9A-Fa-f]{64}$', a.get('Hash') or ''):
+                        extra.append((a['Location'], a['Hash'].lower()))
+                    else:
+                        extra.append(a['Location'])
+            todo.append((v, sysname, {'version': v}, extra))
     got = hash_candidates(ctx, todo)
     res = {}
     for (v, s), p in got.items():
@@ -386,7 +449,8 @@ def gh_releases(repo, pages=20):
 
 def c_firefox(ctx):
     pd = get_json('https://product-details.mozilla.org/1.0/firefox.json')
-    vers = [r['version'] for r in pd['releases'].values() if r.get('category') in ('major', 'stability')]
+    vers = [r['version'] for k, r in pd['releases'].items()
+            if r.get('category') in ('major', 'stability') and 'esr' not in k and 'esr' not in r['version']]
     cur = ctx.current('universal-darwin')
     res = {}
     for v in sorted(vers, key=vkey):
@@ -447,17 +511,16 @@ def c_bitwarden(ctx):
         if not newer(v, cur):
             continue
         name = f'Bitwarden-{v}-universal-mac.zip'
-        a = next((a for a in r.get('assets', []) if a['name'] == name), None)
+        a = next((a for a in r.get('assets', []) if a['name'] in (name, 'bit-' + name)), None)
         if not a:
             ctx.issue(f'{v}: no asset {name} (assets: {[x["name"] for x in r.get("assets", []) if "mac" in x["name"].lower() or x["name"].endswith(".dmg")]})')
             continue
         d = a.get('digest') or ''
-        if d.startswith('sha256:'):
-            res[v] = {'universal-darwin': {'version': v, 'hash': sri(d[7:])}}
-        else:
-            hx, n = sha256_of(a['browser_download_url'])
-            if hx:
-                res[v] = {'universal-darwin': {'version': v, 'hash': sri(hx)}}
+        hx = d[7:] if d.startswith('sha256:') else sha256_of(a['browser_download_url'])[0]
+        if hx:
+            res[v] = {'universal-darwin': {'version': v, 'hash': sri(hx)}}
+            if a['name'] != name:
+                res[v]['universal-darwin']['url'] = a['browser_download_url']
     return res
 
 
@@ -541,6 +604,10 @@ def c_m365(ctx):
             vers.update(mau_versions({'chan': 'Current', 'prod': prod}))
         except Exception as e:  # noqa: BLE001
             ctx.issue(f'{prod}: {e}')
+    builds, files = office_history()
+    per = {v for a, v in files if a == '365_and_Office'}
+    for v in (per | builds):
+        vers.setdefault(v, None)
     vers = {v: l for v, l in vers.items() if re.match(r'^16\.\d+\.\d{8}$', v)}
     log(f'{len(vers)} versions: {sorted(vers, key=vkey)[-5:]}')
     return simple_download(ctx, vers)
@@ -559,6 +626,7 @@ FROZEN = {
     'microsoft-skype-for-business': 'Skype for Business for Mac is retired',
     'microsoft-visual-studio': 'Visual Studio for Mac was retired on 2024-08-31',
     'spotify': 'Spotify publishes no version list or versioned download for macOS',
+    'microsoft-remote-desktop': 'Microsoft Remote Desktop became Windows App 11 (new app and pkg names); needs its own package',
 }
 
 COLLECTORS = {
