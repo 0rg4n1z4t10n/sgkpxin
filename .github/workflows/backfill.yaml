@@ -10,6 +10,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: backfill
   cancel-in-progress: true
@@ -28,6 +29,7 @@ jobs:
         with:
           ref: master
           path: base
+          fetch-depth: 0
       - id: list
         working-directory: base
         run: |
@@ -50,13 +52,16 @@ jobs:
         with:
           ref: master
           path: base
+          fetch-depth: 0
       - id: name
         run: echo "safe=$(tr '#/' '--' <<< '${{ matrix.pkg }}')" >> "${GITHUB_OUTPUT}"
       - name: collect ${{ matrix.pkg }}
         working-directory: base
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BACKFILL_CACHE: ${{ github.workspace }}/cache/data/${{ steps.name.outputs.safe }}.json
         run: |
+          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" ../cache || true
           python3 "${TOOL}/convert.py" . > /dev/null
           mkdir -p ../data
           python3 "${TOOL}/collect.py" . '${{ matrix.pkg }}' '../data/${{ steps.name.outputs.safe }}.json'
@@ -70,7 +75,8 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
-      pkgs: ${{ steps.apply.outputs.pkgs }}
+      branches: ${{ steps.apply.outputs.branches }}
+      base: ${{ steps.apply.outputs.base }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -87,10 +93,16 @@ jobs:
           merge-multiple: true
       - id: apply
         run: |
-          python3 "${TOOL}/apply.py" base data summary.md
+          echo "base=$(git -C base rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
+          python3 "${TOOL}/apply.py" base data summary.md branches.json
           cat summary.md >> "${GITHUB_STEP_SUMMARY}"
-          git -C base push -f origin HEAD:refs/heads/backfill/result
-          echo "pkgs=$(jq -sc '[.[] | select(.status == "ok") | .pkg]' data/*.json)" >> "${GITHUB_OUTPUT}"
+          # one bump/backfill/<pkg> branch per package; branches of an earlier run that have nothing now go away
+          OLD="$(git -C base ls-remote --heads origin 'bump/backfill/*' | awk '{ print $2 }')"
+          for B in ${OLD}; do
+            jq -e --arg b "${B#refs/heads/}" 'any(.branch == $b)' branches.json > /dev/null || git -C base push origin --delete "${B}" || true
+          done
+          jq -r '.[] | "\(.local):refs/heads/\(.branch)"' branches.json | xargs -r git -C base push -f origin
+          echo "branches=$(jq -c '[.[] | .branch]' branches.json)" >> "${GITHUB_OUTPUT}"
       - name: publish data
         if: ${{ always() }}
         run: |
@@ -100,33 +112,44 @@ jobs:
           git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "backfill data for ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/backfill/data
   validate:
+    # evaluate every recorded version of each branch's package with nix, then hand the branch to the
+    # bump pipeline: test.yaml builds it and, when it passes, merges it into master with a merge commit
     needs: apply
-    if: ${{ !cancelled() && needs.apply.result == 'success' }}
+    if: ${{ !cancelled() && needs.apply.result == 'success' && needs.apply.outputs.branches != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        branch: ${{ fromJSON(needs.apply.outputs.branches) }}
     steps:
       - uses: actions/checkout@v4
         with:
           path: tool
       - uses: actions/checkout@v4
         with:
-          ref: backfill/result
+          ref: ${{ matrix.branch }}
           path: base
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
         with:
-          nix_path: nixpkgs=channel:nixpkgs-25.11-darwin
+          nix_path: nixpkgs=channel:nixpkgs-26.05-darwin
       - name: evaluate every recorded version
         working-directory: base
         env:
           NIXPKGS_ALLOW_UNFREE: '1'
         run: |
-          PKGS="$(jq -r '.[]' <<< '${{ needs.apply.outputs.pkgs }}') adguard bitwarden gpg-suite macfuse microsoft-365 microsoft-visual-studio-code mozilla-firefox parallels-desktop slack sublime-text jetbrains-clion#classic jetbrains-intellij-idea#ultimate jetbrains-intellij-idea#community jetbrains-pycharm#professional jetbrains-pycharm#community microsoft-edge#stable microsoft-edge#beta microsoft-edge#dev microsoft-teams#2"
-          python3 "${TOOL}/validate.py" . $(tr ' ' '\n' <<< "${PKGS}" | sort -u) | tee ../validate.md
-          cat ../validate.md >> "${GITHUB_STEP_SUMMARY}"
-      - name: publish report
-        run: |
-          git clone -q --depth 1 -b backfill/data "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" pub
-          cp validate.md pub/ && cd pub && git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'validation report'
-          git push origin HEAD:refs/heads/backfill/data
+          B='${{ matrix.branch }}'
+          P="${B#bump/backfill/}"
+          D="$(cut -d / -f 1 <<< "${P}")"
+          PKG="$( [ "${P}" = "${D}" ] && echo "${P}" || echo "${D}#${P#*/}" )"
+          set +e
+          python3 "${TOOL}/validate.py" . '${{ needs.apply.outputs.base }}' "${PKG}" > ../validate.md
+          RC=$?
+          tee -a "${GITHUB_STEP_SUMMARY}" < ../validate.md
+          exit "${RC}"
+      - name: start test and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run test.yaml --repo "${GITHUB_REPOSITORY}" --ref '${{ matrix.branch }}'

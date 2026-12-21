@@ -62,6 +62,35 @@ def current_versions(repo, pkg):
     return out
 
 
+_OWNER = {}
+
+
+def owner(repo, pkg, rev, sysname):
+    """The full version a vers.json entry's commit had for a system."""
+    k = (pkg, rev)
+    if k not in _OWNER:
+        _OWNER[k] = versions_at(repo, rev, pkg) or {}
+    v = _OWNER[k]
+    return v.get(sysname) or v.get('aarch64-darwin') or next(iter(v.values()), None)
+
+
+def merge_owned(repo, pkg, old, cur, rev):
+    """Like vers.nix's merge, but a version prefix ("2025", "2025.3") keeps pointing at the newest version
+    that has it: backfilled versions can be older than ones already recorded."""
+    from collect import vkey
+    from versof import vers_of
+    new = {s: dict(v) for s, v in old.items()}
+    for sysname, ver in cur.items():
+        d = new.setdefault(sysname, {})
+        for pv in vers_of(ver):
+            if pv in d:
+                o = owner(repo, pkg, d[pv], sysname)
+                if o and vkey(o) > vkey(ver):
+                    continue
+            d[pv] = rev
+    return new
+
+
 def bump(repo, pkg, verb='bump', extra_msg=''):
     """vers.json -> HEAD for current versions, commit, then pin to the commit hash and commit again."""
     d = os.path.join(repo, 'pkgs', pkg_path(pkg))
@@ -69,12 +98,12 @@ def bump(repo, pkg, verb='bump', extra_msg=''):
     cur = current_versions(repo, pkg)
     label = ver_label(cur)
     old = read_json(vp, {})
-    write(vp, dump(merge_vers(old, cur, 'HEAD')))
+    write(vp, dump(merge_owned(repo, pkg, old, cur, 'HEAD')))
     run(repo, 'add', '-A', f'pkgs/{pkg_path(pkg)}')
     msg = f'{verb} {pkg} to {label}' if verb == 'bump' else f'{verb} {pkg} at {label}'
     run(repo, 'commit', '-q', '-m', msg + extra_msg)
     h = head(repo)
-    write(vp, dump(merge_vers(old, cur, h)))
+    write(vp, dump(merge_owned(repo, pkg, old, cur, h)))
     run(repo, 'add', '-A', f'pkgs/{pkg_path(pkg)}')
     run(repo, 'commit', '-q', '-m', f'vers {pkg} at {h} as {label}')
     return h, label
@@ -94,58 +123,52 @@ def set_platforms(nix_src, plats):
 
 # ---------------------------------------------------------------- steps
 
-def restore_history(repo, packages, summary):
-    """Rebuild vers.json of variant packages from the bump commits in history (vers.nix lost them)."""
-    commits = bump_commits(repo)
-    changed = []
-    for pkg in packages:
-        if '#' not in pkg or pkg not in commits:
+def restore_history(repo, pkg, summary, commits):
+    """Rebuild a variant package's vers.json from the bump commits in history (vers.nix lost them)."""
+    if '#' not in pkg or pkg not in commits:
+        return
+    vers = {}
+    for h in commits[pkg]:
+        if subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', VERSIONING_COMMIT, h]).returncode != 0:
             continue
-        vers = {}
-        for h in commits[pkg]:
-            if subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', VERSIONING_COMMIT, h]).returncode != 0:
-                continue
-            cur = versions_at(repo, h, pkg)
-            if cur:
-                vers = merge_vers(vers, cur, h)
-        vp = os.path.join(repo, 'pkgs', pkg_path(pkg), 'vers.json')
-        old = read_json(vp, {})
-        # keep whatever is recorded now; it wins over the rebuild
-        for s, m in old.items():
-            vers.setdefault(s, {}).update(m)
-        gained = sum(len(m) for m in vers.values()) - sum(len(m) for m in old.values())
-        if gained > 0:
-            write(vp, dump(vers))
-            changed.append((pkg, gained))
-    if changed:
+        cur = versions_at(repo, h, pkg)
+        if cur:
+            vers = merge_owned(repo, pkg, vers, cur, h)
+    vp = os.path.join(repo, 'pkgs', pkg_path(pkg), 'vers.json')
+    old = read_json(vp, {})
+    for s_, m in old.items():  # whatever is recorded now wins
+        vers.setdefault(s_, {}).update(m)
+    gained = sum(len(m) for m in vers.values()) - sum(len(m) for m in old.values())
+    if gained > 0:
+        write(vp, dump(vers))
         run(repo, 'add', '-A', 'pkgs')
-        run(repo, 'commit', '-q', '-m', 'vers: restore history of variant packages\n\n'
+        run(repo, 'commit', '-q', '-m', f'vers {pkg}: restore {gained} lost versions\n\n'
             'hack/workflows/vers.nix read pkgs/<pkg>#<variant>/vers.json, which never exists, so every bump of a\n'
-            'variant package dropped its older versions. Rebuilt from the bump commits still in history.\n\n'
-            + '\n'.join(f'{p}: +{n} keys' for p, n in changed))
-    summary.append('## Restored history\n')
-    summary += [f'- `{p}`: +{n} version keys' for p, n in changed] or ['- nothing to restore']
-    summary.append('')
+            'variant package dropped its older versions. Rebuilt from the bump commits still in history.')
+        summary.append(f'  - restored {gained} version keys lost by vers.nix')
 
 
-def convert_manual(repo, summary):
-    summary.append('## Converted to vars.json\n')
-    for pkg in convert.MANUAL:
-        d = os.path.join(repo, 'pkgs', pkg)
-        if os.path.exists(os.path.join(d, 'vars.json')):
-            continue
-        src = open(os.path.join(d, 'default.nix')).read()
-        new, data = convert.convert(src)
-        write(os.path.join(d, 'default.nix'), new)
-        write(os.path.join(d, 'vars.json'), dump(data))
-        h, label = bump(repo, pkg, verb='convert', extra_msg='\n\nmove the version and hash out of default.nix into vars.json')
-        summary.append(f'- `{pkg}` at {label}')
-    summary.append('')
+def convert_manual(repo, pkg, summary):
+    if pkg not in convert.MANUAL:
+        return
+    d = os.path.join(repo, 'pkgs', pkg)
+    if os.path.exists(os.path.join(d, 'vars.json')):
+        return
+    src = open(os.path.join(d, 'default.nix')).read()
+    new, data = convert.convert(src)
+    write(os.path.join(d, 'default.nix'), new)
+    write(os.path.join(d, 'vars.json'), dump(data))
+    h, label = bump(repo, pkg, verb='convert', extra_msg='\n\nmove the version and hash out of default.nix into vars.json')
+    summary.append(f'  - converted to vars.json at {label}')
 
 
 def apply_package(repo, pkg, data, summary):
     d = os.path.join(repo, 'pkgs', pkg_path(pkg))
     start = head(repo)
+    if not data or data.get('status') != 'ok':
+        return 0
+    start_vars = open(os.path.join(d, 'vars.json')).read()
+    start_nix = open(os.path.join(d, 'default.nix')).read()
     added, skipped = [], []
     try:
         for e in data['entries']:
@@ -156,13 +179,26 @@ def apply_package(repo, pkg, data, summary):
             for s, partial in e['vars'].items():
                 if s not in vars_:
                     continue
-                if partial['version'] in have.get(s, {}) or partial['version'] in have.get('universal-darwin', {}):
+                rec = have.get(s, {}).get(partial['version'])
+                if rec and owner(repo, pkg, rec, s) == partial['version']:
                     continue
                 nv = dict(vars_[s])
                 nv.pop('url', None)
                 nv.update(partial)
                 new_sys[s] = nv
             if not new_sys:
+                skipped.append(e['version'])
+                continue
+            # a release whose every attr name is taken by a newer release (2026.3 when 2026.3.1 exists)
+            # gets no attr, exactly as bump would have left it: skip it
+            probe = {sn: nv['version'] for sn, nv in new_sys.items()}
+            plat_probe = {}
+            for pl, cv in current_versions(repo, pkg).items():
+                src_sys = pl if pl in new_sys else ('universal-darwin' if 'universal-darwin' in new_sys else None)
+                if src_sys:
+                    plat_probe[pl] = probe[src_sys]
+            trial = merge_owned(repo, pkg, have, plat_probe, 'HEAD')
+            if not any(v == 'HEAD' for m in trial.values() for v in m.values()):
                 skipped.append(e['version'])
                 continue
             vars_.update(new_sys)
@@ -172,46 +208,80 @@ def apply_package(repo, pkg, data, summary):
                 write(nix, use_url_override(open(nix).read()))
             h, label = bump(repo, pkg)
             added.append(label)
+        # versions older than one the daily bump already recorded were inserted: put the newest back
+        from collect import vkey
+        cur_start = {s: v['version'] for s, v in json.loads(start_vars).items() if isinstance(v, dict) and 'version' in v}
+        cur_now = {s: v['version'] for s, v in json.load(open(os.path.join(d, 'vars.json'))).items() if isinstance(v, dict) and 'version' in v}
+        if added and any(s in cur_now and vkey(cur_start[s]) > vkey(cur_now[s]) for s in cur_start):
+            write(os.path.join(d, 'vars.json'), start_vars)
+            nix = open(os.path.join(d, 'default.nix')).read()
+            if 'vars.url or' in nix and 'vars.url or' not in start_nix:
+                write(os.path.join(d, 'default.nix'), nix)  # keep the override; harmless without vars.url
+            run(repo, 'add', '-A', f'pkgs/{pkg_path(pkg)}')
+            run(repo, 'commit', '-q', '-m', f'restore {pkg} to {ver_label(cur_start)} after backfilling older versions')
     except Exception as ex:  # noqa: BLE001
         run(repo, 'reset', '-q', '--hard', start)
-        summary.append(f'- `{pkg}`: FAILED ({ex}); nothing added')
+        summary.append(f'  - FAILED ({ex}); no version added')
         return 0
     issues = data.get('issues') or []
-    summary.append(f'- `{pkg}`: {len(added)} added' + (f' ({added[0]} … {added[-1]})' if added else '')
-                   + (f'; {len(issues)} notes' if issues else ''))
+    summary.append(f'  - {len(added)} versions added' + (f' ({added[0]} … {added[-1]})' if added else '')
+                   + (f'; {len(skipped)} already recorded or shadowed by a newer release' if skipped else ''))
     for i in issues[:15]:
-        summary.append(f'  - {i}')
+        summary.append(f'  - note: {i}')
+    if len(issues) > 15:
+        summary.append(f'  - … {len(issues) - 15} more notes in the data file')
     return len(added)
 
 
 def main():
+    """One branch per package, each built on the base commit, so the bump pipeline can test and merge
+    every package on its own (a broken build or a merge conflict only holds that package back)."""
     repo, data_dir, out = sys.argv[1:4]
+    branches_out = sys.argv[4] if len(sys.argv) > 4 else 'branches.json'
     run(repo, 'config', 'user.name', os.environ.get('BOT_NAME', 'github-actions[bot]'))
     run(repo, 'config', 'user.email', os.environ.get('BOT_EMAIL', '41898282+github-actions[bot]@users.noreply.github.com'))
     import collect
+    base = head(repo)
     packages = collect.all_packages(repo)
-    summary = ['# Backfill result\n']
-    restore_history(repo, packages, summary)
-    convert_manual(repo, summary)
-    summary.append('## New versions\n')
-    total = 0
-    frozen, errors = [], []
+    commits = bump_commits(repo)
+    data = {}
     for f in sorted(glob.glob(os.path.join(data_dir, '*.json'))):
-        data = json.load(open(f))
-        pkg = data['pkg']
-        if data['status'] == 'frozen':
-            frozen.append(f'- `{pkg}`: {data["reason"]}')
-            continue
-        if data['status'] != 'ok':
-            errors.append(f'- `{pkg}`: {data["status"]} {data.get("error", "")}')
-            continue
-        total += apply_package(repo, pkg, data, summary)
-    summary.append(f'\n**{total} versions added.**\n')
+        dd = json.load(open(f))
+        data[dd['pkg']] = dd
+    summary = ['# Backfill result\n', f'Built on `{base}`. Each package is on its own `bump/backfill/<pkg>` branch.\n']
+    branches, total, frozen, errors = [], 0, [], []
+    for pkg in packages:
+        dd = data.get(pkg)
+        if dd and dd['status'] == 'frozen':
+            frozen.append(f'- `{pkg}`: {dd["reason"]}')
+        elif dd and dd['status'] != 'ok':
+            errors.append(f'- `{pkg}`: {dd["status"]} {dd.get("error", "")}')
+        run(repo, 'checkout', '-q', '-B', 'work', base)
+        lines = []
+        try:
+            restore_history(repo, pkg, lines, commits)
+            convert_manual(repo, pkg, lines)
+        except Exception as ex:  # noqa: BLE001
+            run(repo, 'reset', '-q', '--hard', base)
+            lines.append(f'  - FAILED to restore/convert ({ex})')
+        total += apply_package(repo, pkg, dd, lines)
+        if head(repo) != base:
+            br = 'bump/backfill/' + pkg_path(pkg)
+            run(repo, 'branch', '-f', br.replace('/', '-'), 'HEAD')
+            branches.append({'pkg': pkg, 'branch': br, 'local': br.replace('/', '-')})
+            summary.append(f'- `{pkg}` → `{br}` ({int(run(repo, "rev-list", "--count", f"{base}..HEAD"))} commits)')
+            summary += lines
+        elif dd and dd['status'] == 'ok':
+            summary.append(f'- `{pkg}`: nothing new')
+            summary += [x for x in lines if 'note' in x]
+    run(repo, 'checkout', '-q', '--detach', base)
+    summary.append(f'\n**{total} versions added on {len(branches)} branches.**\n')
     summary.append('## Frozen (no new versions expected)\n')
     summary += frozen
     summary.append('\n## Collector errors\n')
     summary += errors or ['- none']
     write(out, '\n'.join(summary) + '\n')
+    write(branches_out, json.dumps(branches))
     print('\n'.join(summary))
 
 

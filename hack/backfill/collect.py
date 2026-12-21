@@ -22,6 +22,8 @@ GUIDS = {
     'Internal': '03adf619-38c6-4249-95ff-4a01c0ffc962',
 }
 LOG = []
+BASE_REV = '9fb97cb9'  # last upstream commit (2025-02-09)
+CACHE = {}  # (version, system) -> partial vars, from the previous run's data (backfill/data branch)
 
 
 def log(*a):
@@ -141,11 +143,20 @@ class Ctx:
         self.nix = open(os.path.join(self.path, 'default.nix')).read()
         self.tmpl = url_template(self.nix)
         self.issues = []
+        # versions are wanted from the one recorded when upstream stopped (2025-02), not from the current
+        # one: the revived daily bump may already have recorded the newest release, leaving a gap below it
+        from common import versions_at
+        self.base = versions_at(repo, BASE_REV, pkg) or {}
 
     def systems(self):
         return [s for s in self.vars if s != '~']
 
     def current(self, sysname):
+        """The version to backfill from: the one upstream had for this system when it stopped."""
+        if sysname in self.base:
+            return self.base[sysname]
+        if self.base:
+            return min(self.base.values(), key=vkey)
         return self.vars[sysname]['version']
 
     def url_for(self, sysname, partial):
@@ -165,6 +176,9 @@ def hash_candidates(ctx, todo, workers=3):
     out = {}
 
     def one(item):
+        if (item[0], item[1]) in CACHE:
+            log(f'  {item[0]} {item[1]} from previous run')
+            return (item[0], item[1]), CACHE[(item[0], item[1])]
         try:
             return one_(item)
         except Exception as e:  # noqa: BLE001
@@ -202,6 +216,9 @@ def hash_candidates(ctx, todo, workers=3):
 
 # ---------------------------------------------------------------- JetBrains
 
+COMMUNITY_FILE = {'PCC': '/pycharm-community-', 'IIC': '/ideaIC-'}
+
+
 def c_jetbrains(ctx):
     res = {}
     for sysname in ctx.systems():
@@ -232,6 +249,11 @@ def c_jetbrains(ctx):
                 ck = get(dl['checksumLink']).decode().split()[0]
             except Exception as e:  # noqa: BLE001
                 ctx.issue(f'{r["version"]} {sysname}: checksum: {e}')
+                continue
+            # IntelliJ IDEA and PyCharm became one unified download in 2025.3: the community codes then
+            # serve the unified (non-CE) app, which is the other variant's package, not this one.
+            if code in COMMUNITY_FILE and COMMUNITY_FILE[code] not in dl['link']:
+                ctx.issue(f'{r["version"]} {sysname}: community edition ended, {code} now serves the unified app ({dl["link"]})')
                 continue
             partial = {'version': r['version'], 'buildno': r['build'], 'hash': sri(ck)}
             want = ctx.url_for(sysname, partial)
@@ -541,12 +563,15 @@ def c_adguard(ctx):
                 vers |= set(re.findall(r'(\d+\.\d+\.\d+\.\d+)', s))
     except Exception as e:  # noqa: BLE001
         ctx.issue(f'github releases: {e}')
-    try:
-        vers |= set(re.findall(r'AdGuard-(\d+\.\d+\.\d+\.\d+)\.dmg',
-                               get('https://static.adtidy.org/mac/adguard-release-appcast.xml').decode()))
-    except Exception as e:  # noqa: BLE001
-        ctx.issue(f'appcast: {e}')
-    log(f'{len(vers)} versions found')
+    for u in ('https://static.adtidy.org/mac/adguard-release-appcast.xml',
+              'https://adguard.com/en/versions/mac/release.html', 'https://adguard.com/en/versions/mac.html'):
+        try:
+            t = get(u).decode('utf-8', 'replace')
+            vers |= set(re.findall(r'AdGuard-(\d+\.\d+\.\d+\.\d+)\.dmg', t))
+            vers |= set(re.findall(r'[Vv]ersion\s+(\d+\.\d+\.\d+\.\d+)\b', t))
+        except Exception as e:  # noqa: BLE001
+            log(f'  {u}: {e}')
+    log(f'{len(vers)} versions found: {sorted(vers, key=vkey)}')
     return simple_download(ctx, vers)
 
 
@@ -675,6 +700,15 @@ def all_packages(repo):
 
 def main():
     repo, pkg, out = sys.argv[1:4]
+    cache = os.environ.get('BACKFILL_CACHE')
+    if cache and os.path.exists(cache):
+        try:
+            for e in json.load(open(cache)).get('entries', []):
+                for s_, p_ in e['vars'].items():
+                    CACHE[(e['version'], s_)] = p_
+            log(f'{len(CACHE)} hashes from the previous run')
+        except Exception as e:  # noqa: BLE001
+            log(f'cache unreadable: {e}')
     result = {'pkg': pkg, 'status': 'ok', 'entries': [], 'issues': []}
     try:
         if pkg in FROZEN:

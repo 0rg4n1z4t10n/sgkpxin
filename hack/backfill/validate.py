@@ -2,7 +2,8 @@
 """Evaluate every recorded version of the packages the backfill touched, for both systems, with nix,
 and check that attr <pkg>!<ver> really evaluates to version <ver> with a src hash.
 
-usage: validate.py REPO PKG... > report.md   (needs nix and a full git clone)"""
+usage: validate.py REPO BASE PKG... > report.md   (needs nix and a full git clone)
+Exits 1 when an attr whose commit is new since BASE is broken; older broken attrs are only reported."""
 import json, os, subprocess, sys
 
 EXPR = r'''
@@ -28,9 +29,10 @@ def nix_eval(repo, system, names):
 
 
 def main():
-    repo, pkgs = sys.argv[1], sys.argv[2:]
+    repo, base, pkgs = sys.argv[1], sys.argv[2], sys.argv[3:]
+    new_revs = set(subprocess.run(['git', '-C', repo, 'rev-list', f'{base}..HEAD'], capture_output=True, text=True).stdout.split())
     print('# Validation of recorded versions\n')
-    total_ok = total_bad = 0
+    total_ok = total_bad = new_bad = 0
     for pkg in pkgs:
         vp = os.path.join(repo, 'pkgs', pkg.replace('#', '/'), 'vers.json')
         if not os.path.exists(vp):
@@ -50,12 +52,16 @@ def main():
                         bad.append(f'{system} `{n}`: {" / ".join(e1)}')
                     else:
                         res.update(r1)
+            revs = {f'{pkg}!{k}': r for src in (vers.get('x86_64-darwin', {}), vers.get('universal-darwin', {}), vers.get(system, {})) for k, r in src.items()}
+            for n in names:
+                if n not in res and any(f'`{n}`' in b for b in bad) and revs.get(n) in new_revs:
+                    new_bad += 1
             for n, v in res.items():
                 want = n.split('!', 1)[1]
-                if not (v['version'] == want or v['version'].startswith(want)):
-                    bad.append(f'{system} `{n}` evaluates to version {v["version"]}')
-                elif not v['hash']:
-                    bad.append(f'{system} `{n}` has no hash')
+                if not (v['version'] == want or v['version'].startswith(want)) or not v['hash']:
+                    bad.append(f'{system} `{n}` evaluates to version {v["version"]} hash {v["hash"]}')
+                    if revs.get(n) in new_revs:
+                        new_bad += 1
                 else:
                     ok += 1
         total_ok += ok
@@ -63,7 +69,8 @@ def main():
         print(f'- `{pkg}`: {ok} attrs ok, {len(bad)} bad')
         for b in bad[:20]:
             print(f'  - {b}')
-    print(f'\n**{total_ok} ok, {total_bad} bad**')
+    print(f'\n**{total_ok} ok, {total_bad} bad, {new_bad} of them added by this backfill**')
+    sys.exit(1 if new_bad else 0)
 
 
 if __name__ == '__main__':
