@@ -12,7 +12,9 @@ let
   plat = stdenv.hostPlatform.system;
   vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 
-  molhLabel = "com.microsoft.office.licensingV2.helper";
+  # The helper's label changed from licensingV2 to licensingV3 in 2025; the
+  # build finds it in the package and envsubst fills it in.
+  molhLabel = "\${MOLH_LABEL}";
   molhAppleScript = ''
     #!/usr/bin/osascript
 
@@ -81,7 +83,10 @@ stdenv.mkDerivation rec {
   patchPhase = ''
     runHook prePatch
 
-    substituteInPlace './${molhLabel}.plist' --replace '>/' ">''${out}/"
+    MOLH_LABEL="$(basename ./com.microsoft.office.licensingV*.helper.plist .plist)"
+    export MOLH_LABEL
+
+    substituteInPlace "./''${MOLH_LABEL}.plist" --replace '>/' ">''${out}/"
 
     runHook postPatch
   '';
@@ -100,8 +105,8 @@ stdenv.mkDerivation rec {
 
     mkdir -vp "''${out}/"{'Library/'{'LaunchAgents','PrivilegedHelperTools'},'bin'}
 
-    cp -vf './${molhLabel}' "''${out}/Library/PrivilegedHelperTools"
-    cp -vf './${molhLabel}.plist' "''${out}/Library/LaunchAgents"
+    cp -vf "./''${MOLH_LABEL}" "''${out}/Library/PrivilegedHelperTools"
+    cp -vf "./''${MOLH_LABEL}.plist" "''${out}/Library/LaunchAgents"
     cp -vf './${pname}' "''${out}/bin"
 
     runHook postInstall
