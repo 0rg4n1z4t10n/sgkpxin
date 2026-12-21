@@ -13,7 +13,7 @@ permissions:
   actions: write
 concurrency:
   group: backfill
-  cancel-in-progress: true
+  cancel-in-progress: false
 env:
   TOOL: ${{ github.workspace }}/tool/hack/backfill
 jobs:
