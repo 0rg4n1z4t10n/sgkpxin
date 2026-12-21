@@ -8,7 +8,10 @@ REMOTE="$(head -n '1' <<< "${REMOTE}")"
 
 git remote set-head "${REMOTE}" -a
 
-DIFF="$(git diff --cached --name-status "refs/remotes/${REMOTE}/HEAD")"
+# Only what this checkout changed since it left the default branch: a branch
+# that is behind would otherwise count every newer change there as its own.
+BASE="$(git merge-base HEAD "refs/remotes/${REMOTE}/HEAD")"
+DIFF="$(git diff --cached --name-status "${BASE}")"
 
 NPKG="$(sed -E '\|^.+\tpkgs/.+/[^/]+$|d' <<< "${DIFF:-M\t.}")"
 if [ ! -z "${NPKG}" ]
