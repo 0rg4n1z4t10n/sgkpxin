@@ -31,9 +31,11 @@ PKG="${PKG}" nix eval --impure --show-trace --write-to "${TEMP}" -f './vers.nix'
 jq -S '.' "${TEMP}" > "${VERS}"
 
 # Keep an existing branch that already carries this exact update, even when the
-# default branch moved on: re-pushing it would only restart its tests.
+# default branch moved on: re-pushing it would only restart its tests. Rebuild
+# it when the build or test machinery changed since, so it's tested with that.
 OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
 if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
+    && git diff --quiet "${OLD}" "refs/remotes/${REMOTE}/HEAD" -- ':/.github' ':/hack' ':/util' ':/default.nix' \
     && git diff --quiet "${OLD}" -- ":/pkgs/${PTH}/vars.json" \
     && [[ "$(git show "${OLD}:pkgs/${PTH}/vers.json" | jq -cS 'map_values(keys)')" == "$(jq -cS 'map_values(keys)' "${VERS}")" ]]
 then
