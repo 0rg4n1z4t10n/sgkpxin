@@ -1,22 +1,21 @@
 { stdenv
 , lib
 , fetchurl
-, undmg
+, _7zz
 , xar
 , cpio
 , makeWrapper
 }:
 
 let
-  vars = {
-    hash = "sha256-nfclcxWpual6m6OnYBHKvte8N4RRW2n6CY+Nge/scm0=";
-    # live = "https://github.com/osxfuse/osxfuse/releases/";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
   nativeBuildInputs = [
-    undmg
+    _7zz
     xar
     cpio
     makeWrapper
@@ -43,18 +42,19 @@ stdenv.mkDerivation rec {
   };
 
   pname = "macfuse";
-  version = "4.5.0";
+  version = vars.version;
   src = fetchurl {
     url = "https://github.com/osxfuse/osxfuse/releases/download/macfuse-${version}/macfuse-${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
     runHook preUnpack
 
-    undmg '${src}'
+    # macFUSE 5 ships an APFS disk image, which undmg can't read; 7-Zip reads both APFS and HFS+
+    7zz x -snld '${src}'
 
-    xar -vxf './Install macFUSE.pkg'
+    xar -vxf "$(find . -maxdepth 3 -name 'Install macFUSE.pkg' -print -quit)"
 
     zcat -vf './Core.pkg/Payload' | cpio -vi
     zcat -vf './PreferencePane.pkg/Payload' | cpio -vi
@@ -73,7 +73,8 @@ stdenv.mkDerivation rec {
     # Core.pkg
     mv -vf './Library/Filesystems/macfuse.fs' "''${out}/Library/Filesystems"
     mv -vf './Library/Frameworks/macFUSE.framework' "''${out}/Library/Frameworks"
-    mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks"
+    # macFUSE 5 no longer ships the OSXFUSE compatibility framework
+    [ ! -e './Library/Frameworks/OSXFUSE.framework' ] || mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks"
     mv -vf './usr/local/'* "''${out}/usr/local"
 
     # PreferencePane.pkg
