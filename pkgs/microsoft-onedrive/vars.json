@@ -1,16 +1,16 @@
 {
   "universal-darwin": {
-    "hash": "sha256-LBko/7PsU7CKO7FimwImHRJ89nDgC+gNCr9MxekdHHY=",
+    "hash": "sha256-NHBbgTRfkWFuWl/urMDVsr1OjF/dkGj49Icu3D4nZGE=",
     "live": "https://go.microsoft.com/fwlink/?linkid=823060",
     "meta": "https://g.live.com/0USSDMC_W5T/StandaloneProductManifest",
     "variant": "Universal",
-    "version": "25.010.0119.0002"
+    "version": "26.228.1122.0003"
   },
   "x86_64-darwin": {
-    "hash": "sha256-Qrc61AozHk2HFMAcenjOrHGtvb4REGX3ePd2ffRnsaQ=",
+    "hash": "sha256-NFUkGgj9XpU2Ol5xe7ijs869GGPOZEVUcw2jRl3JI1s=",
     "live": "about:blank#unknown-link",
     "meta": "https://g.live.com/0USSDMC_W5T/StandaloneProductManifest",
     "variant": "",
-    "version": "25.010.0119.0002"
+    "version": "26.228.1122.0003"
   }
 }
