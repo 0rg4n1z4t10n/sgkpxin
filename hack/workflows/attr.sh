@@ -20,7 +20,7 @@ DIFF="$(git diff --cached --name-status "${BASE}")"
 
 # Files outside pkgs/ that change how every package builds or is tested; any
 # other change outside pkgs/ (vendor feeds, bump, merge) builds nothing.
-SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|attr\.nix|arch\.nix|attr\.sh)|\.github/workflows/test\.yaml)$'
+SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|arch\.nix)|\.github/workflows/test\.yaml)$'
 NPKG="$(grep -E "${SHARED}" <<< "${DIFF:-M\tdefault.nix}" || true)"
 if [ ! -z "${NPKG}" ]
 then
@@ -31,5 +31,8 @@ else
     PKGS="$(sort -r <<< "${PKGS}")"
     PKGS="$(awk '!s0[$0]++ && split($0, a0, "#") && (!s1[a0[1]]++ || a0[2])' <<< "${PKGS}")"
 
-    jq -Rcn '[ inputs ]' <<< "${PKGS}" > ./attr.json
+    # Leave out packages marked broken (their downloads are gone).
+    nix eval --show-trace --write-to ./all.json -f ./attr.nix
+    jq -Rcn --slurpfile all ./all.json '[ inputs | select(. as $p | $all[0] | index($p)) ]' <<< "${PKGS}" > ./attr.json
+    rm -f ./all.json
 fi

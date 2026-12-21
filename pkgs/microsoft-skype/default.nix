@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
     makeWrapper
   ];
   meta = with lib; {
+    # Skype was shut down in May 2025; its download no longer exists.
+    broken = true;
     description = "Talk. Chat. Collaborate.";
     longDescription = ''
       Skype is the best way to stay connected with anyone, anywhere, anytime.

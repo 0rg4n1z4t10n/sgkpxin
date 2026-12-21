@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
     makeWrapper
   ];
   meta = with lib; {
+    # This Spotify auto-update download is gone, and Spotify publishes no versioned download.
+    broken = true;
     description = "Discover the latest songs";
     longDescription = ''
       With the Spotify music and podcast app, you can play millions of songs,

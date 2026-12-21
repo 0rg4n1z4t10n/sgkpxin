@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
     makeWrapper
   ];
   meta = with lib; {
+    # Classic Teams was retired; Microsoft removed its download.
+    broken = true;
     description = "Protect and access your files";
     longDescription = ''
       Whether you're connecting with your community for an upcoming activity or
