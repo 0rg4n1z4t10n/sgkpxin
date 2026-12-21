@@ -1,6 +1,12 @@
 name: sweep
 on:
-  # Merges tested bump/* branches whose merge didn't happen.
+  # Merges tested bump/* branches whose merge didn't happen: after every test
+  # run, and on a schedule in case a run's own merge was lost.
+  workflow_run:
+    workflows:
+      - test
+    types:
+      - completed
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch: {}
@@ -10,7 +16,7 @@ permissions:
   checks: read
 concurrency:
   group: sweep
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   main:
     runs-on: ubuntu-latest
