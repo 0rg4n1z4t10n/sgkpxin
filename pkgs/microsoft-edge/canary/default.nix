@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-edge-canary";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdnmac.microsoft.com/pr/${vars.guid}/MacAutoupdate/MicrosoftEdgeCanary-${vars.version}.pkg";
+    url = vars.url or "https://officecdnmac.microsoft.com/pr/${vars.guid}/MacAutoupdate/MicrosoftEdgeCanary-${vars.version}.pkg";
     sha256 = "${vars.hash}";
   };
 

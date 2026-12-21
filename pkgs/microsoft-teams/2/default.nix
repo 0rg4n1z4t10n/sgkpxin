@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-teams";
   version = vars.version;
   src = fetchurl {
-    url = "https://statics.teams.cdn.office.net/production-osx/${vars.version}/MicrosoftTeams.pkg";
+    url = vars.url or "https://statics.teams.cdn.office.net/production-osx/${vars.version}/MicrosoftTeams.pkg";
     sha256 = "${vars.hash}";
   };
 

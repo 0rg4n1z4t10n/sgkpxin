@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-edge-stable";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdnmac.microsoft.com/pr/${vars.guid}/MacAutoupdate/MicrosoftEdge-${vars.version}.pkg";
+    url = vars.url or "https://officecdnmac.microsoft.com/pr/${vars.guid}/MacAutoupdate/MicrosoftEdge-${vars.version}.pkg";
     sha256 = "${vars.hash}";
   };
 

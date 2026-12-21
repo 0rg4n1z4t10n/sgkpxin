@@ -7,11 +7,22 @@ permissions:
   contents: read
 jobs:
   main:
-    runs-on: ubuntu-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: nix
+        continue-on-error: true
+        uses: cachix/install-nix-action@v32
+        with:
+          nix_path: nixpkgs=channel:nixpkgs-26.05-darwin
       - run: bash ./probe/run.sh > out.txt 2>&1 || true
+        env:
+          OUTCOME: ${{ steps.nix.outcome }}
+          NIXPKGS_ALLOW_UNFREE: '1'
       - name: report
+        if: always()
         run: |
           split -b 3500 -d out.txt part.
           for f in part.*; do

@@ -30,6 +30,16 @@ do
 	VERSION="$(jq -r '.[] | first.version' "${TMP0}")"
 	CHECKSUM_LINK="$(jq -r '.[] | first.downloads."'"${PLAT}"'".checksumLink' "${TMP0}")"
 
+	# JetBrains stopped building some products for this platform (MPS has no
+	# Intel Mac build since 2026.2): keep the last version recorded for it.
+	if [[ "${CHECKSUM_LINK}" == 'null' ]]
+	then
+		echo "no ${PLAT} download for ${CODE} ${VERSION}, keeping the recorded ${ARCH} version" >&2
+		OUT="$(jq -S --slurpfile old "${VARS}" '. * { "'"${ARCH}"'": ( $old[0]."'"${ARCH}"'" // error("nothing recorded for '"${ARCH}"'") ) }' "${TMP1}")"
+		cat <<< "${OUT}" > "${TMP1}"
+		continue
+	fi
+
 	curl -Lfso "${TMP0}" "${CHECKSUM_LINK}"
 	HASH="sha256-$(awk '{ print $1; }' "${TMP0}" | xxd -r -p | base64)"
 

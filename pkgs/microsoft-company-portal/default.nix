@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
   pname = "company-portal";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/CompanyPortal_${vars.version}-Upgrade.pkg";
+    url = vars.url or "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/CompanyPortal_${vars.version}-Upgrade.pkg";
     sha256 = "${vars.hash}";
   };
 

@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-onenote";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_OneNote_${vars.version}_Updater.pkg";
+    url = vars.url or "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_OneNote_${vars.version}_Updater.pkg";
     sha256 = "${vars.hash}";
   };
 
