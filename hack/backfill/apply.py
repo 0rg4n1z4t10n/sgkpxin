@@ -144,13 +144,20 @@ def fix_vscode(src):
     MAIN="''${MACOS}/Code"
     [ -e "''${MAIN}" ] || MAIN="''${MACOS}/Electron"
     makeWrapper "''${MAIN}" "''${out}/bin/${pname}\""""
-    return src.replace(old, new)
+    src = src.replace(old, new)
+    loop_old = """      BASENAME="$(basename "''${BIN}")\""""
+    loop_new = """      # app/bin also holds files that aren't programs (copilot-shim); wrap only executables
+      [ -f "''${BIN}" ] && [ -x "''${BIN}" ] || continue
+      BASENAME="$(basename "''${BIN}")\""""
+    if '[ -x "' not in src:
+        src = src.replace(loop_old, loop_new)
+    return src
 
 
 FIXES = {
     'macfuse': ('unpack with 7-Zip, macFUSE 5 ships an APFS disk image', fix_macfuse),
     'microsoft-365': ('allow vars.url, new installers are only on Microsoft\'s onecdn host', lambda s: use_url_override(s)),
-    'microsoft-visual-studio-code': ('wrap Code, the app\'s main binary is no longer called Electron', fix_vscode),
+    'microsoft-visual-studio-code': ('wrap Code (the main binary is no longer Electron), and only executables from app/bin', fix_vscode),
 }
 
 
