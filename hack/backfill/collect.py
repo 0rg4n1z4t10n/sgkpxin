@@ -23,7 +23,7 @@ GUIDS = {
 }
 LOG = []
 BASE_REV = '9fb97cb9'  # last upstream commit (2025-02-09)
-CACHE = {}  # (version, system) -> partial vars, from the previous run's data (backfill/data branch)
+CACHE = {}  # (version, system) -> partial vars, from the previous run's data (backfill-data branch)
 
 
 def log(*a):

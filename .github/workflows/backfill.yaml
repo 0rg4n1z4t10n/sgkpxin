@@ -2,7 +2,7 @@ name: backfill
 # Finds every package version released since the last recorded one, and commits them the way
 # hack/workflows/bump.sh does (one bump + one vers commit per version) on branch backfill/result,
 # built on master. backfill/result must be merged with a merge commit (vers.json points at its commits).
-# Collected data, the summary and the validation report go to branch backfill/data.
+# Collected data, the summary and the validation report go to branch backfill-data.
 on:
   push:
     branches:
@@ -68,7 +68,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           BACKFILL_CACHE: ${{ github.workspace }}/cache/data/${{ steps.name.outputs.safe }}.json
         run: |
-          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" ../cache || mkdir -p ../cache/data
+          git clone -q --depth 1 -b backfill-data "https://github.com/${GITHUB_REPOSITORY}" ../cache || mkdir -p ../cache/data
           # a newer artifact of a run that hasn't published yet beats the branch
           bash "${TOOL}/fetch-cache.sh" '${{ steps.name.outputs.safe }}' ../cache/data || true
           python3 "${TOOL}/convert.py" . > /dev/null
@@ -104,7 +104,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git clone -q --depth 1 -b backfill/data "https://github.com/${GITHUB_REPOSITORY}" cache || mkdir -p cache/data
+          git clone -q --depth 1 -b backfill-data "https://github.com/${GITHUB_REPOSITORY}" cache || mkdir -p cache/data
           for P in ${SLOW}; do
             S="$(tr '#/' '--' <<< "${P}")"
             [ -f "data/${S}.json" ] && continue
@@ -125,12 +125,13 @@ jobs:
           echo "branches=$(jq -c '[.[] | .branch]' branches.json)" >> "${GITHUB_OUTPUT}"
       - name: publish data
         if: ${{ always() }}
+        continue-on-error: true
         run: |
           touch summary.md
-          mkdir pub && cd pub && git init -q -b backfill/data
+          mkdir pub && cd pub && git init -q -b backfill-data
           cp -r ../data ../summary.md .
           git add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "backfill data for ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/backfill/data
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" HEAD:refs/heads/backfill-data
   validate:
     # evaluate every recorded version of each branch's package with nix, then hand the branch to the
     # bump pipeline: test.yaml builds it and, when it passes, merges it into master with a merge commit

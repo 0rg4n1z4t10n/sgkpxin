@@ -15,5 +15,5 @@ Run by `.github/workflows/backfill.yaml` on pushes to the `backfill` branch or b
 - Each validated branch is handed to `test.yaml`, which builds it and merges it with `merge.sh`
   (merge commit, never squash or rebase: vers.json points at the branch's commit hashes).
 
-Hashes already found are reused from the `backfill/data` branch, so a rerun only downloads what is new.
+Hashes already found are reused from the `backfill-data` branch, so a rerun only downloads what is new.
 If a branch can't merge because the daily bump touched the same package meanwhile, rerun the workflow.
