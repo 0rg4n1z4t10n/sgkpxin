@@ -161,6 +161,24 @@ def fix_m365_teams(src):
     fi""")
 
 
+def fix_m365_launchd(src):
+    """Some installers (16.118 on x86_64) ship no launch daemon and so no launch agents or helper tools."""
+    if "[ -d './Library/LaunchDaemons' ]" in src:
+        return src
+    src = src.replace("""    substituteInPlace './Library/LaunchDaemons/'* --replace '>/' ">''${out}/"
+    mv -vf './Library/Launch'{'Daemons','Agents'}""", """    # not every installer ships a launch daemon
+    if [ -d './Library/LaunchDaemons' ] && [ -n "$(ls -A './Library/LaunchDaemons')" ]
+    then
+      substituteInPlace './Library/LaunchDaemons/'* --replace '>/' ">''${out}/"
+      mv -vf './Library/Launch'{'Daemons','Agents'}
+    fi""")
+    return src.replace("""    cp -vf './Library/LaunchAgents/'* "''${out}/Library/LaunchAgents"
+    cp -vf './Library/PrivilegedHelperTools/'* "''${out}/Library/PrivilegedHelperTools\"""", """    for DIR in 'LaunchAgents' 'PrivilegedHelperTools'
+    do
+      [ ! -d "./Library/''${DIR}" ] || find "./Library/''${DIR}" -mindepth 1 -maxdepth 1 -exec cp -vf {} "''${out}/Library/''${DIR}" ';'
+    done""")
+
+
 def fix_vscode(src):
     old = """    makeWrapper "''${out}/Applications/Visual Studio Code.app/Contents/MacOS/Electron" "''${out}/bin/${pname}\""""
     new = """    # the main binary was renamed from Electron to Code
@@ -181,8 +199,8 @@ def fix_vscode(src):
 FIXES = {
     'macfuse': ('unpack with 7-Zip (macFUSE 5 ships an APFS disk image); OSXFUSE.framework is optional',
                 lambda s: fix_macfuse_framework(fix_macfuse(s))),
-    'microsoft-365': ('allow vars.url (new installers are only on Microsoft\'s onecdn host); Teams is optional',
-                      lambda s: fix_m365_teams(use_url_override(s))),
+    'microsoft-365': ('allow vars.url (new installers are only on Microsoft\'s onecdn host); Teams and launchd files are optional',
+                      lambda s: fix_m365_launchd(fix_m365_teams(use_url_override(s)))),
     'microsoft-visual-studio-code': ('wrap Code (the main binary is no longer Electron), and only executables from app/bin', fix_vscode),
 }
 
