@@ -1,3 +1,6 @@
+# Used by the workflows in .github/workflows/. A change here, in default.nix or
+# in util/ makes the next push to master test every package on both archs.
+
 all:
 .PHONY: all
 
