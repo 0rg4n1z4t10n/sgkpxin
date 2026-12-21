@@ -51,6 +51,16 @@ jobs:
           GIT_AUTHOR_DATE: '1970-01-01T00:00:00Z'
           GIT_COMMITTER_DATE: '1970-01-01T00:00:00Z'
           RETEST: ${{ inputs.retest && '1' || '0' }}
-          SUMMARY: ${{ github.step_summary }}
+          SUMMARY: ${{ runner.temp }}/summary.md
         run: |
           make -C ./hack/workflows/ bump
+      - name: report
+        if: always()
+        env:
+          SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          touch "${SUMMARY}"
+          cat "${SUMMARY}" >> "${GITHUB_STEP_SUMMARY}"
+          # Also as an annotation, readable through the checks API.
+          MSG="$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "${SUMMARY}" | awk '{ printf "%s%%0A", $0 }')"
+          echo "::notice title=bump summary::${MSG}"
