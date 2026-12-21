@@ -1,3 +1,1 @@
 # packages to backfill in the next run, one per line (none listed: all of them)
-jetbrains-intellij-idea#ultimate
-microsoft-company-portal
