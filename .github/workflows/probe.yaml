@@ -1,0 +1,20 @@
+name: probe
+on:
+  push:
+    branches:
+      - ci-probe
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ./probe/run.sh > out.txt 2>&1 || true
+      - name: report
+        run: |
+          split -b 60000 -d out.txt part.
+          for f in part.*; do
+            MSG="$(sed -e 's/%/%25/g' -e 's/\r/%0D/g' "$f" | awk '{ printf "%s%%0A", $0 }')"
+            echo "::notice title=${f}::${MSG}"
+          done
