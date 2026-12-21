@@ -1,0 +1,20 @@
+{
+  "aarch64-darwin": {
+    "2": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20.5": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20.5.2645": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.9": "3eeae20bc229207c74207ef5ab2be1baa2396894",
+    "2.9.2": "3eeae20bc229207c74207ef5ab2be1baa2396894",
+    "2.9.2.1234": "3eeae20bc229207c74207ef5ab2be1baa2396894"
+  },
+  "x86_64-darwin": {
+    "2": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20.5": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.20.5.2645": "6525e88eb7cfb763ac5ed91d46ea9f64d12e1b85",
+    "2.9": "3eeae20bc229207c74207ef5ab2be1baa2396894",
+    "2.9.2": "3eeae20bc229207c74207ef5ab2be1baa2396894",
+    "2.9.2.1234": "3eeae20bc229207c74207ef5ab2be1baa2396894"
+  }
+}
