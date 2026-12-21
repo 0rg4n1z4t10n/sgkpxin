@@ -1,7 +1,8 @@
 name: bump
 on:
   schedule:
-    - cron: 0 0 * * *
+    # Off the hour: GitHub delays and drops scheduled runs at :00 under load.
+    - cron: '23 3 * * *'
   # Run right away when the bump machinery itself changes.
   push:
     branches:
