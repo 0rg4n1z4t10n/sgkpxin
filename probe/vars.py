@@ -21,7 +21,6 @@ import urllib.request
 import plistlib
 
 UA = 'sgkpxin-bump (+https://github.com/0rg4n1z4t10n/sgkpxin)'
-GUID_CURRENT = 'C1297A47-86C4-4C1F-97FA-950631F94777'
 
 
 def log(*a):
@@ -225,7 +224,7 @@ def gpgsuite(vars_):
 
 
 def parallels(vars_):
-    cur_major = min(int(c['version'].split('.')[0]) for c in vars_.values())
+    cur_major = max(18, min(int(c['version'].split('.')[0]) for c in vars_.values()))
     vers = set()
     for major in range(cur_major, cur_major + 3):
         for f in ('parallels_sbscr_updates.xml', 'parallels_updates.xml'):
@@ -249,15 +248,22 @@ def parallels(vars_):
 
 
 def m365(vars_):
-    pl = plistlib.loads(get(f'https://officecdnmac.microsoft.com/pr/{GUID_CURRENT}/MacAutoupdate/0409SUIT15-chk.xml'))
-    v = str(pl['Update Version'])
+    # Microsoft AutoUpdate has no feed for the suite installer any more; its
+    # download link redirects to the newest installer, whose name holds the
+    # version. New releases are only on this CDN (officecdn.microsoft.com
+    # answers 400 for them).
     out = {}
     for s, cur in vars_.items():
+        live = cur.get('live') or 'https://go.microsoft.com/fwlink/?linkid=2158744'
+        req = urllib.request.Request(live, headers={'User-Agent': UA}, method='HEAD')
+        with urllib.request.urlopen(req, timeout=60) as r:
+            url = r.geturl()
+        m = re.search(r'/([0-9A-Fa-f-]{36})/MacAutoupdate/Microsoft_365_and_Office_(16\.\d+\.\d+)_BusinessPro_Installer\.pkg$', url)
+        if not m:
+            raise RuntimeError(f'unexpected installer link {url}')
+        guid, v = m.groups()
         if vkey(v) > vkey(cur['version']):
-            # New releases are only on this CDN; officecdn.microsoft.com answers 400.
-            url = (f'https://res.public.onecdn.static.microsoft/mro1cdnstorage/{GUID_CURRENT}/MacAutoupdate/'
-                   f'Microsoft_365_and_Office_{v}_BusinessPro_Installer.pkg')
-            out[s] = {'version': v, 'hash': sri(sha256_of(url)), 'url': url, 'guid': GUID_CURRENT}
+            out[s] = {'version': v, 'hash': sri(sha256_of(url)), 'url': url, 'guid': guid}
     return out
 
 
