@@ -58,7 +58,8 @@ do
             --jq '[.check_runs[] | select((.name | test("\\(")) and .conclusion == "failure")] | length')"
         RUNS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=warden&filter=all&per_page=100" \
             --jq '.total_count')"
-        if [[ -n "${WARDEN}" ]] && [[ "${CANCELLED}" != '0' ]] && [[ "${FAILED}" == '0' ]] && [[ "${RUNS}" -lt "${MAX_RUNS}" ]]
+        # A commit that was never tested (pushed by hand, say) is tested too.
+        if { [[ -n "${WARDEN}" ]] && [[ "${CANCELLED}" != '0' ]] && [[ "${FAILED}" == '0' ]] && [[ "${RUNS}" -lt "${MAX_RUNS}" ]]; } || [[ "${RUNS}" == '0' ]]
         then
             # Branches made before test.yaml took a runner input get none.
             if git show "refs/remotes/${REMOTE}/${BRANCH}:.github/workflows/test.yaml" | grep -q '^      runner:$'
