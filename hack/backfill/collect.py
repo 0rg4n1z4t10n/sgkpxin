@@ -537,6 +537,9 @@ def c_bitwarden(ctx):
         if not a:
             ctx.issue(f'{v}: no asset {name} (assets: {[x["name"] for x in r.get("assets", []) if "mac" in x["name"].lower() or x["name"].endswith(".dmg")]})')
             continue
+        if (v, 'universal-darwin') in CACHE:
+            res[v] = {'universal-darwin': CACHE[(v, 'universal-darwin')]}
+            continue
         d = a.get('digest') or ''
         hx = d[7:] if d.startswith('sha256:') else sha256_of(a['browser_download_url'])[0]
         if hx:

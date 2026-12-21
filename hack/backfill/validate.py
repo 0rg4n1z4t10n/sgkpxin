@@ -20,11 +20,13 @@ def nix_eval(repo, system, names):
         f.write(EXPR)
     with open(os.path.join(repo, '.validate-names.json'), 'w') as f:
         json.dump(names, f)
-    r = subprocess.run(['nix', 'eval', '--impure', '--json', '--show-trace', '-f', '.validate.nix',
+    r = subprocess.run(['nix', 'eval', '--impure', '--json', '-f', '.validate.nix',
                         '--argstr', 'system', system, '--arg', 'names', 'builtins.fromJSON (builtins.readFile ./.validate-names.json)'],
                        cwd=repo, capture_output=True, text=True)
     if r.returncode:
-        return None, r.stderr.strip().splitlines()[-3:]
+        lines = r.stderr.strip().splitlines()
+        errs = [l.strip() for l in lines if 'error' in l.lower()]
+        return None, (errs[-3:] or lines[-3:])
     return json.loads(r.stdout), None
 
 
@@ -38,6 +40,13 @@ def main():
         if not os.path.exists(vp):
             continue
         vers = json.load(open(vp))
+        if os.environ.get('VALIDATE_DEBUG'):
+            nix_eval(repo, 'aarch64-darwin', [])
+            k = sorted(vers.get('aarch64-darwin', vers.get('universal-darwin', {})))[-1:]
+            r = subprocess.run(['nix', 'eval', '--impure', '--json', '--show-trace', '-f', '.validate.nix',
+                                '--argstr', 'system', 'aarch64-darwin', '--arg', 'names', json.dumps([f'{pkg}!{x}' for x in k])],
+                               cwd=repo, capture_output=True, text=True)
+            print(r.stdout[:2000], r.stderr[-4000:], file=sys.stderr)
         bad = []
         ok = 0
         for system in ('aarch64-darwin', 'x86_64-darwin'):
