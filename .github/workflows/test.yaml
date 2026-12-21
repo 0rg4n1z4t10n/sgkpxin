@@ -64,8 +64,17 @@ jobs:
       - name: make test
         env:
           NIXPKGS_ALLOW_UNFREE: '1'
+          ATTR: ${{ matrix.attr }}
+          ARCH: ${{ matrix.arch }}
         run: |
-          make -C ./hack/workflows/ test-'${{ matrix.arch }}' ATTR='${{ matrix.attr }}'
+          set -o pipefail
+          if ! make -C ./hack/workflows/ test-"${ARCH}" ATTR="${ATTR}" 2>&1 | tee build.log
+          then
+            # The end of the log as an annotation, readable through the checks API.
+            MSG="$(tail -n 40 build.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{ printf "%s%%0A", $0 }')"
+            echo "::error title=${ATTR} (${ARCH}) failed to build::${MSG}"
+            exit 1
+          fi
   warden:
     if: always()
     runs-on: ubuntu-latest
