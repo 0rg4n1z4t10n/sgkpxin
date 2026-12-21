@@ -37,7 +37,9 @@ jq -S '.' "${TEMP}" > "${VERS}"
 # the package on the default branch, so the branch merges cleanly.
 OLD="$(git ls-remote "${REMOTE}" "refs/heads/${BRANCH}" | cut -f '1')"
 if [[ -n "${OLD}" ]] && git fetch -q "${REMOTE}" "${OLD}" \
-    && git diff --quiet "${OLD}" "refs/remotes/${REMOTE}/HEAD" -- ':/.github' ':/hack' ':/util' ':/default.nix' \
+    && git diff --quiet "${OLD}" "refs/remotes/${REMOTE}/HEAD" -- ':/.github/workflows/test.yaml' ':/.github/workflows/merge.yaml' \
+        ':/hack/workflows/Makefile' ':/hack/workflows/attr.sh' ':/hack/workflows/attr.nix' ':/hack/workflows/arch.nix' \
+        ':/hack/workflows/merge.sh' ':/util' ':/default.nix' \
         ":/pkgs/${PKG%%#*}" ':(exclude,glob)**/vars.json' ':(exclude,glob)**/vers.json' \
     && git diff --quiet "$(git merge-base "${OLD}" "refs/remotes/${REMOTE}/HEAD")" "refs/remotes/${REMOTE}/HEAD" -- ":/pkgs/${PKG%%#*}" \
     && git diff --quiet "${OLD}" -- ":/pkgs/${PTH}/vars.json" \
