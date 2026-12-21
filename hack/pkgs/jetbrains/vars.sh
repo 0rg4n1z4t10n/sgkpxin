@@ -29,6 +29,14 @@ do
 	BUILD="$(jq -r '.[] | first.build' "${TMP0}")"
 	VERSION="$(jq -r '.[] | first.version' "${TMP0}")"
 	CHECKSUM_LINK="$(jq -r '.[] | first.downloads."'"${PLAT}"'".checksumLink' "${TMP0}")"
+	# Record the download URL for MPS (its folder is the major.minor version,
+	# which the URL in default.nix can't build) and wherever one is recorded
+	# already; adding it everywhere would re-bump every JetBrains package.
+	LINK=''
+	if [[ "${CODE}" == 'MPS' ]] || jq -e '."'"${ARCH}"'".url' "${VARS}" > /dev/null 2>&1
+	then
+		LINK="$(jq -r '.[] | first.downloads."'"${PLAT}"'".link' "${TMP0}")"
+	fi
 
 	# JetBrains stopped building some products for this platform (MPS has no
 	# Intel Mac build since 2026.2): keep the last version recorded for it.
@@ -44,7 +52,7 @@ do
 	HASH="sha256-$(awk '{ print $1; }' "${TMP0}" | xxd -r -p | base64)"
 
 	TIL="$(jq -c '."'"${ARCH}"'"."~" // {}' "${CONF}")"
-	OUT="$(jq -S '. * { "'"${ARCH}"'": ( '"${TIL}"' * { buildno: "'"${BUILD}"'", hash: "'"${HASH}"'", live: "'"${LIVE}"'", meta: "'"${META}"'", version: "'"${VERSION}"'" } ) }' "${TMP1}")"
+	OUT="$(jq -S --arg url "${LINK}" '. * { "'"${ARCH}"'": ( '"${TIL}"' * { buildno: "'"${BUILD}"'", hash: "'"${HASH}"'", live: "'"${LIVE}"'", meta: "'"${META}"'", version: "'"${VERSION}"'" } * ( if $url == "" or $url == "null" then {} else { url: $url } end ) ) }' "${TMP1}")"
 
 	cat <<< "${OUT}" > "${TMP1}"
 done

@@ -1,17 +1,15 @@
 name: sweep
 on:
-  # Merges tested bump/* branches whose merge didn't happen: after every test
-  # run, and on a schedule in case a run's own merge was lost.
-  workflow_run:
-    workflows:
-      - test
-    types:
-      - completed
+  # Merges tested bump/* branches whose merge didn't happen, and tests again the
+  # ones whose builds were cancelled. test.yaml calls it at the end of every
+  # run; the schedule is a fallback.
+  workflow_call: {}
   schedule:
     # Off the hour: GitHub delays and drops scheduled runs at :00 under load.
     - cron: '17,47 * * * *'
   workflow_dispatch: {}
 permissions:
+  actions: write
   contents: write
   pull-requests: write
   checks: read

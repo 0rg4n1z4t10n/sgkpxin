@@ -12,7 +12,9 @@ permissions:
   contents: read
 concurrency:
   group: test-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer commit on a branch replaces its test run; on master every push is
+  # tested to the end.
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 env:
   # nixpkgs 26.11 dropped x86_64-darwin, 26.05 is the last release with it.
   NIXPKGS_AARCH64: channel:nixpkgs-26.11
@@ -35,6 +37,8 @@ jobs:
           nix_path: nixpkgs=${{ env.NIXPKGS_X86_64 }}
       - name: compute attr
         id: attr
+        env:
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
         run: |
           make -C ./hack/workflows/ attr.json
           echo "json=$(cat ./hack/workflows/attr.json)" >> "${GITHUB_OUTPUT}"
@@ -95,3 +99,12 @@ jobs:
       contents: write
       pull-requests: write
     uses: ./.github/workflows/merge.yaml
+  sweep:
+    needs: merge
+    if: always() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/bump/')
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+      checks: read
+    uses: ./.github/workflows/sweep.yaml
