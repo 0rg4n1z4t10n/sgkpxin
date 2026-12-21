@@ -137,6 +137,30 @@ def fix_macfuse(src):
     xar -vxf "$(find . -maxdepth 3 -name 'Install macFUSE.pkg' -print -quit)\"""")
 
 
+def fix_macfuse_framework(src):
+    """macFUSE 5 no longer ships the old OSXFUSE.framework compatibility framework."""
+    old = """    mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks\""""
+    new = """    # macFUSE 5 no longer ships the OSXFUSE compatibility framework
+    [ ! -e './Library/Frameworks/OSXFUSE.framework' ] || mv -vf './Library/Frameworks/OSXFUSE.framework' "''${out}/Library/Frameworks\""""
+    return src if '[ ! -e' in src else src.replace(old, new)
+
+
+def fix_m365_teams(src):
+    """Newer Microsoft 365 installers no longer bundle Teams."""
+    if 'Teams_osx_app.pkg/Payload" ]' in src:
+        return src
+    src = src.replace("""    zcat -vf "./Teams_osx_app.pkg/Payload" | cpio -vi""",
+                      """    # newer installers no longer bundle Teams
+    [ ! -e "./Teams_osx_app.pkg/Payload" ] || zcat -vf "./Teams_osx_app.pkg/Payload" | cpio -vi""")
+    return src.replace("""    mv -vf './Microsoft Teams.app' "''${out}/Applications"
+    makeWrapper "''${out}/Applications/Microsoft Teams.app/Contents/MacOS/Teams" "''${out}/bin/microsoft-teams\"""",
+                       """    if [ -e './Microsoft Teams.app' ]
+    then
+      mv -vf './Microsoft Teams.app' "''${out}/Applications"
+      makeWrapper "''${out}/Applications/Microsoft Teams.app/Contents/MacOS/Teams" "''${out}/bin/microsoft-teams"
+    fi""")
+
+
 def fix_vscode(src):
     old = """    makeWrapper "''${out}/Applications/Visual Studio Code.app/Contents/MacOS/Electron" "''${out}/bin/${pname}\""""
     new = """    # the main binary was renamed from Electron to Code
@@ -155,8 +179,10 @@ def fix_vscode(src):
 
 
 FIXES = {
-    'macfuse': ('unpack with 7-Zip, macFUSE 5 ships an APFS disk image', fix_macfuse),
-    'microsoft-365': ('allow vars.url, new installers are only on Microsoft\'s onecdn host', lambda s: use_url_override(s)),
+    'macfuse': ('unpack with 7-Zip (macFUSE 5 ships an APFS disk image); OSXFUSE.framework is optional',
+                lambda s: fix_macfuse_framework(fix_macfuse(s))),
+    'microsoft-365': ('allow vars.url (new installers are only on Microsoft\'s onecdn host); Teams is optional',
+                      lambda s: fix_m365_teams(use_url_override(s))),
     'microsoft-visual-studio-code': ('wrap Code (the main binary is no longer Electron), and only executables from app/bin', fix_vscode),
 }
 
