@@ -1,7 +1,7 @@
 """Turn the hand-written ("manual") packages into vars.json packages, keeping the current version.
 
 Writes pkgs/<pkg>/default.nix + pkgs/<pkg>/vars.json in REPO (working tree only)."""
-import base64, json, re, sys
+import base64, json, os, re, sys
 
 MANUAL = ['adguard', 'bitwarden', 'gpg-suite', 'macfuse', 'microsoft-365', 'microsoft-visual-studio-code',
           'mozilla-firefox', 'parallels-desktop', 'slack', 'sublime-text']
@@ -50,6 +50,8 @@ if __name__ == '__main__':
     repo = sys.argv[1]
     for p in MANUAL:
         path = f'{repo}/pkgs/{p}'
+        if os.path.exists(f'{path}/vars.json'):
+            continue  # converted already
         src = open(f'{path}/default.nix').read()
         new, data = convert(src)
         open(f'{path}/default.nix', 'w').write(new)
