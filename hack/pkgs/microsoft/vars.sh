@@ -21,7 +21,13 @@ function cat2sha {
 				;;
 		esac
 
-		curl -Lfso "${CAT2SHA}" 'https://api.github.com/repos/t0rr3sp3dr0/cat2sha/releases/latest'
+		local AUTH=()
+		if [[ -n "${GH_TOKEN:-}" ]]
+		then
+			AUTH=( -H "Authorization: Bearer ${GH_TOKEN}" )
+		fi
+
+		curl -Lfso "${CAT2SHA}" "${AUTH[@]}" 'https://api.github.com/repos/t0rr3sp3dr0/cat2sha/releases/latest'
 		local LINK=$(jq -r '.assets[] | select(.name | endswith("_'"${OS}"'_'"${ARCH}"'")).browser_download_url' "${CAT2SHA}")
 
 		curl -Lfso "${CAT2SHA}" "${LINK}"

@@ -15,21 +15,23 @@ bump:
 	./bump.sh
 .PHONY: bump
 
+# Merges a tested bump branch into the default branch with a merge commit.
+# Never squash or rebase: vers.json files point at the branch's commit hashes.
 merge:
-	gh pr review '$(PR_N)' -a
-	gh pr merge '$(PR_N)' -m --auto
+	./merge.sh '$(BRANCH)'
 .PHONY: merge
 
-ATTR ?= 
-PKGS ?= import <nixpkgs> {}
+ATTR ?=
+SYSTEM ?= $(shell nix eval --impure --raw --expr 'builtins.currentSystem')
+PKGS ?= import <nixpkgs> { system = "$(SYSTEM)"; }
 test:
-	nix-build ../../. --show-trace --arg pkgs '$(PKGS)' -A '$(ATTR)'
+	nix-build ../../. --show-trace --no-out-link --arg pkgs '$(PKGS)' -A '$(ATTR)'
 .PHONY: test
 
 test-aarch64:
-	$(MAKE) test ATTR='$(ATTR)' PKGS='( import <nixpkgs> { } ).pkgsCross.aarch64-darwin'
+	$(MAKE) test ATTR='$(ATTR)' SYSTEM='aarch64-darwin'
 .PHONY: test-aarch64
 
 test-x86_64:
-	$(MAKE) test ATTR='$(ATTR)' PKGS='( import <nixpkgs> { } ).pkgsx86_64Darwin'
+	$(MAKE) test ATTR='$(ATTR)' SYSTEM='x86_64-darwin'
 .PHONY: test-x86_64

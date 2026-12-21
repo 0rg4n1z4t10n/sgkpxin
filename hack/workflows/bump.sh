@@ -2,12 +2,43 @@
 set -ETeux -o 'pipefail'
 shopt -s 'inherit_errexit' 2> /dev/null || trap '<<< ${__:=${?#0}} ; ${__:+exit ${__}}' DEBUG
 
+# Finds new versions from the vendor feeds and hands every changed package to
+# bump-one.sh, which commits it to its own `bump/<pkg>` branch, pushes it and
+# starts the test workflow there. The test workflow merges the branch once every
+# build passes.
+#
+# Environment:
+#   GH_TOKEN  token for gh (the workflow's GITHUB_TOKEN is enough)
+#   RETEST    "1" to start tests for bump branches that did not change
+#   SUMMARY   file that receives a Markdown report (defaults to /dev/null)
+
+export SUMMARY="${SUMMARY:-/dev/null}"
+export RETEST="${RETEST:-0}"
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
 make -BC ./ attr.json
-make -BC ../pkgs/ all
+
+# A dead vendor feed must not stop the other packages from being bumped.
+FEED_LOG="$(mktemp)"
+if ! make -k -BC ../pkgs/ all > "${FEED_LOG}" 2>&1
+then
+    cat "${FEED_LOG}"
+    {
+        echo '### Vendor feeds that failed'
+        echo
+        sed -En 's|.*\*\*\* \[[^]]*pkgs/([^]]+)/vars\.json\] Error ([0-9]+).*|- `\1` (exit \2)|p' "${FEED_LOG}" | sort -u
+        echo
+    } >> "${SUMMARY}"
+else
+    cat "${FEED_LOG}"
+fi
+rm -f "${FEED_LOG}"
 
 REMOTE="$(git rev-parse --symbolic-full-name '@{u}' || git remote)"
 REMOTE="$(cut -d '/' -f '3' <<< "${REMOTE}")"
 REMOTE="$(head -n '1' <<< "${REMOTE}")"
+export REMOTE
 
 git remote set-head "${REMOTE}" -a
 
@@ -18,53 +49,37 @@ PKGS="$(tr '/' '#' <<< "${PKGS}")"
 PKGS="$(sort -r <<< "${PKGS}")"
 PKGS="$(awk '!s0[$0]++ && split($0, a0, "#") && (!s1[a0[1]]++ || a0[2])' <<< "${PKGS}")"
 
-PKGS=( $(cat <<< "${PKGS}") )
-for PKG in "${PKGS[@]}"
-do
-    PTH="${PKG//\#//}"
+{
+    echo '### Bumps'
+    echo
+} >> "${SUMMARY}"
 
+FAILED=()
+for PKG in $(cat <<< "${PKGS}")
+do
     if ! jq -e 'any(. == "'"${PKG}"'")' ./attr.json
     then
         continue
     fi
 
-    BRANCH="bump/${PTH}"
-
-    git checkout -d "refs/remotes/${REMOTE}/HEAD"
-
-    TEMP="$(mktemp -d)/vers.json"
-    VERS="../../pkgs/${PTH}/vers.json"
-
-    nix eval --show-trace --write-to "${TEMP}" -f './vers.nix' <<< "${PKG}"
-    jq -S '.' "${TEMP}" > "${VERS}"
-
-    VER="$(jq -r 'to_entries | map({ key, value: .value | last(to_entries[] | select(.value == "HEAD").key) }) | group_by(.value) | map("\(.[0].value)@\(map(.key | sub("-darwin"; "")) | join(","))") | join(" ")' "${VERS}")"
-
-    git add -v ":/pkgs/${PTH}"
-    git commit -m "bump ${PKG} to ${VER}"
-
-    HASH="$(git rev-parse 'HEAD')"
-
-    sed -E 's/(": ")HEAD(")/\1'"${HASH}"'\2/g' "${VERS}" > "${TEMP}"
-    jq -S '.' "${TEMP}" > "${VERS}"
-
-    git add -v ":/pkgs/${PTH}"
-    git commit -m "vers ${PKG} at ${HASH} as ${VER}"
-
-    rm -fv "${TEMP}"
-
-    git push -f "${REMOTE}" "HEAD:refs/heads/${BRANCH}"
-
-    PR_S="$(gh pr view "${BRANCH}" --json 'state' --jq '.state' || true)"
-    if [[ "${PR_S}" != 'OPEN' ]]
+    # A separate process keeps `set -e` in force for each package, and one
+    # failing package can't stop the others.
+    if ! ./bump-one.sh "${PKG}"
     then
-        # https://github.com/cli/cli/issues/5896
-        git checkout -B "${BRANCH}"
-
-        gh pr create -F '/dev/null' -t "${BRANCH}"
-
-        # https://github.com/cli/cli/issues/4801
-        sleep 15
+        FAILED+=( "${PKG}" )
+        echo "- \`${PKG}\`: bump failed, see the log" >> "${SUMMARY}"
     fi
-    PR_N="$(gh pr view "${BRANCH}" --json 'number' --jq '.number')"
 done
+
+git checkout -d "refs/remotes/${REMOTE}/HEAD"
+
+if [[ -z "${PKGS}" ]]
+then
+    echo '- no new versions' >> "${SUMMARY}"
+fi
+
+if [[ "${#FAILED[@]}" -gt 0 ]]
+then
+    echo "failed to bump: ${FAILED[*]}" >&2
+    exit 1
+fi

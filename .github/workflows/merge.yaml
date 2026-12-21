@@ -1,20 +1,27 @@
 name: merge
 on:
-  pull_request:
-    branches:
-      - master
+  # Called by test.yaml after every build of a bump/* branch passed.
+  workflow_call: {}
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: merge
+  cancel-in-progress: false
 jobs:
   main:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.id == vars.NIXINTOSH_BOT_USER_ID
     steps:
       - name: checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: config git
+        run: |
+          git config --global 'user.name' 'github-actions[bot]'
+          git config --global 'user.email' '41898282+github-actions[bot]@users.noreply.github.com'
       - name: make merge
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          make -C ./hack/workflows/ merge PR_N='${{ github.event.pull_request.number }}'
+          make -C ./hack/workflows/ merge BRANCH='${{ github.ref_name }}'

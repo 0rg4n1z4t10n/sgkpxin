@@ -9,11 +9,19 @@ let
 
   stdenv = pkgs.${ consts.stdenv };
 
+  # Old versions are imported from the commit that recorded them. A full git
+  # checkout of this repository serves them locally; anything else (a channel
+  # tarball, a shallow clone, a copy in the Nix store) fetches the commit from
+  # GitHub instead.
+  gitURL =
+    if ( builtins.pathExists ../.git ) && !( builtins.pathExists ../.git/shallow ) then (
+      ../.
+    ) else (
+      consts.gitURL
+    );
+
   pkgsAt = gitRev:
-    let
-      gitURL = ../.;
-    in
-      import ( builtins.fetchGit { url = gitURL; rev = gitRev; } ) { inherit pkgs; };
+    import ( builtins.fetchGit { url = gitURL; rev = gitRev; } ) { inherit pkgs; };
 
   versAS = package:
     let

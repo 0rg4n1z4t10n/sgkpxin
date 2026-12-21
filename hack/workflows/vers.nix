@@ -29,7 +29,7 @@ let
     if ( builtins.pathExists path ) then ( builtins.readFile path ) else ( default );
 
   oldVers = package:
-    builtins.fromJSON ( readOr ../../pkgs/${ package }/vers.json "{}" );
+    builtins.fromJSON ( readOr ../../pkgs/${ builtins.replaceStrings [ "#" ] [ "/" ] package }/vers.json "{}" );
 
   newElem = old: cur: system:
     {
@@ -41,8 +41,9 @@ let
     listToAttrsMap ( newElem old cur ) ( builtins.attrNames ( cur // old ) );
 in
   builtins.toJSON (
+    assert builtins.getEnv "PKG" != "" || throw "set PKG to the package attr name";
     let
-      package = builtins.replaceStrings [ "\r" "\n" ] [ "" "" ] ( builtins.readFile "/dev/stdin" );
+      package = builtins.getEnv "PKG";
     in
       newVers ( oldVers package ) ( curVers package )
   )
