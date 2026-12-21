@@ -1,11 +1,12 @@
 {
   "aarch64-darwin": {
-    "buildno": "243.21565.447",
-    "hash": "sha256-nHEY23V7pPp7ZyXvpbAG9ObbR8orKUipLkPENTKcnHk=",
+    "buildno": "262.12573.776",
+    "hash": "sha256-9CUsTSeMnI6O6gwPV/vkK41t5VmsKqowHAx9atU/oWA=",
     "live": "https://download.jetbrains.com/product?code=MPS&platform=macM1&release.type=release",
     "meta": "https://data.services.jetbrains.com/products/releases?code=MPS&latest=true&type=release",
+    "url": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-macos-aarch64.dmg",
     "variant": "-aarch64",
-    "version": "2024.3"
+    "version": "2026.2.1"
   },
   "x86_64-darwin": {
     "buildno": "243.21565.447",
