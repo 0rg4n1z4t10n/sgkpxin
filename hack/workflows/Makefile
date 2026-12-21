@@ -18,7 +18,7 @@ bump:
 # Merges a tested bump branch into the default branch with a merge commit.
 # Never squash or rebase: vers.json files point at the branch's commit hashes.
 merge:
-	./merge.sh '$(BRANCH)'
+	./merge.sh '$(BRANCH)' '$(SHA)'
 .PHONY: merge
 
 ATTR ?=

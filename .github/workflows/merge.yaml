@@ -24,4 +24,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          make -C ./hack/workflows/ merge BRANCH='${{ github.ref_name }}'
+          make -C ./hack/workflows/ merge BRANCH='${{ github.ref_name }}' SHA='${{ github.sha }}'

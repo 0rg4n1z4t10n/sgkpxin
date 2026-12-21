@@ -8,9 +8,13 @@ shopt -s 'inherit_errexit' 2> /dev/null || trap '<<< ${__:=${?#0}} ; ${__:+exit 
 # branch is marked merged by GitHub on its own. Retries when another merge
 # lands first.
 #
-# Usage: merge.sh <branch>
+# Usage: merge.sh <branch> [<tested commit>]
+#
+# With a commit, merges exactly that commit (the one the tests ran on), even
+# if the branch moved on since, and leaves a moved branch in place.
 
 BRANCH="${1}"
+SHA="${2:-}"
 REMOTE="${REMOTE:-origin}"
 
 case "${BRANCH}" in
@@ -33,11 +37,14 @@ do
         MSG="Merge pull request #${PR_N} from ${GITHUB_REPOSITORY:-${REMOTE}}/${BRANCH}"
     fi
 
-    git merge --no-ff --no-edit -m "${MSG}" "refs/remotes/${REMOTE}/${BRANCH}"
+    git merge --no-ff --no-edit -m "${MSG}" "${SHA:-refs/remotes/${REMOTE}/${BRANCH}}"
 
     if git push "${REMOTE}" "HEAD:refs/heads/${BASE}"
     then
-        git push "${REMOTE}" --delete "${BRANCH}" || true
+        if [[ -z "${SHA}" ]] || [[ "$(git rev-parse "refs/remotes/${REMOTE}/${BRANCH}")" == "${SHA}" ]]
+        then
+            git push "${REMOTE}" --delete "${BRANCH}" || true
+        fi
         exit 0
     fi
 
