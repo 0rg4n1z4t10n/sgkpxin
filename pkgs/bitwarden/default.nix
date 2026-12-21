@@ -6,10 +6,9 @@
 }:
 
 let
-  vars = {
-    hash = "sha256-pMZYKvOqEFNSmPKJatqe4hHe2ejzX8WS+VvJuSeua7s=";
-    live = "https://vault.bitwarden.com/download/?app=desktop&platform=macos&variant=dmg";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -39,10 +38,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "bitwarden";
-  version = "2023.5.0";
+  version = vars.version;
   src = fetchurl {
-    url = "https://github.com/bitwarden/clients/releases/download/desktop-v${version}/Bitwarden-${version}-universal-mac.zip";
-    sha256 = "${vars.hash}";
+    url = vars.url or "https://github.com/bitwarden/clients/releases/download/desktop-v${version}/Bitwarden-${version}-universal-mac.zip";
+    hash = vars.hash;
   };
 
   unpackPhase = ''
