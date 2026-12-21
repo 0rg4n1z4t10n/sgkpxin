@@ -16,6 +16,7 @@ jobs:
         continue-on-error: true
         uses: cachix/install-nix-action@v32
         with:
+          install_url: https://releases.nixos.org/nix/nix-2.35.6/install
           nix_path: nixpkgs=channel:nixpkgs-26.05-darwin
       - run: bash ./probe/run.sh > out.txt 2>&1 || true
         env:
