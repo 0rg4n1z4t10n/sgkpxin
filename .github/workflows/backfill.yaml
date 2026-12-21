@@ -160,7 +160,6 @@ jobs:
         working-directory: base
         env:
           NIXPKGS_ALLOW_UNFREE: '1'
-          VALIDATE_DEBUG: '1'
         run: |
           B='${{ matrix.branch }}'
           P="${B#bump/backfill/}"

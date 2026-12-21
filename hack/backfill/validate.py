@@ -7,8 +7,9 @@ Exits 1 when an attr whose commit is new since BASE is broken; older broken attr
 import json, os, subprocess, sys
 
 EXPR = r'''
-{ system, names }:
 let
+  system = builtins.getEnv "VALIDATE_SYSTEM";
+  names = builtins.fromJSON ( builtins.readFile ./.validate-names.json );
   set = import ./. { pkgs = import <nixpkgs> { inherit system; config.allowUnfree = true; }; };
   one = n: let d = set.${n}; in { version = d.version; hash = d.src.outputHash; url = builtins.head ( d.src.urls or [ d.src.url ] ); };
 in builtins.listToAttrs ( map ( n: { name = n; value = one n; } ) names )
@@ -20,9 +21,8 @@ def nix_eval(repo, system, names):
         f.write(EXPR)
     with open(os.path.join(repo, '.validate-names.json'), 'w') as f:
         json.dump(names, f)
-    r = subprocess.run(['nix', 'eval', '--impure', '--json', '-f', '.validate.nix',
-                        '--argstr', 'system', system, '--arg', 'names', 'builtins.fromJSON (builtins.readFile ./.validate-names.json)'],
-                       cwd=repo, capture_output=True, text=True)
+    r = subprocess.run(['nix', 'eval', '--impure', '--json', '-f', '.validate.nix'],
+                       cwd=repo, capture_output=True, text=True, env=dict(os.environ, VALIDATE_SYSTEM=system))
     if r.returncode:
         lines = r.stderr.strip().splitlines()
         errs = [l.strip() for l in lines if 'error' in l.lower()]
@@ -40,13 +40,6 @@ def main():
         if not os.path.exists(vp):
             continue
         vers = json.load(open(vp))
-        if os.environ.get('VALIDATE_DEBUG'):
-            nix_eval(repo, 'aarch64-darwin', [])
-            k = sorted(vers.get('aarch64-darwin', vers.get('universal-darwin', {})))[-1:]
-            r = subprocess.run(['nix', 'eval', '--impure', '--json', '--show-trace', '-f', '.validate.nix',
-                                '--argstr', 'system', 'aarch64-darwin', '--arg', 'names', json.dumps([f'{pkg}!{x}' for x in k])],
-                               cwd=repo, capture_output=True, text=True)
-            print(r.stdout[:2000], r.stderr[-4000:], file=sys.stderr)
         bad = []
         ok = 0
         for system in ('aarch64-darwin', 'x86_64-darwin'):
