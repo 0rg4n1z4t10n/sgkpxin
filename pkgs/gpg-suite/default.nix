@@ -8,11 +8,9 @@
 }:
 
 let
-  vars = {
-    hash = "sha256-rsD0oRTqgDRg8gWZqlQ3YIvFCoabCApby8GFxNBO2mA=";
-    # live = "https://gpgtools.org/download";
-    # live = "https://gpgtools.org/releases/gpgpreferences/appcast.xml";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -44,10 +42,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "gpg-suite";
-  version = "2023.2";
+  version = vars.version;
   src = fetchurl {
     url = "https://releases.gpgtools.com/GPG_Suite-${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''

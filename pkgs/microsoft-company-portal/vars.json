@@ -1,9 +1,10 @@
 {
   "universal-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-3JR6JqbdYSmZ7+7cZN1Pcutf0zNJ770axbj7baPFxxg=",
+    "hash": "sha256-Lw1JAvGfZ3QivgdeHzrAfTEeRTbDtiS8hjht4n0ckiI=",
     "live": "https://go.microsoft.com/fwlink/?linkid=869655",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409IMCP01.xml",
-    "version": "5.2412.0"
+    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/CompanyPortal_5.2611.30-Upgrade.pkg",
+    "version": "5.2611.30"
   }
 }

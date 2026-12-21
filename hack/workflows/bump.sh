@@ -21,9 +21,11 @@ make -BC ./ attr.json
 
 # A dead vendor feed must not stop the other packages from being bumped.
 FEED_LOG="$(mktemp)"
+FEED_FAILED=
 if ! make -k -BC ../pkgs/ all > "${FEED_LOG}" 2>&1
 then
     cat "${FEED_LOG}"
+    FEED_FAILED="$(sed -En 's|.*\*\*\* \[[^]]*pkgs/([^]]+)/vars\.json\] Error.*|\1|p' "${FEED_LOG}" | sort -u)"
     {
         echo '### Vendor feeds that failed'
         echo
@@ -72,6 +74,26 @@ do
 done
 
 git checkout -d "refs/remotes/${REMOTE}/HEAD"
+
+# A bump branch whose package has nothing new any more (merged, or retired from
+# the feeds) is stale: delete it, which also closes its pull request. Keep the
+# branches of packages whose feed failed this time, and backfill branches.
+for REF in $(git ls-remote --heads "${REMOTE}" 'bump/*' | cut -f '2')
+do
+    BRANCH="${REF#refs/heads/}"
+    PTH="${BRANCH#bump/}"
+    case "${BRANCH}" in
+        bump/backfill/*) continue ;;
+    esac
+    if grep -qxF "${PTH//\//#}" <<< "${PKGS}" || grep -qxF "${PTH}" <<< "${FEED_FAILED}"
+    then
+        continue
+    fi
+    if git push "${REMOTE}" --delete "${BRANCH}"
+    then
+        echo "- \`${BRANCH}\`: nothing new for it any more, deleted" >> "${SUMMARY}"
+    fi
+done
 
 if [[ -z "${PKGS}" ]]
 then

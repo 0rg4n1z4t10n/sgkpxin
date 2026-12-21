@@ -8,9 +8,20 @@ REMOTE="$(head -n '1' <<< "${REMOTE}")"
 
 git remote set-head "${REMOTE}" -a
 
-DIFF="$(git diff --cached --name-status "refs/remotes/${REMOTE}/HEAD")"
+# Only what this checkout changed since it left the default branch: a branch
+# that is behind would otherwise count every newer change there as its own.
+# On a push, only what the push changed (BEFORE is the previous tip).
+BASE="$(git merge-base HEAD "refs/remotes/${REMOTE}/HEAD")"
+if [[ -n "${BEFORE:-}" ]] && git cat-file -e "${BEFORE}^{commit}" 2> /dev/null && [[ "$(git rev-parse "${BEFORE}")" != "$(git rev-parse HEAD)" ]]
+then
+    BASE="${BEFORE}"
+fi
+DIFF="$(git diff --cached --name-status "${BASE}")"
 
-NPKG="$(sed -E '\|^.+\tpkgs/.+/[^/]+$|d' <<< "${DIFF:-M\t.}")"
+# Files outside pkgs/ that change how every package builds or is tested; any
+# other change outside pkgs/ (vendor feeds, bump, merge) builds nothing.
+SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|attr\.nix|arch\.nix|attr\.sh)|\.github/workflows/test\.yaml)$'
+NPKG="$(grep -E "${SHARED}" <<< "${DIFF:-M\tdefault.nix}" || true)"
 if [ ! -z "${NPKG}" ]
 then
     nix eval --show-trace --write-to ./attr.json -f ./attr.nix

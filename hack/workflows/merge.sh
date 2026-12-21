@@ -25,7 +25,7 @@ esac
 git remote set-head "${REMOTE}" -a
 BASE="$(git symbolic-ref --short "refs/remotes/${REMOTE}/HEAD" | cut -d '/' -f '2-')"
 
-for TRY in 1 2 3 4 5
+for TRY in 1 2 3 4 5 6 7 8 9 10
 do
     git fetch "${REMOTE}" "+refs/heads/${BASE}:refs/remotes/${REMOTE}/${BASE}" "+refs/heads/${BRANCH}:refs/remotes/${REMOTE}/${BRANCH}"
     git checkout -B "${BASE}" "refs/remotes/${REMOTE}/${BASE}"
@@ -48,7 +48,7 @@ do
         exit 0
     fi
 
-    sleep "$(( TRY * 10 ))"
+    sleep "$(( TRY * 5 + RANDOM % 10 ))"
 done
 
 echo "could not push the merge of ${BRANCH} to ${BASE}" >&2

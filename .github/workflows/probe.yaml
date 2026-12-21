@@ -10,11 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
         with:
-          fetch-depth: 0
+          nix_path: nixpkgs=channel:nixpkgs-26.05-darwin
       - run: bash ./probe/run.sh > out.txt 2>&1 || true
-        env:
-          GH_TOKEN: ${{ github.token }}
       - name: report
         if: always()
         run: |

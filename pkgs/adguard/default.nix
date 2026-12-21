@@ -8,10 +8,9 @@
 }:
 
 let
-  vars = {
-    hash = "b5feba01b2dfb740693106cef591a906eef1452d80c1b2bb8372afb5023718f9";
-    live = "https://static.adtidy.org/mac/adguard-release-appcast.xml";
-  };
+  data = builtins.fromJSON ( builtins.readFile ./vars.json );
+  plat = stdenv.hostPlatform.system;
+  vars = data.${plat} or ( data.universal-darwin or ( data.x86_64-darwin or ( throw "${plat} is not supported" )));
 in
 
 stdenv.mkDerivation rec {
@@ -43,10 +42,10 @@ stdenv.mkDerivation rec {
   };
 
   pname = "adguard";
-  version = "2.9.2.1234";
+  version = vars.version;
   src = fetchurl {
     url = "https://static.adtidy.org/mac/release/AdGuard-${version}.dmg";
-    sha256 = "${vars.hash}";
+    hash = vars.hash;
   };
 
   unpackPhase = ''

@@ -1,16 +1,18 @@
 {
   "universal-darwin": {
     "guid": "03adf619-38c6-4249-95ff-4a01c0ffc962",
-    "hash": "sha256-hP1YnaZaC7qT39CuSMpS5E94GkpjZLvwIv4GNuR7Uvk=",
+    "hash": "sha256-HvG4s8b4Sp7o6e0a5oW7DD/42zsEixZVLfA+boI1Xb0=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2099618",
     "meta": "https://officecdnmac.microsoft.com/pr/03adf619-38c6-4249-95ff-4a01c0ffc962/MacAutoupdate/0409EDBT01.xml",
-    "version": "133.0.3065.49"
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f7b7f3c3-c1f2-4742-ab78-beefb1eb848b/MicrosoftEdgeBeta-160.0.4443.27.pkg",
+    "version": "160.0.4443.27"
   },
   "x86_64-darwin": {
     "guid": "C1297A47-86C4-4C1F-97FA-950631F94777",
-    "hash": "sha256-DcOe/PwHHqEKr9fjVVmZ+rfLmLkJuHxUJNoENZNpjDM=",
+    "hash": "sha256-HvG4s8b4Sp7o6e0a5oW7DD/42zsEixZVLfA+boI1Xb0=",
     "live": "https://go.microsoft.com/fwlink/?linkid=2069439",
     "meta": "https://officecdnmac.microsoft.com/pr/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409EDBT01.xml",
-    "version": "133.0.3065.49"
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f7b7f3c3-c1f2-4742-ab78-beefb1eb848b/MicrosoftEdgeBeta-160.0.4443.27.pkg",
+    "version": "160.0.4443.27"
   }
 }
