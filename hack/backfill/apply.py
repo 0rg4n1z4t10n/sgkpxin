@@ -121,6 +121,53 @@ def set_platforms(nix_src, plats):
                   nix_src, count=1, flags=re.S)
 
 
+# ---------------------------------------------------------------- package fixes
+# Changes a package needs before its new versions build. Each takes default.nix and returns it fixed;
+# it returns it unchanged once master has the fix.
+
+def fix_macfuse(src):
+    if '_7zz' in src:
+        return src
+    src = src.replace(', undmg\n', ', _7zz\n', 1).replace('    undmg\n    xar', '    _7zz\n    xar', 1)
+    return src.replace("""    undmg '${src}'
+
+    xar -vxf './Install macFUSE.pkg'""", """    # macFUSE 5 ships an APFS disk image, which undmg can't read; 7-Zip reads both APFS and HFS+
+    7zz x -snld '${src}'
+
+    xar -vxf "$(find . -maxdepth 3 -name 'Install macFUSE.pkg' -print -quit)\"""")
+
+
+def fix_vscode(src):
+    old = """    makeWrapper "''${out}/Applications/Visual Studio Code.app/Contents/MacOS/Electron" "''${out}/bin/${pname}\""""
+    new = """    # the main binary was renamed from Electron to Code
+    MACOS="''${out}/Applications/Visual Studio Code.app/Contents/MacOS"
+    MAIN="''${MACOS}/Code"
+    [ -e "''${MAIN}" ] || MAIN="''${MACOS}/Electron"
+    makeWrapper "''${MAIN}" "''${out}/bin/${pname}\""""
+    return src.replace(old, new)
+
+
+FIXES = {
+    'macfuse': ('unpack with 7-Zip, macFUSE 5 ships an APFS disk image', fix_macfuse),
+    'microsoft-365': ('allow vars.url, new installers are only on Microsoft\'s onecdn host', lambda s: use_url_override(s)),
+    'microsoft-visual-studio-code': ('wrap Code, the app\'s main binary is no longer called Electron', fix_vscode),
+}
+
+
+def fix_package(repo, pkg, summary):
+    if pkg not in FIXES:
+        return
+    msg, fn = FIXES[pkg]
+    nix = os.path.join(repo, 'pkgs', pkg_path(pkg), 'default.nix')
+    src = open(nix).read()
+    new = fn(src)
+    if new != src:
+        write(nix, new)
+        run(repo, 'add', '-A', f'pkgs/{pkg_path(pkg)}')
+        run(repo, 'commit', '-q', '-m', f'{pkg}: {msg}')
+        summary.append(f'  - fixed: {msg}')
+
+
 # ---------------------------------------------------------------- steps
 
 def restore_history(repo, pkg, summary, commits):
@@ -264,6 +311,7 @@ def main():
         try:
             restore_history(repo, pkg, lines, commits)
             convert_manual(repo, pkg, lines)
+            fix_package(repo, pkg, lines)
         except Exception as ex:  # noqa: BLE001
             run(repo, 'reset', '-q', '--hard', base)
             lines.append(f'  - FAILED to restore/convert ({ex})')
