@@ -18,9 +18,9 @@ then
 fi
 DIFF="$(git diff --cached --name-status "${BASE}")"
 
-# Files outside pkgs/ that change how every package builds or is tested; any
-# other change outside pkgs/ (vendor feeds, bump, merge) builds nothing.
-SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|arch\.nix)|\.github/workflows/test\.yaml)$'
+# Files outside pkgs/ that change how every package builds; any other change
+# outside pkgs/ (vendor feeds, bump, merge, the workflows) builds nothing.
+SHARED='^.+\t(default\.nix|util/.+|hack/workflows/(Makefile|arch\.nix))$'
 NPKG="$(grep -E "${SHARED}" <<< "${DIFF:-M\tdefault.nix}" || true)"
 if [ ! -z "${NPKG}" ]
 then

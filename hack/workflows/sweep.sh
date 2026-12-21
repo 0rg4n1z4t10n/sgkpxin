@@ -12,7 +12,20 @@ shopt -s 'inherit_errexit' 2> /dev/null || trap '<<< ${__:=${?#0}} ; ${__:+exit 
 SUMMARY="${SUMMARY:-/dev/null}"
 REMOTE="${REMOTE:-origin}"
 
+MAX_RUNS="${MAX_RUNS:-8}"
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
+
+# macOS arm64 runners are often all taken for hours, and GitHub then cancels
+# the queued job. Each new try alternates between the two arm64 images.
+runner() {
+    if (( ${1} % 2 ))
+    then
+        echo 'macos-15'
+    else
+        echo 'macos-26'
+    fi
+}
 
 git remote set-head "${REMOTE}" -a
 
@@ -43,9 +56,15 @@ do
             --jq '[.check_runs[] | select((.name | test("\\(")) and .conclusion == "failure")] | length')"
         RUNS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=warden&filter=all&per_page=100" \
             --jq '.total_count')"
-        if [[ -n "${WARDEN}" ]] && [[ "${CANCELLED}" != '0' ]] && [[ "${FAILED}" == '0' ]] && [[ "${RUNS}" -lt 4 ]]
+        if [[ -n "${WARDEN}" ]] && [[ "${CANCELLED}" != '0' ]] && [[ "${FAILED}" == '0' ]] && [[ "${RUNS}" -lt "${MAX_RUNS}" ]]
         then
-            gh workflow run test.yaml --ref "${BRANCH}"
+            # Branches made before test.yaml took a runner input get none.
+            if git show "refs/remotes/${REMOTE}/${BRANCH}:.github/workflows/test.yaml" | grep -q '^      runner:$'
+            then
+                gh workflow run test.yaml --ref "${BRANCH}" -f runner="$(runner "${RUNS}")"
+            else
+                gh workflow run test.yaml --ref "${BRANCH}"
+            fi
             echo "- \`${BRANCH}\`: builds were cancelled, testing again" >> "${SUMMARY}"
         fi
         continue
@@ -58,3 +77,46 @@ do
         echo "- \`${BRANCH}\`: tested, but the merge failed (conflict?)" >> "${SUMMARY}"
     fi
 done
+
+# master: a full test run (after a push that changes shared files) whose builds
+# were cancelled gets those builds tested again, per arch, until each one has
+# run. Merge commits have no check runs, so nothing is done for them.
+SHA="${MASTER_SHA:-$(git ls-remote "${REMOTE}" 'refs/heads/master' | cut -f '1')}"
+LATEST="$(mktemp)"
+PAGE=1
+while :
+do
+    gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100&page=${PAGE}" --jq '.check_runs[]' > "${LATEST}.page"
+    cat "${LATEST}.page" >> "${LATEST}"
+    if [[ "$(jq -s 'length' "${LATEST}.page")" -lt 100 ]]
+    then
+        break
+    fi
+    PAGE=$(( PAGE + 1 ))
+done
+rm -f "${LATEST}.page"
+
+BUSY="$(jq -s '[.[] | select(.status != "completed")] | length' "${LATEST}")"
+RUNS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=matrix&filter=all&per_page=100" --jq '.total_count')"
+if [[ "${BUSY}" == '0' ]] && [[ "${RUNS}" != '0' ]]
+then
+    FAILED="$(jq -sr '[.[] | select((.name | test(" \\(")) and .conclusion == "failure") | .name] | join(", ")' "${LATEST}")"
+    if [[ -n "${FAILED}" ]]
+    then
+        echo "- \`master\`: failed to build: ${FAILED}" >> "${SUMMARY}"
+    fi
+    for ARCH in $(jq -sr '[.[] | select(.name | test(" \\(")) | .name | capture(" \\((?<a>[^)]+)\\)$").a] | unique | .[]' "${LATEST}")
+    do
+        ATTR="$(jq -sc --arg arch "${ARCH}" '[.[] | select(.conclusion == "cancelled") | .name | select(endswith(" (" + $arch + ")")) | rtrimstr(" (" + $arch + ")")]' "${LATEST}")"
+        if [[ "${ATTR}" != '[]' ]] && [[ "${RUNS}" -lt $(( MAX_RUNS * 2 )) ]]
+        then
+            gh workflow run test.yaml --ref master -f attr="${ATTR}" -f arch="[\"${ARCH}\"]" -f runner="$(runner "${RUNS}")"
+            echo "- \`master\`: $(jq 'length' <<< "${ATTR}") ${ARCH} builds were cancelled, testing them again" >> "${SUMMARY}"
+        fi
+    done
+    if [[ -z "${FAILED}" ]] && [[ "$(jq -s '[.[] | select((.name | test(" \\(")) and .conclusion != "success")] | length' "${LATEST}")" == '0' ]]
+    then
+        echo "- \`master\`: every build passed" >> "${SUMMARY}"
+    fi
+fi
+rm -f "${LATEST}"

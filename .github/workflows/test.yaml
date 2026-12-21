@@ -7,11 +7,22 @@ on:
     branches:
       - master
   # bump.yaml starts this on each bump/* branch; a passing run merges it.
-  workflow_dispatch: {}
+  # sweep.yaml starts it again where builds were cancelled.
+  workflow_dispatch:
+    inputs:
+      attr:
+        description: JSON list of attrs to test, instead of the changed ones
+        default: ''
+      arch:
+        description: JSON list of archs to test, instead of all
+        default: ''
+      runner:
+        description: label of the runner for aarch64 builds
+        default: macos-15
 permissions:
   contents: read
 concurrency:
-  group: test-${{ github.ref }}
+  group: test-${{ github.ref }}${{ inputs.arch && format('-{0}', inputs.arch) || '' }}
   # A newer commit on a branch replaces its test run; on master every push is
   # tested to the end.
   cancel-in-progress: ${{ github.event_name != 'push' }}
@@ -39,17 +50,30 @@ jobs:
         id: attr
         env:
           BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+          ATTR: ${{ inputs.attr }}
         run: |
+          if [ -n "${ATTR}" ]
+          then
+            jq -c '.' <<< "${ATTR}" > ./hack/workflows/attr.json
+          fi
           make -C ./hack/workflows/ attr.json
           echo "json=$(cat ./hack/workflows/attr.json)" >> "${GITHUB_OUTPUT}"
       - name: compute arch
         id: arch
+        env:
+          ARCH: ${{ inputs.arch }}
         run: |
+          if [ -n "${ARCH}" ]
+          then
+            jq -c '.' <<< "${ARCH}" > ./hack/workflows/arch.json
+          fi
           make -C ./hack/workflows/ arch.json
           echo "json=$(cat ./hack/workflows/arch.json)" >> "${GITHUB_OUTPUT}"
   main:
     name: ${{ matrix.attr }} (${{ matrix.arch }})
-    runs-on: ${{ matrix.arch == 'x86_64' && 'macos-15-intel' || 'macos-15' }}
+    # GitHub often has no free macOS arm64 runner for hours; sweep.yaml then
+    # tries again, alternating between macos-15 and macos-26.
+    runs-on: ${{ matrix.arch == 'x86_64' && 'macos-15-intel' || inputs.runner || 'macos-15' }}
     needs: matrix
     if: needs.matrix.outputs.attr != '[]'
     strategy:
@@ -101,7 +125,7 @@ jobs:
     uses: ./.github/workflows/merge.yaml
   sweep:
     needs: merge
-    if: always() && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/bump/')
+    if: always() && ((github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/bump/')) || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'bump/')) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/master'))
     permissions:
       actions: write
       contents: write
