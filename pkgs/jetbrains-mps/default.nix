@@ -66,8 +66,13 @@ stdenv.mkDerivation rec {
 
     mkdir -vp "''${out}/"{'Applications','bin'}
 
-    mv -vf './MPS ${version}.app' "''${out}/Applications"
-    makeWrapper "''${out}/Applications/MPS ${version}.app/Contents/MacOS/mps" "''${out}/bin/${pname}"
+    # The bundle was "MPS <version>.app" up to 2024.3; newer releases ship it
+    # under another name, so take the one app bundle the disk image holds.
+    APP="$(find . -maxdepth 1 -name '*.app' -print -quit)"
+    APP="''${APP#./}"
+
+    mv -vf "./''${APP}" "''${out}/Applications"
+    makeWrapper "''${out}/Applications/''${APP}/Contents/MacOS/mps" "''${out}/bin/${pname}"
 
     runHook postInstall
   '';
