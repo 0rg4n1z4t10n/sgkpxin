@@ -121,9 +121,10 @@ do
 
 	GUID="$(guid "${CHAN}")"
 	META="$(meta plist)"
+	URL=''
 
 	case "${PROD}" in
-		'EDGE01' | 'EDBT01' | 'EDDV01' | 'EDCN01' | 'IMCP01' | 'MSRD10' | 'TEAMS10' | 'TEAMS21')
+		'IMCP01' | 'MSRD10' | 'TEAMS10' | 'TEAMS21')
 			LINK="${META}"
 			curl -Lfso "${TMP0}" "${LINK}"
 
@@ -139,29 +140,6 @@ do
 	esac
 
 	case "${PROD}" in
-		'EDGE01' | 'EDBT01' | 'EDDV01' | 'EDCN01')
-			LINK="${META}"
-			curl -Lfso "${TMP0}" "${LINK}"
-
-			LOCATION="$(pq '[0]["Location"]' < "${TMP0}")"
-
-			OLD='Update-'
-			NEW='-'
-			LOCATION="${LOCATION/${OLD}/${NEW}}"
-
-			if [[ "${ARCH}" == 'x86_64-darwin' ]]
-			then
-				OLD="/$(guid Internal)/"
-				NEW="/$(guid Current)/"
-				LOCATION="${LOCATION/${OLD}/${NEW}}"
-			fi
-
-			LINK="${LOCATION}"
-			curl -Lfso "${TMP0}" "${LINK}"
-
-			HASH="sha256-$(shasum -a 256 -b "${TMP0}" | awk '{ print $1; }' | xxd -r -p | base64)"
-			;;
-
 		'WDAV00')
 			LINK="${META}"
 			curl -Lfso "${TMP0}" "${LINK}"
@@ -179,14 +157,35 @@ do
 			;;
 
 		*)
+			# The full package's download address, as the feed gives it.
+			# Microsoft moved new releases to another CDN in 2025, and the old
+			# officecdn.microsoft.com address answers 400 for them.
+			LINK="${META}"
+			curl -Lfso "${TMP0}" "${LINK}"
+
+			URL="$(python3 -c 'import plistlib,sys;d=plistlib.loads(sys.stdin.buffer.read());i=d[0];print(i.get("FullUpdaterLocation") or i["Location"])' < "${TMP0}")"
+			if [[ "${PROD}" == 'TEAMS21' ]]
+			then
+				# The feed points at the arm64-only package; use the universal one.
+				URL="$(dirname "${URL}")/MicrosoftTeams.pkg"
+			fi
+			FILE="$(basename "${URL}")"
+
 			LINK="$(meta cat)"
 			curl -Lfso "${TMP0}" "${LINK}"
 
-			HASH="sha256-$(cat2sha < "${TMP0}" | grep -E '\.pkg$' | grep -v 'Delta' | sed -En 's|([0-9a-f]+) [ *](.+)|\2\x1F\1|p' | sort -V | tail -n 1 | awk -F $'\x1F' '{ print $NF; }' | xxd -r -p | base64)"
+			SUMS="$(cat2sha < "${TMP0}")"
+			SHA="$(sed -En 's|^([0-9a-f]+) [ *]'"${FILE//./\\.}"'$|\1|p' <<< "${SUMS}" | head -n 1)"
+			if [[ -z "${SHA}" ]]
+			then
+				echo "${FILE} is not in the catalog, guessing from the newest full package" >&2
+				SHA="$(grep -E '\.pkg$' <<< "${SUMS}" | grep -v 'Delta' | sed -En 's|([0-9a-f]+) [ *](.+)|\2\x1F\1|p' | sort -V | tail -n 1 | awk -F $'\x1F' '{ print $NF; }')"
+			fi
+			HASH="sha256-$(xxd -r -p <<< "${SHA}" | base64)"
 	esac
 
 	TIL="$(jq -c '."'"${ARCH}"'"."~" // {}' "${CONF}")"
-	OUT="$(jq -S '. * { "'"${ARCH}"'": ( '"${TIL}"' * { guid: "'"${GUID}"'", hash: "'"${HASH}"'", live: "'"${LIVE}"'", meta: "'"${META}"'", version: "'"${VERSION}"'" } ) }' "${TMP1}")"
+	OUT="$(jq -S --arg url "${URL:-}" '. * { "'"${ARCH}"'": ( '"${TIL}"' * { guid: "'"${GUID}"'", hash: "'"${HASH}"'", live: "'"${LIVE}"'", meta: "'"${META}"'", version: "'"${VERSION}"'" } * ( if $url == "" then {} else { url: $url } end ) ) }' "${TMP1}")"
 
 	cat <<< "${OUT}" > "${TMP1}"
 done

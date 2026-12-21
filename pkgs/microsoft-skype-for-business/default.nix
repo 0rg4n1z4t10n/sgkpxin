@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
   pname = "skype-for-business";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/SkypeForBusinessUpdater-${vars.version}.pkg";
+    url = vars.url or "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/SkypeForBusinessUpdater-${vars.version}.pkg";
     sha256 = "${vars.hash}";
   };
 

@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
   pname = "microsoft-remote-desktop";
   version = vars.version;
   src = fetchurl {
-    url = "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_Remote_Desktop_${vars.version}_updater.pkg";
+    url = vars.url or "https://officecdn.microsoft.com/pr/${vars.guid}/MacAutoupdate/Microsoft_Remote_Desktop_${vars.version}_updater.pkg";
     sha256 = "${vars.hash}";
   };
 
@@ -51,7 +51,11 @@ stdenv.mkDerivation rec {
 
     xar -vxf '${src}'
 
-    zcat -vf "./com.microsoft.rdc.macos.pkg/Payload" | cpio -vi
+    # Microsoft Remote Desktop became Windows App in 11.0.
+    for PAYLOAD in ./*.pkg/Payload
+    do
+      zcat -vf "''${PAYLOAD}" | cpio -vi
+    done
 
     runHook postUnpack
   '';
@@ -64,8 +68,11 @@ stdenv.mkDerivation rec {
 
     mkdir -vp "''${out}/"{'Applications','bin'}
 
-    mv -vf './Microsoft Remote Desktop.app' "''${out}/Applications"
-    makeWrapper "''${out}/Applications/Microsoft Remote Desktop.app/Contents/MacOS/Microsoft Remote Desktop" "''${out}/bin/${pname}"
+    APP="$(find . -maxdepth 1 -name '*.app' -print -quit)"
+    APP="''${APP#./}"
+
+    mv -vf "./''${APP}" "''${out}/Applications"
+    makeWrapper "''${out}/Applications/''${APP}/Contents/MacOS/''${APP%.app}" "''${out}/bin/${pname}"
 
     runHook postInstall
   '';
