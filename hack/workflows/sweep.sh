@@ -38,8 +38,10 @@ do
     WARDEN="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=warden&per_page=100" \
         --jq '[.check_runs[] | select(.status == "completed")] | sort_by(.completed_at) | last | .conclusion // ""')"
     BUSY="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100" \
-        --jq '[.check_runs[] | select(.status != "completed")] | length')"
+        --jq '[.check_runs[] | select(.status != "completed" and (.name | startswith("sweep") | not))] | length')"
 
+    # The sweep that is running now counts as one of the branch's checks when
+    # it was started by that branch's own test run, so it is left out.
     if [[ "${BUSY}" != '0' ]]
     then
         continue
@@ -96,7 +98,7 @@ do
 done
 rm -f "${LATEST}.page"
 
-BUSY="$(jq -s '[.[] | select(.status != "completed")] | length' "${LATEST}")"
+BUSY="$(jq -s '[.[] | select(.status != "completed" and (.name | startswith("sweep") | not))] | length' "${LATEST}")"
 RUNS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?check_name=matrix&filter=all&per_page=100" --jq '.total_count')"
 if [[ "${BUSY}" == '0' ]] && [[ "${RUNS}" != '0' ]]
 then
