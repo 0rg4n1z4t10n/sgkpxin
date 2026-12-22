@@ -13,6 +13,8 @@ SUMMARY="${SUMMARY:-/dev/null}"
 REMOTE="${REMOTE:-origin}"
 
 MAX_RUNS="${MAX_RUNS:-8}"
+# A full master build has ~50 arm64 builds; GitHub starts only a few per try.
+MAX_MASTER_RUNS="${MAX_MASTER_RUNS:-40}"
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -122,7 +124,7 @@ then
     for ARCH in $(jq -sr '[.[] | select(.name | test(" \\(")) | .name | capture(" \\((?<a>[^)]+)\\)$").a] | unique | .[]' "${LATEST}")
     do
         ATTR="$(jq -sc --arg arch "${ARCH}" --argjson once "${ONCE}" '[.[] | select(.conclusion == "cancelled" or (.conclusion == "failure" and (.name | IN($once[])))) | .name | select(endswith(" (" + $arch + ")")) | rtrimstr(" (" + $arch + ")")]' "${LATEST}")"
-        if [[ "${ATTR}" != '[]' ]] && [[ "${RUNS}" -lt $(( MAX_RUNS * 2 )) ]]
+        if [[ "${ATTR}" != '[]' ]] && [[ "${RUNS}" -lt "${MAX_MASTER_RUNS}" ]]
         then
             gh workflow run test.yaml --ref master -f attr="${ATTR}" -f arch="[\"${ARCH}\"]" -f runner="$(runner "${RUNS}")"
             echo "- \`master\`: $(jq 'length' <<< "${ATTR}") ${ARCH} builds were cancelled or failed once, testing them again" >> "${SUMMARY}"
