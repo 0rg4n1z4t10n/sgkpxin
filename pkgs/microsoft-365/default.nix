@@ -122,8 +122,12 @@ stdenv.mkDerivation rec {
       done
     done
 
-    substituteInPlace './Library/LaunchDaemons/'* --replace '>/' ">''${out}/"
-    mv -vf './Library/Launch'{'Daemons','Agents'}
+    # not every installer ships a launch daemon
+    if [ -d './Library/LaunchDaemons' ] && [ -n "$(ls -A './Library/LaunchDaemons')" ]
+    then
+      substituteInPlace './Library/LaunchDaemons/'* --replace '>/' ">''${out}/"
+      mv -vf './Library/Launch'{'Daemons','Agents'}
+    fi
 
     runHook postPatch
   '';
@@ -155,8 +159,10 @@ stdenv.mkDerivation rec {
     mv -vf './Frameworks/'* "''${out}/Library/Frameworks"
     mv -vf './Proofing Tools/'* "''${out}/Library/Application Support/com.microsoft.office.proofing"
 
-    cp -vf './Library/LaunchAgents/'* "''${out}/Library/LaunchAgents"
-    cp -vf './Library/PrivilegedHelperTools/'* "''${out}/Library/PrivilegedHelperTools"
+    for DIR in 'LaunchAgents' 'PrivilegedHelperTools'
+    do
+      [ ! -d "./Library/''${DIR}" ] || find "./Library/''${DIR}" -mindepth 1 -maxdepth 1 -exec cp -vf {} "''${out}/Library/''${DIR}" ';'
+    done
     cp -vf './microsoft-office-licensing-helper' "''${out}/bin"
 
     if [ -e './Microsoft Teams.app' ]
