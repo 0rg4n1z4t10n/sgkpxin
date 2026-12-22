@@ -95,6 +95,8 @@ jobs:
       - name: make test
         env:
           NIXPKGS_ALLOW_UNFREE: '1'
+          # install-nix-action sets this too, but a runner once lost it.
+          NIX_PATH: nixpkgs=${{ matrix.arch == 'x86_64' && env.NIXPKGS_X86_64 || env.NIXPKGS_AARCH64 }}
           ATTR: ${{ matrix.attr }}
           ARCH: ${{ matrix.arch }}
         run: |

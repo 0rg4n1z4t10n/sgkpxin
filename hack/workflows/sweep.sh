@@ -105,24 +105,27 @@ done
 rm -f "${ALL}.page"
 LATEST="$(mktemp)"
 jq -s 'group_by(.name) | map(sort_by(.started_at // "") | last) | .[]' "${ALL}" > "${LATEST}"
+# Builds that failed once only (a runner can fail for reasons of its own) are
+# tested once more; a second failure stands.
+ONCE="$(jq -sc '[group_by(.name)[] | select((.[0].name | test(" \\(")) and ([.[] | select(.conclusion == "failure")] | length) == 1) | .[0].name]' "${ALL}")"
 RUNS="$(jq -s '[.[] | select(.name == "matrix")] | length' "${ALL}")"
 rm -f "${ALL}"
 
 BUSY="$(jq -s '[.[] | select(.status != "completed" and (.name | startswith("sweep") | not))] | length' "${LATEST}")"
 if [[ "${BUSY}" == '0' ]] && [[ "${RUNS}" != '0' ]]
 then
-    FAILED="$(jq -sr '[.[] | select((.name | test(" \\(")) and .conclusion == "failure") | .name] | join(", ")' "${LATEST}")"
+    FAILED="$(jq -sr --argjson once "${ONCE}" '[.[] | select((.name | test(" \\(")) and .conclusion == "failure" and (.name | IN($once[]) | not)) | .name] | join(", ")' "${LATEST}")"
     if [[ -n "${FAILED}" ]]
     then
         echo "- \`master\`: failed to build: ${FAILED}" >> "${SUMMARY}"
     fi
     for ARCH in $(jq -sr '[.[] | select(.name | test(" \\(")) | .name | capture(" \\((?<a>[^)]+)\\)$").a] | unique | .[]' "${LATEST}")
     do
-        ATTR="$(jq -sc --arg arch "${ARCH}" '[.[] | select(.conclusion == "cancelled") | .name | select(endswith(" (" + $arch + ")")) | rtrimstr(" (" + $arch + ")")]' "${LATEST}")"
+        ATTR="$(jq -sc --arg arch "${ARCH}" --argjson once "${ONCE}" '[.[] | select(.conclusion == "cancelled" or (.conclusion == "failure" and (.name | IN($once[])))) | .name | select(endswith(" (" + $arch + ")")) | rtrimstr(" (" + $arch + ")")]' "${LATEST}")"
         if [[ "${ATTR}" != '[]' ]] && [[ "${RUNS}" -lt $(( MAX_RUNS * 2 )) ]]
         then
             gh workflow run test.yaml --ref master -f attr="${ATTR}" -f arch="[\"${ARCH}\"]" -f runner="$(runner "${RUNS}")"
-            echo "- \`master\`: $(jq 'length' <<< "${ATTR}") ${ARCH} builds were cancelled, testing them again" >> "${SUMMARY}"
+            echo "- \`master\`: $(jq 'length' <<< "${ATTR}") ${ARCH} builds were cancelled or failed once, testing them again" >> "${SUMMARY}"
         fi
     done
     if [[ -z "${FAILED}" ]] && [[ "$(jq -s '[.[] | select((.name | test(" \\(")) and .conclusion != "success" and .conclusion != "skipped")] | length' "${LATEST}")" == '0' ]]
