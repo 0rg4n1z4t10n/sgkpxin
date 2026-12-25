@@ -41,7 +41,7 @@ x86_64-darwin works with nixpkgs 26.05 and older (nixpkgs 26.11 dropped it). aar
 
 Everything runs on GitHub Actions with the workflow's own token, with no app or secret to set up.
 
-- `bump` (daily at 03:11 UTC, and whenever the automation changes) reads the vendor feeds in `hack/pkgs/`, and for every package with a new version pushes a `bump/<pkg>` branch with two commits: the new `vars.json`, then a `vers.json` entry that maps the new version to that commit. It opens a pull request when the repository lets Actions do so, and starts `test` on the branch. A dead vendor feed is listed in the run summary and doesn't stop the other packages.
+- `bump` (Sundays at 03:11 UTC, and whenever the automation changes) reads the vendor feeds in `hack/pkgs/`, and for every package with a new version pushes a `bump/<pkg>` branch with two commits: the new `vars.json`, then a `vers.json` entry that maps the new version to that commit. It opens a pull request when the repository lets Actions do so, and starts `test` on the branch. A dead vendor feed is listed in the run summary and doesn't stop the other packages.
 - `test` builds every changed package on GitHub's macOS runners (`macos-15` for aarch64, `macos-15-intel` for x86_64). On a `bump/*` branch, a passing run calls `merge`.
 - `merge` merges the branch with a merge commit and deletes it. Never squash or rebase here: `vers.json` points at the bump commits' hashes.
 
